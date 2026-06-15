@@ -25,6 +25,8 @@ export default defineConfig({
     command: 'pnpm build && pnpm preview --port 4173',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    // Generous: a cold production build + preview can be slow on some
+    // filesystems (e.g. WSL on /mnt/c). CI on native Linux is well under this.
+    timeout: 300_000,
   },
 });

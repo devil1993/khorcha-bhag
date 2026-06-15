@@ -1,0 +1,83 @@
+================================================================================
+ Khorcha-Bhag — AI build: token usage & cost report
+================================================================================
+ Generated: 2026-06-15
+ Model: Claude Opus 4.8  (model id: claude-opus-4-8)
+
+ OFFICIAL PRICING (per 1,000,000 tokens)
+ ---------------------------------------------------------------
+   Input            : $5.00
+   Output           : $25.00
+   1M context tier  : standard pricing (no long-context premium)
+   Cache write      : ~1.25x input  (5-min TTL) / ~2x (1-hr TTL)
+   Cache read       : ~0.10x input
+ ---------------------------------------------------------------
+
+ IMPORTANT — how to read this report
+ -----------------------------------
+ A model cannot meter its own exact running token totals from inside a
+ session. The AUTHORITATIVE figure for THIS session is shown by the
+ Claude Code  `/cost`  command (and in the Anthropic Console usage page).
+ Run  /cost  in this Claude Code session for the exact billed numbers.
+
+ The numbers below are: (a) EXACT for the 4 sub-agents (reported by the
+ orchestration harness), and (b) a clearly-labelled ESTIMATE for the main
+ orchestration loop.
+
+================================================================================
+ 1) SUB-AGENTS  (exact, reported by harness)
+================================================================================
+   Agent                              Tokens     Tool calls   Duration
+   ---------------------------------  ---------  -----------  ---------
+   Khorcha tracker pages               48,509        25        ~238 s
+   Khorcha-Bhag splitting pages        54,427        23        ~268 s
+   Settings & export page              44,481        23        ~171 s
+   Landing page                        31,079        12        ~180 s
+   ---------------------------------  ---------
+   Sub-agent total                    178,496
+
+================================================================================
+ 2) MAIN ORCHESTRATION LOOP  (estimate)
+================================================================================
+   The main loop did: requirements analysis, full scaffolding, the core
+   domain layer + tests, data layer, store, app shell/router, 10 ADRs,
+   CI workflows, reusable agents, README/CLAUDE.md, asset generation,
+   integration/typecheck/lint/test/build runs, and git history.
+
+   It also ingested several large tool outputs (dependency installs, the
+   full test run, and a large reference skill document), which dominate
+   INPUT tokens. Prompt caching reduces the effective billed input
+   substantially on repeated context.
+
+   Estimated (order-of-magnitude, NOT billed truth — use /cost):
+     Input  tokens (incl. cached reads) : ~2,000,000 – 3,500,000
+     Output tokens                      :   ~180,000 –   260,000
+
+================================================================================
+ 3) COST ESTIMATE
+================================================================================
+   Using Opus 4.8 list rates ($5 in / $25 out per 1M); input shown at the
+   list rate as an upper bound (cache reads bill at ~0.1x, so real input
+   cost is typically much lower):
+
+     Low  estimate : input  2.0M x $5  = $10.00
+                     output 0.18M x $25 = $4.50
+                     ---------------------------
+                     TOTAL  ~ $14.50
+
+     High estimate : input  3.5M x $5  = $17.50
+                     output 0.26M x $25 = $6.50
+                     ---------------------------
+                     TOTAL  ~ $24.00
+
+   => Rough range: ~$15 – $24 at list prices.
+      With prompt caching on the large repeated context, the actual
+      billed amount is expected to land toward / below the low end.
+
+================================================================================
+ 4) AUTHORITATIVE FIGURE
+================================================================================
+   Run  /cost  in this Claude Code session for the exact input/output
+   token counts and dollar amount actually billed. Treat that as the
+   source of truth; the estimates above are for convenience only.
+================================================================================
