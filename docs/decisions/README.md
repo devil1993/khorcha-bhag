@@ -1,0 +1,30 @@
+# Decision Records
+
+This folder is the durable memory of *why* Khorcha-Bhag is built the way it is.
+Each record captures the context, the options weighed, the decision taken, and
+its consequences — so future contributors (and future us) don't re-litigate
+settled questions or accidentally undo a deliberate choice.
+
+We follow a lightweight [ADR](https://adr.github.io/) format. Records are
+immutable once accepted; to change direction, add a new record that supersedes
+the old one.
+
+| #    | Title                                            | Status   |
+| ---- | ------------------------------------------------ | -------- |
+| 0001 | Requirements analysis & product scope            | Accepted |
+| 0002 | Repository abstraction as the storage seam       | Accepted |
+| 0003 | IndexedDB (via Dexie) for offline storage        | Accepted |
+| 0004 | Money as integer minor units                     | Accepted |
+| 0005 | Largest-remainder method for splitting           | Accepted |
+| 0006 | Architectural provision for online (Firebase)    | Accepted |
+| 0007 | Frontend technology stack                        | Accepted |
+| 0008 | Testing strategy (unit + integration + CI)       | Accepted |
+| 0009 | PWA & offline strategy                            | Accepted |
+| 0010 | Design language: Bengali-inspired "Alpona"       | Accepted |
+
+## Categories of decisions recorded
+
+- **Analysis** — what we are building and the scope boundaries (0001).
+- **Architecture** — the major structural seams (0002, 0003, 0006, 0007, 0009).
+- **Design** — domain modelling & algorithms (0004, 0005) and visual language (0010).
+- **Implementation / process** — how we validate quality (0008).

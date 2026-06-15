@@ -1,0 +1,47 @@
+# CLAUDE.md — working in this repo
+
+Khorcha-Bhag is an **offline-first** personal-finance + expense-splitting PWA
+(React 18 + TS + Vite + Tailwind). Read `docs/decisions/` before making
+structural changes — the ADRs explain *why* things are the way they are.
+
+## Golden rules
+
+- **Money is integer minor units** everywhere in the domain (`amountMinor`).
+  Only `src/core/money.ts` touches floating point. Never do split/sum math in
+  major units. (ADR 0004)
+- **Never talk to storage directly from features.** All data access goes through
+  the `DataProvider` interface (`src/data/repositories.ts`), injected via
+  `src/data/DataProviderContext.tsx` and consumed via the Zustand store
+  (`src/app/store.ts`). This is the seam that makes online mode additive. (ADR 0002/0006)
+- **Split logic has one home:** `src/core/split.ts` (`computeSplit`) is the
+  single source of truth used by both the UI preview and the balance engine.
+  Don't duplicate it. (ADR 0005)
+- **Keep `core/` pure** — no React/DOM — so it stays exhaustively unit-testable.
+
+## Layout
+
+- `src/core/` — pure domain logic (money, split, balances, analytics, export).
+- `src/data/` — storage seam; Dexie offline impl + Firebase online placeholder.
+- `src/app/store.ts` — Zustand store; the only thing that calls the provider.
+- `src/components/` — app shell + shared UI primitives (`ui.tsx`).
+- `src/features/{khorcha,bhag,settings,landing}/` — feature modules.
+
+## Conventions
+
+- TS is strict (`noUncheckedIndexedAccess`, `noUnusedLocals/Parameters`,
+  `isolatedModules`). Use `import type` for type-only imports; guard index
+  access; no `any`.
+- Path alias `@/` → `src/`.
+- Styling via Tailwind + the component classes in `src/index.css`
+  (`card`, `btn-*`, `input`, `label`, `chip`) and the warm Bengali-inspired
+  palette (`brand`, `turmeric`, `terracotta`, `parchment`, `ink`). (ADR 0010)
+
+## Before you push
+
+`pnpm typecheck && pnpm lint && pnpm test` must pass (CI enforces them, plus
+Playwright e2e and a production build).
+
+## Reusable agents
+
+See `.claude/agents/` — `feature-module-builder`, `test-engineer`,
+`adr-author`, `pwa-frontend-designer`, `offline-first-architect`.
