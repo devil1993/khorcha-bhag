@@ -1,0 +1,11 @@
+{
+  "open": "About",
+  "title": "About Khorcha-Bhag",
+  "tagline": "Track your khorcha. Split your bhag.",
+  "description": "An offline-first personal finance & expense-splitting PWA.",
+  "versionLabel": "Version",
+  "madeBy": "Made by",
+  "viewProfile": "View profile",
+  "offline": "Works fully offline — your data stays on this device.",
+  "license": "Released under the {{license}} License."
+}

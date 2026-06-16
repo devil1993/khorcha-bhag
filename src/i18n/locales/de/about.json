@@ -1,0 +1,11 @@
+{
+  "open": "Über",
+  "title": "Über Khorcha-Bhag",
+  "tagline": "Verfolge dein khorcha. Teile dein bhag.",
+  "description": "Eine offline-fähige PWA für persönliche Finanzen und das Aufteilen von Ausgaben.",
+  "versionLabel": "Version",
+  "madeBy": "Erstellt von",
+  "viewProfile": "Profil ansehen",
+  "offline": "Funktioniert vollständig offline — deine Daten bleiben auf diesem Gerät.",
+  "license": "Veröffentlicht unter der {{license}}-Lizenz."
+}

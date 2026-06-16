@@ -13,7 +13,9 @@ import {
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { AboutModal } from '@/components/AboutModal';
+import { APP_VERSION_LABEL } from '@/lib/appInfo';
 
 interface NavItem {
   to: string;
@@ -34,6 +36,7 @@ const NAV: Omit<NavItem, 'label'>[] = [
 
 export function AppShell() {
   const { t } = useTranslation('common');
+  const [aboutOpen, setAboutOpen] = useState(false);
   const items: NavItem[] = NAV.map((item) => ({ ...item, label: t(item.labelKey) }));
   return (
     <div className="min-h-screen md:flex">
@@ -52,9 +55,16 @@ export function AppShell() {
             <NavItem key={item.to} {...item} />
           ))}
         </nav>
-        <p className="mt-auto pt-6 text-xs text-ink/40">
-          {t('shell.offlineNote')}
-        </p>
+        <div className="mt-auto space-y-2 pt-6">
+          <button
+            type="button"
+            onClick={() => setAboutOpen(true)}
+            className="text-xs font-semibold text-ink/50 transition hover:text-brand-700"
+          >
+            {t('about:open')} · {APP_VERSION_LABEL}
+          </button>
+          <p className="text-xs text-ink/40">{t('shell.offlineNote')}</p>
+        </div>
       </aside>
 
       {/* Main content */}
@@ -83,6 +93,8 @@ export function AppShell() {
           </NavLink>
         ))}
       </nav>
+
+      <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>
   );
 }

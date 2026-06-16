@@ -23,6 +23,7 @@ the old one.
 | 0010 | Design language: Bengali-inspired "Alpona"       | Accepted |
 | 0011 | Per-category monthly budget progress indicator   | Accepted |
 | 0012 | Internationalization (i18n) with resource files  | Accepted |
+| 0013 | App versioning & the About dialog                 | Accepted |
 
 ## Categories of decisions recorded
 
@@ -30,4 +31,5 @@ the old one.
 - **Architecture** — the major structural seams (0002, 0003, 0006, 0007, 0009, 0012).
 - **Design** — domain modelling & algorithms (0004, 0005), visual language (0010),
   and feature surfacing (0011).
-- **Implementation / process** — how we validate quality (0008).
+- **Implementation / process** — how we validate quality (0008) and how we
+  version & release (0013).

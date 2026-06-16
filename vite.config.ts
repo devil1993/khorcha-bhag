@@ -3,9 +3,22 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
+
+// Single source of truth for the app version: package.json (Major.Minor.Patch).
+// Injected as a compile-time constant (`__APP_VERSION__`) so the UI can show it
+// without importing package.json into the bundle. Bump with `pnpm version …`,
+// which also creates the matching `vX.Y.Z` git tag that the release workflow
+// builds from. See ADR 0013.
+const pkg = JSON.parse(
+  readFileSync(new URL('./package.json', import.meta.url), 'utf-8'),
+) as { version: string };
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   plugins: [
     react(),
     VitePWA({

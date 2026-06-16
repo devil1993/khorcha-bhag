@@ -26,9 +26,12 @@ import { toCsv, toJson } from '@/core/export';
 import { downloadFile, dateStamp } from '@/lib/download';
 import i18n from '@/i18n/config';
 import { SUPPORTED_LANGUAGES, normalizeLanguage } from '@/i18n/resources';
+import { AboutModal } from '@/components/AboutModal';
+import { APP_VERSION_LABEL } from '@/lib/appInfo';
 import type { Backup } from '@/data/repositories';
 import type { CurrencyCode } from '@/core/types';
 import { Button, Card, Field, Modal, Select, TextInput } from '@/components/ui';
+import { Info } from 'lucide-react';
 import {
   BHAG_EXPENSE_CSV_HEADERS,
   EXPENSE_CSV_HEADERS,
@@ -90,6 +93,7 @@ export function SettingsPage() {
   const [selectedBhagId, setSelectedBhagId] = useState<string>('');
   const [pendingBackup, setPendingBackup] = useState<Backup | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const hasAnyData = useMemo(
@@ -425,6 +429,23 @@ export function SettingsPage() {
         </div>
       </Card>
 
+      {/* About */}
+      <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SectionHeading
+          title={t('about:title')}
+          description={t('about:description')}
+        />
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="chip bg-brand-50 font-semibold text-brand-700">
+            {APP_VERSION_LABEL}
+          </span>
+          <Button variant="secondary" onClick={() => setAboutOpen(true)}>
+            <Info size={16} />
+            {t('about:open')}
+          </Button>
+        </div>
+      </Card>
+
       {/* Danger zone */}
       <Card className="space-y-4 border-terracotta-500/30">
         <SectionHeading
@@ -476,6 +497,8 @@ export function SettingsPage() {
           </Button>
         </div>
       </Modal>
+
+      <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>
   );
 }

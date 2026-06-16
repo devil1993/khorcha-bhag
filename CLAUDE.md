@@ -39,6 +39,10 @@ structural changes — the ADRs explain *why* things are the way they are.
   `isolatedModules`). Use `import type` for type-only imports; guard index
   access; no `any`.
 - Path alias `@/` → `src/`.
+- **App version** lives only in `package.json` (`version`, semver). It's injected
+  at build as `__APP_VERSION__` and surfaced via `src/lib/appInfo.ts`. Bump with
+  `pnpm version <patch|minor|major>` — that also creates the `vX.Y.Z` tag the
+  release workflow builds from. (ADR 0013)
 - Styling via Tailwind + the component classes in `src/index.css`
   (`card`, `btn-*`, `input`, `label`, `chip`) and the warm Bengali-inspired
   palette (`brand`, `turmeric`, `terracotta`, `parchment`, `ink`). (ADR 0010)

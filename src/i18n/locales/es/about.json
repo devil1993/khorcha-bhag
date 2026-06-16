@@ -1,0 +1,11 @@
+{
+  "open": "Acerca de",
+  "title": "Acerca de Khorcha-Bhag",
+  "tagline": "Registra tu khorcha. Divide tu bhag.",
+  "description": "Una PWA sin conexión para finanzas personales y reparto de gastos.",
+  "versionLabel": "Versión",
+  "madeBy": "Hecho por",
+  "viewProfile": "Ver perfil",
+  "offline": "Funciona totalmente sin conexión — tus datos se quedan en este dispositivo.",
+  "license": "Publicado bajo la licencia {{license}}."
+}
