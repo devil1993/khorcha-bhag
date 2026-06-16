@@ -2,7 +2,8 @@
  * Khorcha categories — manage the buckets spending falls into.
  *
  * Each card shows the category's icon (in its colour), lifetime total, and — if
- * a monthly budget is set — a progress bar for the current calendar month. The
+ * a monthly budget is set — a progress bar (with the percentage of budget used
+ * for the current calendar month, turning terracotta once over budget). The
  * editor handles name, icon, colour, and an optional budget (entered in major
  * units, stored as minor via {@link toMinor}).
  */
@@ -37,6 +38,13 @@ interface DraftState {
 
 const FALLBACK_COLOR = COLOR_CHOICES[0] ?? '#0d9488';
 const FALLBACK_ICON = ICON_CHOICES[0] ?? 'tag';
+
+/**
+ * `terracotta-600` — the palette's "alert" tone. Reused (instead of the
+ * category's own colour) once spend crosses its monthly budget, so an
+ * over-budget bar reads as a warning while staying on-theme.
+ */
+const OVER_BUDGET_COLOR = '#dc4332';
 
 function emptyDraft(): DraftState {
   return { name: '', icon: FALLBACK_ICON, color: FALLBACK_COLOR, budget: '' };
@@ -158,12 +166,15 @@ export function CategoriesPage() {
             const s = stats.get(c.id);
             const total = s?.total ?? 0;
             const monthSpend = s?.month ?? 0;
-            const pct =
-              c.budgetMinor && c.budgetMinor > 0
-                ? Math.min(100, Math.round((monthSpend / c.budgetMinor) * 100))
+            const budget = c.budgetMinor ?? null;
+            // `rawPct` can exceed 100 (used for the label); `barPct` is clamped
+            // so the fill never overflows its track.
+            const rawPct =
+              budget != null && budget > 0
+                ? Math.round((monthSpend / budget) * 100)
                 : null;
-            const over =
-              c.budgetMinor != null && monthSpend > c.budgetMinor;
+            const barPct = rawPct != null ? Math.min(100, rawPct) : null;
+            const over = budget != null && monthSpend > budget;
             return (
               <Card key={c.id} className="flex flex-col gap-3">
                 <div className="flex items-start gap-3">
@@ -199,9 +210,9 @@ export function CategoriesPage() {
                   </div>
                 </div>
 
-                {pct != null && c.budgetMinor != null && (
+                {rawPct != null && budget != null && (
                   <div>
-                    <div className="mb-1 flex justify-between text-xs">
+                    <div className="mb-1 flex items-baseline justify-between text-xs">
                       <span className="text-ink/50">This month</span>
                       <span
                         className={clsx(
@@ -209,19 +220,29 @@ export function CategoriesPage() {
                           over ? 'text-terracotta-600' : 'text-ink/70',
                         )}
                       >
-                        {formatMoney(monthSpend, currency)} /{' '}
-                        {formatMoney(c.budgetMinor, currency)}
+                        {rawPct}%{over && ' · over budget'}
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-black/5">
+                    <div
+                      className="h-2 w-full overflow-hidden rounded-full bg-black/5"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={barPct ?? 0}
+                      aria-label={`${c.name} budget used`}
+                    >
                       <div
                         className="h-full rounded-full transition-all"
                         style={{
-                          width: `${pct}%`,
-                          backgroundColor: over ? '#dc4332' : c.color,
+                          width: `${barPct}%`,
+                          backgroundColor: over ? OVER_BUDGET_COLOR : c.color,
                         }}
                       />
                     </div>
+                    <p className="mt-1 text-xs tabular-nums text-ink/50">
+                      {formatMoney(monthSpend, currency)} /{' '}
+                      {formatMoney(budget, currency)}
+                    </p>
                   </div>
                 )}
               </Card>
