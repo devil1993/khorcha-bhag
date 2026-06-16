@@ -24,6 +24,7 @@ the old one.
 | 0011 | Per-category monthly budget progress indicator   | Accepted |
 | 0012 | Internationalization (i18n) with resource files  | Accepted |
 | 0013 | App versioning & the About dialog                 | Accepted |
+| 0014 | Continuous deployment to GitHub Pages             | Accepted |
 
 ## Categories of decisions recorded
 
@@ -31,5 +32,5 @@ the old one.
 - **Architecture** — the major structural seams (0002, 0003, 0006, 0007, 0009, 0012).
 - **Design** — domain modelling & algorithms (0004, 0005), visual language (0010),
   and feature surfacing (0011).
-- **Implementation / process** — how we validate quality (0008) and how we
-  version & release (0013).
+- **Implementation / process** — how we validate quality (0008), how we
+  version & release (0013), and how we deploy (0014).

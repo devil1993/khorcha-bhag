@@ -16,6 +16,11 @@ const pkg = JSON.parse(
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Public base path. Defaults to '/' (custom domains, local dev, e2e). The
+  // GitHub Pages workflow sets VITE_BASE to '/<repo>/' so assets, the SPA
+  // router (via import.meta.env.BASE_URL) and the service worker all resolve
+  // under the project sub-path. See ADR 0014.
+  base: process.env.VITE_BASE || '/',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
@@ -33,7 +38,10 @@ export default defineConfig({
         background_color: '#fffaf2',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
+        // Relative so the installed PWA works whether served from '/' or a
+        // project sub-path like '/khorcha-bhag/' (GitHub Pages). See ADR 0014.
+        start_url: '.',
+        scope: '.',
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },

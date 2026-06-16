@@ -101,9 +101,24 @@ GitHub Actions in [`.github/workflows`](.github/workflows):
 - **`ci.yml`** — typecheck → lint → unit/integration (coverage) → e2e → build,
   on every push/PR.
 - **`build-package.yml`** — on a `v*` tag or manual dispatch, builds and zips a
-  deployable package (and attaches it to a GitHub Release on tags). The
-  **deployment target is intentionally left open** — deploy the artifact to any
-  static host.
+  deployable package (and attaches it to a GitHub Release on tags) for deploying
+  to any static host.
+- **`deploy-pages.yml`** — on every push to `main` (or manual dispatch), builds
+  and publishes the live app to **GitHub Pages**. The base path is derived from
+  the repo name automatically, so it works under
+  `https://<owner>.github.io/<repo>/`. See
+  [ADR&nbsp;0014](docs/decisions/0014-deploy-github-pages.md).
+
+> **One-time setup for Pages:** repo *Settings → Pages → Build and deployment →
+> Source = "GitHub Actions"*. After the first run the app is live at
+> `https://devil1993.github.io/khorcha-bhag/`.
+
+### Versioning & releases
+
+The version (semver) lives only in `package.json` and is shown in-app (About
+dialog / sidebar). Cut a release with `pnpm version <patch|minor|major>` — that
+bumps it and creates the `vX.Y.Z` tag `build-package.yml` builds from. See
+[ADR&nbsp;0013](docs/decisions/0013-app-versioning-and-about.md).
 
 ## Roadmap — online mode
 

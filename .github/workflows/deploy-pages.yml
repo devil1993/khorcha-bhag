@@ -1,0 +1,85 @@
+name: Deploy to GitHub Pages
+
+# Builds the PWA and publishes it to GitHub Pages on every push to main
+# (and on demand). One-time setup: repo Settings → Pages → "Build and
+# deployment" → Source = "GitHub Actions". See ADR 0014.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Allow the workflow to publish to Pages via OIDC.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One live deployment at a time; don't cancel an in-progress publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Project Pages live at https://<owner>.github.io/<repo>/ — so the app
+      # must be built with base '/<repo>/'. A repo literally named
+      # "<owner>.github.io" is a user/org site served at '/'.
+      - name: Resolve base path
+        id: base
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo" == *.github.io ]]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/$repo/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        run: pnpm build
+        env:
+          VITE_BASE: ${{ steps.base.outputs.base }}
+
+      # GitHub Pages is static: deep links (e.g. /khorcha/expenses) would 404.
+      # Serving index.html as 404.html keeps the requested URL so the SPA
+      # router can take over. Also disable Jekyll processing.
+      - name: SPA fallback + .nojekyll
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
