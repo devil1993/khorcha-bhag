@@ -81,3 +81,38 @@
    token counts and dollar amount actually billed. Treat that as the
    source of truth; the estimates above are for convenience only.
 ================================================================================
+
+
+================================================================================
+ ADDENDUM — 2026-06-16 — follow-up features (budget % + i18n)
+================================================================================
+ Two feature commits added after the initial build:
+   - feat(khorcha): budget %-used readout on category cards (ADR 0011)
+   - feat(i18n):    full UI localization, en/es/de, resource files (ADR 0012)
+
+ SUB-AGENTS (exact, reported by harness)
+ ---------------------------------------------------------------
+   Agent                              Tokens     Tool calls
+   ---------------------------------  ---------  -----------
+   i18n — khorcha pages                66,735        56
+   i18n — bhag pages                   76,934        55
+   ---------------------------------  ---------
+   Sub-agent total                    143,669
+
+ MAIN ORCHESTRATION LOOP (estimate, this addendum only)
+ ---------------------------------------------------------------
+   Work: budget feature, i18n infra (config/resources/locales for
+   common+landing+settings), app/shell/ui wiring, ADRs 0011/0012,
+   docs, completeness + runtime i18n tests, repeated typecheck/lint/
+   test/build verification runs.
+     Input  tokens (incl. cached reads) : ~900,000 – 1,500,000
+     Output tokens                      :   ~90,000 –   140,000
+
+ COST ESTIMATE (Opus 4.8 list rates: $5/1M in, $25/1M out)
+ ---------------------------------------------------------------
+   Low : 0.9M in x $5 = $4.50  + 0.09M out x $25 = $2.25  => ~$6.75
+   High: 1.5M in x $5 = $7.50  + 0.14M out x $25 = $3.50  => ~$11.00
+   => Rough range: ~$7 – $11 at list prices (caching pushes toward low).
+
+ Authoritative figure: run /cost in this session.
+================================================================================
