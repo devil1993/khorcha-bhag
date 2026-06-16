@@ -2,11 +2,13 @@
  * Settings + data export / import / restore.
  *
  * Everything is local-first: data lives in this device's IndexedDB. This page
- * lets the user back it up to a JSON file, export human-readable CSV/JSON
- * reports, restore from a backup, and reset. An online mode (Firebase auth +
- * live sharing) is provisioned in the architecture but not yet enabled.
+ * lets the user pick a language, set a display name and currency, back data up
+ * to a JSON file, export human-readable CSV/JSON reports, restore from a
+ * backup, and reset. An online mode (Firebase auth + live sharing) is
+ * provisioned in the architecture but not yet enabled.
  */
 import { useMemo, useRef, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -22,6 +24,8 @@ import { useAppStore } from '@/app/store';
 import { useDataProvider } from '@/data/DataProviderContext';
 import { toCsv, toJson } from '@/core/export';
 import { downloadFile, dateStamp } from '@/lib/download';
+import i18n from '@/i18n/config';
+import { SUPPORTED_LANGUAGES, normalizeLanguage } from '@/i18n/resources';
 import type { Backup } from '@/data/repositories';
 import type { CurrencyCode } from '@/core/types';
 import { Button, Card, Field, Modal, Select, TextInput } from '@/components/ui';
@@ -71,6 +75,7 @@ function isValidBackup(value: unknown): value is Backup {
 
 export function SettingsPage() {
   const provider = useDataProvider();
+  const { t } = useTranslation('settings');
 
   const settings = useAppStore((s) => s.settings);
   const categories = useAppStore((s) => s.categories);
@@ -102,6 +107,10 @@ export function SettingsPage() {
     [bhags, selectedBhagId],
   );
 
+  // What language is actually showing: the saved preference, or — when none has
+  // been chosen yet — whatever the browser detector resolved to.
+  const currentLanguage = settings.language ?? normalizeLanguage(i18n.language);
+
   function notify(kind: StatusKind, message: string) {
     setStatus({ kind, message });
   }
@@ -112,12 +121,19 @@ export function SettingsPage() {
     const next = value.trim();
     if (!next || next === settings.displayName) return;
     await updateSettings({ displayName: next });
-    notify('success', 'Display name updated.');
+    notify('success', t('displayName.updated'));
   }
 
   async function handleCurrencyChange(value: string) {
     await updateSettings({ defaultCurrency: value });
-    notify('success', `Default currency set to ${value}.`);
+    notify('success', t('currency.updated', { code: value }));
+  }
+
+  async function handleLanguageChange(value: string) {
+    const language = normalizeLanguage(value);
+    await updateSettings({ language });
+    const meta = SUPPORTED_LANGUAGES.find((l) => l.code === language);
+    notify('success', t('language.updated', { name: meta?.nativeName ?? language }));
   }
 
   // --- Exports --------------------------------------------------------------
@@ -130,9 +146,9 @@ export function SettingsPage() {
         toJson(backup),
         JSON_MIME,
       );
-      notify('success', 'Backup downloaded.');
+      notify('success', t('export.backupDownloaded'));
     } catch {
-      notify('error', 'Could not build the backup. Please try again.');
+      notify('error', t('export.backupError'));
     }
   }
 
@@ -143,7 +159,7 @@ export function SettingsPage() {
       toCsv(rows, EXPENSE_CSV_HEADERS),
       CSV_MIME,
     );
-    notify('success', `Exported ${rows.length} expense(s) to CSV.`);
+    notify('success', t('export.expensesExported', { n: rows.length }));
   }
 
   function handleBhagCsv() {
@@ -155,7 +171,7 @@ export function SettingsPage() {
       toCsv(rows, BHAG_EXPENSE_CSV_HEADERS),
       CSV_MIME,
     );
-    notify('success', `Exported "${selectedBhag.name}" expenses to CSV.`);
+    notify('success', t('export.bhagCsvExported', { name: selectedBhag.name }));
   }
 
   function handleBhagJson() {
@@ -167,7 +183,7 @@ export function SettingsPage() {
       toJson(report),
       JSON_MIME,
     );
-    notify('success', `Exported "${selectedBhag.name}" report (JSON).`);
+    notify('success', t('export.bhagJsonExported', { name: selectedBhag.name }));
   }
 
   // --- Import / restore -----------------------------------------------------
@@ -175,20 +191,17 @@ export function SettingsPage() {
   function handleFilePicked(file: File | undefined) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onerror = () => notify('error', 'Could not read that file.');
+    reader.onerror = () => notify('error', t('restore.readError'));
     reader.onload = () => {
       try {
         const parsed: unknown = JSON.parse(String(reader.result));
         if (!isValidBackup(parsed)) {
-          notify(
-            'error',
-            'That file is not a valid Khorcha-Bhag backup (version 1).',
-          );
+          notify('error', t('restore.invalidBackup'));
           return;
         }
         setPendingBackup(parsed);
       } catch {
-        notify('error', 'That file is not valid JSON.');
+        notify('error', t('restore.invalidJson'));
       } finally {
         if (fileInputRef.current) fileInputRef.current.value = '';
       }
@@ -200,9 +213,9 @@ export function SettingsPage() {
     if (!pendingBackup) return;
     try {
       await importBackup(pendingBackup);
-      notify('success', 'Backup restored. All data was replaced.');
+      notify('success', t('restore.restored'));
     } catch {
-      notify('error', 'Restore failed. Your existing data is unchanged.');
+      notify('error', t('restore.restoreFailed'));
     } finally {
       setPendingBackup(null);
     }
@@ -224,9 +237,9 @@ export function SettingsPage() {
     try {
       await importBackup(empty);
       setSelectedBhagId('');
-      notify('success', 'All data has been reset.');
+      notify('success', t('danger.resetDone'));
     } catch {
-      notify('error', 'Reset failed. Please try again.');
+      notify('error', t('danger.resetFailed'));
     } finally {
       setConfirmReset(false);
     }
@@ -235,10 +248,8 @@ export function SettingsPage() {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 pb-12">
       <header className="px-1">
-        <h1 className="text-2xl">Settings</h1>
-        <p className="mt-1 text-sm text-ink/60">
-          Manage your profile, back up your data, and keep things tidy.
-        </p>
+        <h1 className="text-2xl">{t('title')}</h1>
+        <p className="mt-1 text-sm text-ink/60">{t('subtitle')}</p>
       </header>
 
       {status && <StatusBanner status={status} onDismiss={() => setStatus(null)} />}
@@ -246,22 +257,36 @@ export function SettingsPage() {
       {/* Profile & preferences */}
       <Card className="space-y-4">
         <SectionHeading
-          title="Profile & preferences"
-          description="How you appear in shared Bhags and your default currency."
+          title={t('profile.title')}
+          description={t('profile.description')}
         />
         <Field
-          label="Display name"
+          label={t('displayName.label')}
           htmlFor="display-name"
-          hint="Shown as “you” when splitting expenses offline."
+          hint={t('displayName.hint')}
         >
           <TextInput
             id="display-name"
             defaultValue={settings.displayName}
-            placeholder="Your name"
+            placeholder={t('displayName.placeholder')}
             onBlur={(e) => void handleDisplayNameBlur(e.target.value)}
           />
         </Field>
-        <Field label="Default currency" htmlFor="default-currency">
+        <Field label={t('language.label')} htmlFor="app-language" hint={t('language.hint')}>
+          <Select
+            id="app-language"
+            value={currentLanguage}
+            onChange={(e) => void handleLanguageChange(e.target.value)}
+          >
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.nativeName}
+                {l.label !== l.nativeName ? ` (${l.label})` : ''}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('currency.label')} htmlFor="default-currency">
           <Select
             id="default-currency"
             value={settings.defaultCurrency}
@@ -279,14 +304,14 @@ export function SettingsPage() {
       {/* Export data */}
       <Card className="space-y-4">
         <SectionHeading
-          title="Export data"
-          description="Download a full backup or share human-readable reports."
+          title={t('export.title')}
+          description={t('export.description')}
         />
 
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <Button onClick={() => void handleBackupJson()} disabled={!hasAnyData}>
             <Download size={16} />
-            Backup all data (JSON)
+            {t('export.backupJson')}
           </Button>
           <Button
             variant="secondary"
@@ -294,26 +319,24 @@ export function SettingsPage() {
             disabled={expenses.length === 0}
           >
             <FileSpreadsheet size={16} />
-            Expenses (CSV)
+            {t('export.expensesCsv')}
           </Button>
         </div>
 
         <div className="rounded-xl border border-black/5 bg-parchment/60 p-4">
           <p className="mb-2 text-sm font-semibold text-ink/70">
-            Per-Bhag report
+            {t('export.perBhag')}
           </p>
           {bhags.length === 0 ? (
-            <p className="text-sm text-ink/50">
-              Create a Bhag to export its expenses and final balances.
-            </p>
+            <p className="text-sm text-ink/50">{t('export.createToExport')}</p>
           ) : (
             <div className="space-y-3">
               <Select
-                aria-label="Choose a Bhag"
+                aria-label={t('export.chooseBhagAria')}
                 value={selectedBhagId}
                 onChange={(e) => setSelectedBhagId(e.target.value)}
               >
-                <option value="">Choose a Bhag…</option>
+                <option value="">{t('export.chooseBhagOption')}</option>
                 {bhags.map((b) => (
                   <option key={b.id} value={b.id}>
                     {b.name}
@@ -327,7 +350,7 @@ export function SettingsPage() {
                   disabled={!selectedBhag}
                 >
                   <FileSpreadsheet size={16} />
-                  Report (CSV)
+                  {t('export.reportCsv')}
                 </Button>
                 <Button
                   variant="secondary"
@@ -335,7 +358,7 @@ export function SettingsPage() {
                   disabled={!selectedBhag}
                 >
                   <FileText size={16} />
-                  Report (JSON)
+                  {t('export.reportJson')}
                 </Button>
               </div>
             </div>
@@ -346,8 +369,8 @@ export function SettingsPage() {
       {/* Import / restore */}
       <Card className="space-y-4">
         <SectionHeading
-          title="Import / restore"
-          description="Restore from a backup file you exported earlier."
+          title={t('restore.title')}
+          description={t('restore.description')}
         />
         <div className="flex items-start gap-2 rounded-xl border border-turmeric-400/40 bg-turmeric-50/60 p-3 text-sm text-ink/70">
           <AlertTriangle
@@ -355,8 +378,7 @@ export function SettingsPage() {
             className="mt-0.5 shrink-0 text-terracotta-500"
           />
           <p>
-            Restoring <strong>replaces all data</strong> currently on this
-            device. Consider backing up first.
+            <Trans t={t} i18nKey="restore.warning" components={{ strong: <strong /> }} />
           </p>
         </div>
         <div>
@@ -373,7 +395,7 @@ export function SettingsPage() {
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload size={16} />
-            Choose backup file…
+            {t('restore.choose')}
           </Button>
         </div>
       </Card>
@@ -381,9 +403,9 @@ export function SettingsPage() {
       {/* Online mode */}
       <Card className="space-y-3">
         <SectionHeading
-          title="Online mode"
-          description="Sync and share across devices — coming soon."
-          chip="Planned"
+          title={t('online.title')}
+          description={t('online.description')}
+          chip={t('online.chip')}
         />
         <div className="flex items-start gap-3">
           <div className="rounded-xl bg-brand-50 p-2.5 text-brand-700">
@@ -391,17 +413,14 @@ export function SettingsPage() {
           </div>
           <div className="text-sm text-ink/70">
             <p>
-              Khorcha-Bhag is <strong>offline-first</strong>: your data lives
-              only on this device right now. An online mode with secure sign-in
-              (Firebase auth) and live Bhag sharing is on the roadmap — the
-              architecture already makes room for it.
+              <Trans t={t} i18nKey="online.body" components={{ strong: <strong /> }} />
             </p>
           </div>
         </div>
         <div>
-          <Button variant="secondary" disabled title="Coming soon">
+          <Button variant="secondary" disabled title={t('online.comingSoon')}>
             <Cloud size={16} />
-            Go online
+            {t('online.goOnline')}
           </Button>
         </div>
       </Card>
@@ -409,8 +428,8 @@ export function SettingsPage() {
       {/* Danger zone */}
       <Card className="space-y-4 border-terracotta-500/30">
         <SectionHeading
-          title="Danger zone"
-          description="Irreversible actions. Please be careful."
+          title={t('danger.title')}
+          description={t('danger.description')}
         />
         <Button
           variant="danger"
@@ -418,7 +437,7 @@ export function SettingsPage() {
           disabled={!hasAnyData}
         >
           <Trash2 size={16} />
-          Reset all data
+          {t('danger.reset')}
         </Button>
       </Card>
 
@@ -426,18 +445,17 @@ export function SettingsPage() {
       <Modal
         open={pendingBackup !== null}
         onClose={() => setPendingBackup(null)}
-        title="Restore from backup?"
+        title={t('importModal.title')}
       >
         <p className="text-sm text-ink/70">
-          This will <strong>replace everything</strong> currently on this device
-          with the contents of the backup file. This cannot be undone.
+          <Trans t={t} i18nKey="importModal.body" components={{ strong: <strong /> }} />
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setPendingBackup(null)}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button variant="danger" onClick={() => void confirmImport()}>
-            Replace my data
+            {t('importModal.confirm')}
           </Button>
         </div>
       </Modal>
@@ -446,19 +464,15 @@ export function SettingsPage() {
       <Modal
         open={confirmReset}
         onClose={() => setConfirmReset(false)}
-        title="Reset all data?"
+        title={t('resetModal.title')}
       >
-        <p className="text-sm text-ink/70">
-          This permanently deletes all expenses, Bhags, and settlements on this
-          device. Your profile and preferences are kept. This cannot be undone —
-          export a backup first if you might need it.
-        </p>
+        <p className="text-sm text-ink/70">{t('resetModal.body')}</p>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setConfirmReset(false)}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button variant="danger" onClick={() => void confirmResetAll()}>
-            Yes, reset everything
+            {t('resetModal.confirm')}
           </Button>
         </div>
       </Modal>
@@ -497,6 +511,7 @@ function StatusBanner({
   status: Status;
   onDismiss: () => void;
 }) {
+  const { t } = useTranslation('common');
   const isSuccess = status.kind === 'success';
   return (
     <div
@@ -517,7 +532,7 @@ function StatusBanner({
         type="button"
         onClick={onDismiss}
         className="text-ink/40 hover:text-ink/70"
-        aria-label="Dismiss"
+        aria-label={t('actions.dismiss')}
       >
         ✕
       </button>

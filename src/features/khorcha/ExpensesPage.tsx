@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { formatMoney, toMajor, toMinor } from '@/core/money';
 import {
@@ -51,6 +52,8 @@ function emptyDraft(defaultCategoryId: string): DraftState {
 }
 
 export function ExpensesPage() {
+  const { t } = useTranslation('khorcha');
+
   const expenses = useAppStore((s) => s.expenses);
   const categories = useAppStore((s) => s.categories);
   const currency = useAppStore((s) => s.settings.defaultCurrency);
@@ -111,11 +114,11 @@ export function ExpensesPage() {
   async function handleSave() {
     const amountMinor = toMinor(draft.amount);
     if (amountMinor <= 0) {
-      setError('Enter an amount greater than zero.');
+      setError(t('expenses.errors.amountRequired'));
       return;
     }
     if (!draft.categoryId) {
-      setError('Pick a category.');
+      setError(t('expenses.errors.categoryRequired'));
       return;
     }
     const patch = {
@@ -143,22 +146,22 @@ export function ExpensesPage() {
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl">Expenses</h1>
-          <p className="text-sm text-ink/60">Every taka, tracked.</p>
+          <h1 className="text-2xl">{t('expenses.title')}</h1>
+          <p className="text-sm text-ink/60">{t('expenses.subtitle')}</p>
         </div>
         <Button onClick={openAdd} disabled={categories.length === 0}>
-          <Plus size={18} /> Add expense
+          <Plus size={18} /> {t('expenses.addButton')}
         </Button>
       </div>
 
       {/* Category filter */}
       <div className="max-w-xs">
         <Select
-          aria-label="Filter by category"
+          aria-label={t('expenses.filterAriaLabel')}
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
-          <option value="all">All categories</option>
+          <option value="all">{t('expenses.allCategories')}</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
@@ -169,16 +172,20 @@ export function ExpensesPage() {
 
       {grouped.length === 0 ? (
         <EmptyState
-          title={filter === 'all' ? 'No expenses yet' : 'Nothing in this category'}
+          title={
+            filter === 'all'
+              ? t('expenses.empty.titleAll')
+              : t('expenses.empty.titleFiltered')
+          }
           description={
             categories.length === 0
-              ? 'Add a category first, then start logging expenses.'
-              : 'Tap “Add expense” to log your first spend.'
+              ? t('expenses.empty.descriptionNoCategories')
+              : t('expenses.empty.descriptionHasCategories')
           }
           action={
             categories.length > 0 ? (
               <Button onClick={openAdd}>
-                <Plus size={18} /> Add expense
+                <Plus size={18} /> {t('expenses.addButton')}
               </Button>
             ) : undefined
           }
@@ -212,7 +219,7 @@ export function ExpensesPage() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-ink">
-                          {e.note || cat?.name || 'Expense'}
+                          {e.note || cat?.name || t('expenses.row.fallback')}
                         </p>
                         <span
                           className="chip mt-0.5"
@@ -221,7 +228,7 @@ export function ExpensesPage() {
                             color: cat?.color ?? '#64748b',
                           }}
                         >
-                          {cat?.name ?? 'Uncategorised'}
+                          {cat?.name ?? t('expenses.row.uncategorised')}
                         </span>
                       </div>
                       <span className="shrink-0 text-sm font-semibold tabular-nums">
@@ -230,7 +237,7 @@ export function ExpensesPage() {
                       <div className="flex shrink-0 items-center">
                         <button
                           type="button"
-                          aria-label="Edit expense"
+                          aria-label={t('expenses.row.editAria')}
                           className="rounded-full p-1.5 text-ink/50 hover:bg-black/5"
                           onClick={() => openEdit(e)}
                         >
@@ -238,7 +245,7 @@ export function ExpensesPage() {
                         </button>
                         <button
                           type="button"
-                          aria-label="Delete expense"
+                          aria-label={t('expenses.row.deleteAria')}
                           className="rounded-full p-1.5 text-terracotta-500 hover:bg-terracotta-400/10"
                           onClick={() => setPendingDelete(e)}
                         >
@@ -258,7 +265,7 @@ export function ExpensesPage() {
       <Modal
         open={editorOpen}
         onClose={() => setEditorOpen(false)}
-        title={editingId ? 'Edit expense' : 'Add expense'}
+        title={editingId ? t('expenses.editor.titleEdit') : t('expenses.editor.titleAdd')}
       >
         <form
           className="space-y-4"
@@ -267,7 +274,7 @@ export function ExpensesPage() {
             void handleSave();
           }}
         >
-          <Field label="Amount" htmlFor="exp-amount">
+          <Field label={t('common:fields.amount')} htmlFor="exp-amount">
             <TextInput
               id="exp-amount"
               type="number"
@@ -283,7 +290,7 @@ export function ExpensesPage() {
             />
           </Field>
 
-          <Field label="Category" htmlFor="exp-category">
+          <Field label={t('common:fields.category')} htmlFor="exp-category">
             <Select
               id="exp-category"
               value={draft.categoryId}
@@ -292,7 +299,7 @@ export function ExpensesPage() {
               }
             >
               <option value="" disabled>
-                Select a category
+                {t('expenses.editor.categoryPlaceholder')}
               </option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -302,11 +309,15 @@ export function ExpensesPage() {
             </Select>
           </Field>
 
-          <Field label="Note" htmlFor="exp-note" hint="Optional">
+          <Field
+            label={t('common:fields.note')}
+            htmlFor="exp-note"
+            hint={t('common:labels.optional')}
+          >
             <TextInput
               id="exp-note"
               type="text"
-              placeholder="e.g. Lunch with team"
+              placeholder={t('expenses.editor.notePlaceholder')}
               value={draft.note}
               onChange={(e) =>
                 setDraft((d) => ({ ...d, note: e.target.value }))
@@ -314,7 +325,7 @@ export function ExpensesPage() {
             />
           </Field>
 
-          <Field label="Date" htmlFor="exp-date">
+          <Field label={t('common:fields.date')} htmlFor="exp-date">
             <TextInput
               id="exp-date"
               type="date"
@@ -333,10 +344,10 @@ export function ExpensesPage() {
               variant="ghost"
               onClick={() => setEditorOpen(false)}
             >
-              Cancel
+              {t('common:actions.cancel')}
             </Button>
             <Button type="submit">
-              {editingId ? 'Save changes' : 'Add expense'}
+              {editingId ? t('common:actions.saveChanges') : t('expenses.editor.titleAdd')}
             </Button>
           </div>
         </form>
@@ -346,24 +357,26 @@ export function ExpensesPage() {
       <Modal
         open={pendingDelete !== null}
         onClose={() => setPendingDelete(null)}
-        title="Delete expense?"
+        title={t('expenses.delete.modalTitle')}
       >
         <p className="text-sm text-ink/70">
-          This will permanently remove{' '}
+          {t('expenses.delete.bodyPrefix')}{' '}
           <span className="font-semibold">
             {pendingDelete
               ? formatMoney(pendingDelete.amountMinor, currency)
               : ''}
           </span>
-          {pendingDelete?.note ? ` — “${pendingDelete.note}”` : ''}. This can't be
-          undone.
+          {pendingDelete?.note
+            ? ` — "${pendingDelete.note}"`
+            : ''}
+          {'. '}{t('expenses.delete.bodySuffix')}
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setPendingDelete(null)}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button variant="danger" onClick={() => void confirmDelete()}>
-            Delete
+            {t('common:actions.delete')}
           </Button>
         </div>
       </Modal>

@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
+// Initialise i18n so components render real (English, by default) copy in tests.
+import '@/i18n/config';
 import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
 

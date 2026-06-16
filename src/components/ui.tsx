@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { clsx } from 'clsx';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
@@ -115,6 +116,7 @@ export function Modal({
   title: string;
   children: ReactNode;
 }) {
+  const { t } = useTranslation('common');
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -140,7 +142,7 @@ export function Modal({
           <button
             className="rounded-full p-1.5 text-ink/50 hover:bg-black/5"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('actions.close')}
           >
             <X size={20} />
           </button>

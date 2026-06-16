@@ -17,6 +17,12 @@ structural changes — the ADRs explain *why* things are the way they are.
   single source of truth used by both the UI preview and the balance engine.
   Don't duplicate it. (ADR 0005)
 - **Keep `core/` pure** — no React/DOM — so it stays exhaustively unit-testable.
+- **No hard-coded UI text.** Every user-facing string comes from an i18n
+  resource file (`src/i18n/locales/<lang>/<namespace>.json`), read via
+  `useTranslation(ns)` / `<Trans>`. Reuse the `common` namespace for shared
+  words; data the user typed is never translated. English is the source and must
+  stay byte-identical (tests assert it). Adding a language = a new `locales/`
+  folder + one entry in `src/i18n/resources.ts`. (ADR 0012)
 
 ## Layout
 
@@ -24,6 +30,7 @@ structural changes — the ADRs explain *why* things are the way they are.
 - `src/data/` — storage seam; Dexie offline impl + Firebase online placeholder.
 - `src/app/store.ts` — Zustand store; the only thing that calls the provider.
 - `src/components/` — app shell + shared UI primitives (`ui.tsx`).
+- `src/i18n/` — i18next config, resource registry, and `locales/<lang>/*.json`.
 - `src/features/{khorcha,bhag,settings,landing}/` — feature modules.
 
 ## Conventions

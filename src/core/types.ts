@@ -119,11 +119,24 @@ export interface Bhag {
 
 export type AppMode = 'offline' | 'online';
 
+/**
+ * UI languages the app ships translations for. The default is English; the
+ * initial value is detected from the browser. See ADR 0012.
+ */
+export type LanguageCode = 'en' | 'es' | 'de';
+
 export interface Settings {
   id: 'singleton';
   defaultCurrency: CurrencyCode;
   /** Name shown as "you" in Bhag flows when offline. */
   displayName: string;
   mode: AppMode;
+  /**
+   * Chosen UI language. When unset, the app follows the browser's language
+   * (falling back to English). Persisted here — through the DataProvider seam —
+   * rather than in localStorage, so it travels with a backup and is ready for
+   * online mode.
+   */
+  language?: LanguageCode;
   onboardedAt?: EpochMs;
 }

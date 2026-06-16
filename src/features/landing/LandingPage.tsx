@@ -3,8 +3,11 @@
  *
  * "খরচ" (khorcha) = expense; "ভাগ" (bhag) = to split/share. The whole page
  * leans into that Bengali pun and a warm, festive "alpona"-inspired aesthetic.
+ * All visible copy comes from the `landing` (and shared `common`) i18n
+ * namespaces; the Bengali script and the brand loanwords stay as-is.
  */
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowRight,
@@ -25,65 +28,24 @@ import { AlponaCorner, AlponaDivider, HeroArt } from './AlponaMotif';
 
 const YEAR = '2026';
 
-const heroBadges = ['Works offline', 'Installable PWA', 'No sign-up'] as const;
+const heroBadgeKeys = ['badges.offline', 'badges.pwa', 'badges.noSignup'] as const;
 
-type Stat = { icon: LucideIcon; title: string; copy: string };
+type StatRow = { icon: LucideIcon; key: string };
 
-const stats: readonly Stat[] = [
-  {
-    icon: WifiOff,
-    title: 'Offline-first',
-    copy: 'Log expenses anywhere — the train, the haat, a dead zone.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Charts & insights',
-    copy: 'See where the month went, by category and over time.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Fair splitting',
-    copy: 'Equal, percentage or custom shares — settle up cleanly.',
-  },
-  {
-    icon: Download,
-    title: 'CSV / JSON export',
-    copy: 'Your data is yours. Export it any time, no lock-in.',
-  },
+const statRows: readonly StatRow[] = [
+  { icon: WifiOff, key: 'stats.offline' },
+  { icon: BarChart3, key: 'stats.charts' },
+  { icon: HeartHandshake, key: 'stats.splitting' },
+  { icon: Download, key: 'stats.export' },
 ];
 
-type Step = { n: string; title: string; copy: string };
+type StepRow = { n: string; key: string };
 
-const steps: readonly Step[] = [
-  {
-    n: '১',
-    title: 'Track your khorcha',
-    copy: 'Add expenses in seconds, tag them by category, and watch your dashboard light up.',
-  },
-  {
-    n: '২',
-    title: 'Create a Bhag',
-    copy: 'Start a shared group for a trip, a flat or a dinner, and invite your people.',
-  },
-  {
-    n: '৩',
-    title: 'Settle the bhag',
-    copy: 'We compute who owes whom with the fewest transfers. Pay up and move on.',
-  },
+const stepRows: readonly StepRow[] = [
+  { n: '১', key: 'steps.track' },
+  { n: '২', key: 'steps.create' },
+  { n: '৩', key: 'steps.settle' },
 ];
-
-const featureBullets = {
-  khorcha: [
-    'Quick expense logging with smart categories',
-    'A dashboard with trends and category breakdowns',
-    'Search, filter and export every transaction',
-  ],
-  bhag: [
-    'Equal, percentage and custom-share splits',
-    'Invite members and track each balance',
-    'Minimal settle-up: the fewest payments possible',
-  ],
-} as const;
 
 function Badge({ children }: { children: string }) {
   return (
@@ -115,6 +77,10 @@ function SectionHeading({
 }
 
 export function LandingPage() {
+  const { t } = useTranslation('landing');
+  const khorchaBullets = t('khorcha.bullets', { returnObjects: true }) as string[];
+  const bhagBullets = t('bhag.bullets', { returnObjects: true }) as string[];
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-parchment text-ink">
       {/* ---------------------------------------------------------------- Top bar */}
@@ -127,11 +93,8 @@ export function LandingPage() {
             Khorcha-Bhag
           </span>
         </Link>
-        <Link
-          to="/khorcha"
-          className="btn-ghost text-sm font-semibold"
-        >
-          Open app
+        <Link to="/khorcha" className="btn-ghost text-sm font-semibold">
+          {t('header.openApp')}
           <ArrowRight size={16} />
         </Link>
       </header>
@@ -153,42 +116,40 @@ export function LandingPage() {
             <p className="font-display text-lg text-brand-700">
               <span lang="bn">খরচ-ভাগ</span>
               <span className="ml-2 text-sm font-normal text-ink/50">
-                — “split the spending”, in Bengali
+                {t('hero.punNote')}
               </span>
             </p>
             <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Track your{' '}
+              {t('hero.trackYour')}{' '}
               <span className="bg-gradient-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent">
                 khorcha
               </span>
               .
               <br />
-              Split your{' '}
+              {t('hero.splitYour')}{' '}
               <span className="bg-gradient-to-r from-turmeric-500 to-terracotta-500 bg-clip-text text-transparent">
                 bhag
               </span>
               .
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg text-ink/70 lg:mx-0">
-              An offline-first wallet for your personal spending and a fair way
-              to split costs with the people you share life with — trips,
-              flatmates, dinners. No accounts, no servers, no fuss.
+              {t('hero.lead')}
             </p>
 
             <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
               <Link to="/khorcha" className="btn-primary w-full sm:w-auto">
-                Start tracking
+                {t('cta.startTracking')}
                 <ArrowRight size={16} />
               </Link>
               <Link to="/bhag" className="btn-secondary w-full sm:w-auto">
                 <Users size={16} />
-                Create a Bhag
+                {t('cta.createBhag')}
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
-              {heroBadges.map((b) => (
-                <Badge key={b}>{b}</Badge>
+              {heroBadgeKeys.map((k) => (
+                <Badge key={k}>{t(k)}</Badge>
               ))}
             </div>
           </div>
@@ -203,14 +164,14 @@ export function LandingPage() {
       {/* --------------------------------------------------------- Trust / stats */}
       <section className="mx-auto max-w-6xl px-5">
         <div className="grid gap-4 rounded-3xl border border-black/5 bg-white p-6 shadow-soft sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
-          {stats.map(({ icon: Icon, title, copy }) => (
-            <div key={title} className="flex gap-3.5">
+          {statRows.map(({ icon: Icon, key }) => (
+            <div key={key} className="flex gap-3.5">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
                 <Icon size={20} />
               </span>
               <div>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-0.5 text-sm text-ink/60">{copy}</p>
+                <h3 className="font-semibold">{t(`${key}.title`)}</h3>
+                <p className="mt-0.5 text-sm text-ink/60">{t(`${key}.copy`)}</p>
               </div>
             </div>
           ))}
@@ -226,16 +187,12 @@ export function LandingPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="খরচ · spend tracker"
-              title="Khorcha — your spend tracker"
+              eyebrow={t('khorcha.eyebrow')}
+              title={t('khorcha.title')}
             />
-            <p className="mt-4 text-lg text-ink/70">
-              Capture every expense the moment it happens. Tag it, categorise
-              it, and let the dashboard turn your habits into clear, honest
-              charts — all stored on your device.
-            </p>
+            <p className="mt-4 text-lg text-ink/70">{t('khorcha.body')}</p>
             <ul className="mt-6 space-y-3">
-              {featureBullets.khorcha.map((b) => (
+              {khorchaBullets.map((b) => (
                 <li key={b} className="flex items-start gap-3 text-ink/80">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700">
                     <Check size={14} />
@@ -245,7 +202,7 @@ export function LandingPage() {
               ))}
             </ul>
             <Link to="/khorcha" className="btn-primary mt-7">
-              Open the tracker
+              {t('cta.openTracker')}
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -261,16 +218,12 @@ export function LandingPage() {
 
           <div className="lg:order-last">
             <SectionHeading
-              eyebrow="ভাগ · split fairly"
-              title="Khorcha-Bhag — split with your people"
+              eyebrow={t('bhag.eyebrow')}
+              title={t('bhag.title')}
             />
-            <p className="mt-4 text-lg text-ink/70">
-              Start a Bhag for any shared cost, add the crew, and split it
-              however is fair — evenly, by percentage, or by custom shares.
-              We do the awkward maths so nobody has to.
-            </p>
+            <p className="mt-4 text-lg text-ink/70">{t('bhag.body')}</p>
             <ul className="mt-6 space-y-3">
-              {featureBullets.bhag.map((b) => (
+              {bhagBullets.map((b) => (
                 <li key={b} className="flex items-start gap-3 text-ink/80">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-turmeric-100 text-turmeric-600">
                     <Check size={14} />
@@ -281,7 +234,7 @@ export function LandingPage() {
             </ul>
             <Link to="/bhag" className="btn-secondary mt-7">
               <Users size={16} />
-              Create a Bhag
+              {t('cta.createBhag')}
             </Link>
           </div>
         </div>
@@ -290,24 +243,24 @@ export function LandingPage() {
       {/* ------------------------------------------------------- How it works */}
       <section className="mx-auto mt-28 max-w-6xl px-5">
         <SectionHeading
-          eyebrow="three steps"
-          title="How Khorcha-Bhag works"
+          eyebrow={t('how.eyebrow')}
+          title={t('how.title')}
           className="text-center"
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map(({ n, title, copy }, i) => (
+          {stepRows.map(({ n, key }, i) => (
             <div
-              key={title}
+              key={key}
               className="group relative rounded-3xl border border-black/5 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift"
             >
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-turmeric-500 font-display text-2xl font-bold text-white shadow-soft">
                 <span lang="bn">{n}</span>
               </span>
               <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-ink/40">
-                Step {i + 1}
+                {t('how.stepLabel', { num: i + 1 })}
               </p>
-              <h3 className="mt-1 text-xl">{title}</h3>
-              <p className="mt-2 text-ink/65">{copy}</p>
+              <h3 className="mt-1 text-xl">{t(`${key}.title`)}</h3>
+              <p className="mt-2 text-ink/65">{t(`${key}.copy`)}</p>
             </div>
           ))}
         </div>
@@ -324,18 +277,11 @@ export function LandingPage() {
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-700 text-white shadow-soft">
               <ShieldCheck size={24} />
             </span>
-            <h2 className="mt-4 text-2xl sm:text-3xl">
-              Your data stays on your device
-            </h2>
-            <p className="mt-3 text-lg text-ink/70">
-              Khorcha-Bhag is offline-first by design. Everything you log lives
-              in your browser — no account to create, nothing uploaded, nothing
-              tracked. Install it like an app and it just works, even with no
-              signal.
-            </p>
+            <h2 className="mt-4 text-2xl sm:text-3xl">{t('privacy.title')}</h2>
+            <p className="mt-3 text-lg text-ink/70">{t('privacy.body')}</p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-sm font-semibold text-brand-800 backdrop-blur">
               <Sparkles size={15} className="text-turmeric-500" />
-              Optional online sync is on the roadmap — opt-in, never required.
+              {t('privacy.roadmap')}
             </p>
           </div>
         </div>
@@ -353,17 +299,17 @@ export function LandingPage() {
             className="pointer-events-none absolute bottom-0 right-0 h-44 w-44 rotate-180 opacity-30"
           />
           <h2 className="relative mx-auto max-w-2xl text-3xl text-white sm:text-4xl">
-            Track your khorcha. Split your bhag. Keep your peace.
+            {t('finalCta.title')}
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-lg text-brand-100">
-            Free, offline, and yours. No sign-up required to start.
+            {t('finalCta.sub')}
           </p>
           <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/khorcha"
               className="btn w-full bg-turmeric-400 text-ink hover:bg-turmeric-300 sm:w-auto"
             >
-              Start tracking
+              {t('cta.startTracking')}
               <ArrowRight size={16} />
             </Link>
             <Link
@@ -371,7 +317,7 @@ export function LandingPage() {
               className="btn w-full bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20 sm:w-auto"
             >
               <Users size={16} />
-              Create a Bhag
+              {t('cta.createBhag')}
             </Link>
           </div>
         </div>
@@ -390,13 +336,13 @@ export function LandingPage() {
             <span className="text-lg font-display font-bold">Khorcha-Bhag</span>
           </div>
           <p className="max-w-md text-sm text-ink/55">
-            <span lang="bn">খরচ</span> (khorcha) = expense ·{' '}
-            <span lang="bn">ভাগ</span> (bhag) = to split. Track the spending,
-            split the bill.
+            <span lang="bn">খরচ</span> {t('footer.glossExpense')} ·{' '}
+            <span lang="bn">ভাগ</span> {t('footer.glossSplit')}{' '}
+            {t('footer.tagline')}
           </p>
           <p className="text-sm text-ink/45">
-            Made with <span aria-hidden="true">❤️</span> — offline-first ·{' '}
-            <span>© {YEAR} Khorcha-Bhag</span>
+            {t('footer.madeWith')} <span aria-hidden="true">❤️</span> —{' '}
+            {t('footer.offlineFirst')} · <span>© {YEAR} Khorcha-Bhag</span>
           </p>
         </div>
       </footer>
@@ -406,15 +352,18 @@ export function LandingPage() {
 
 /** Mini icon cluster mocking a category breakdown — for the Khorcha section. */
 function FeatureClusterKhorcha() {
+  const { t } = useTranslation('landing');
   const rows: readonly { icon: LucideIcon; label: string; pct: number }[] = [
-    { icon: Tags, label: 'Groceries', pct: 80 },
-    { icon: PieChart, label: 'Transport', pct: 55 },
-    { icon: BarChart3, label: 'Bills', pct: 35 },
+    { icon: Tags, label: t('mockKhorcha.groceries'), pct: 80 },
+    { icon: PieChart, label: t('mockKhorcha.transport'), pct: 55 },
+    { icon: BarChart3, label: t('mockKhorcha.bills'), pct: 35 },
   ];
   return (
     <div className="relative rounded-3xl border border-black/5 bg-gradient-to-br from-brand-50 to-white p-7 shadow-soft">
       <div className="flex items-center justify-between">
-        <h3 className="font-display text-lg font-bold">This month</h3>
+        <h3 className="font-display text-lg font-bold">
+          {t('common:labels.thisMonth')}
+        </h3>
         <span className="chip bg-brand-100 text-brand-800">৳ 12,480</span>
       </div>
       <div className="mt-6 space-y-4">
@@ -442,6 +391,7 @@ function FeatureClusterKhorcha() {
 
 /** Mini members + settle-up mock — for the Bhag section. */
 function FeatureClusterBhag() {
+  const { t } = useTranslation('landing');
   const members: readonly { name: string; amount: string; owes: boolean }[] = [
     { name: 'Anwesha', amount: '+ ৳ 640', owes: false },
     { name: 'Rishi', amount: '− ৳ 320', owes: true },
@@ -454,7 +404,9 @@ function FeatureClusterBhag() {
           <Layers size={18} className="text-turmeric-600" />
           Goa trip
         </h3>
-        <span className="chip bg-turmeric-100 text-turmeric-600">3 members</span>
+        <span className="chip bg-turmeric-100 text-turmeric-600">
+          {t('mockBhag.members', { n: 3 })}
+        </span>
       </div>
       <ul className="mt-6 space-y-2.5">
         {members.map(({ name, amount, owes }) => (
@@ -482,7 +434,7 @@ function FeatureClusterBhag() {
       </ul>
       <div className="mt-5 flex items-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-sm font-semibold text-white">
         <HeartHandshake size={16} />
-        Settle up in 2 payments
+        {t('mockBhag.settleUp', { n: 2 })}
       </div>
     </div>
   );

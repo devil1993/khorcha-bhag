@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import i18n from '@/i18n/config';
 import { useDataProvider } from '@/data/DataProviderContext';
 import { useAppStore } from '@/app/store';
 import { AppShell } from '@/components/AppShell';
@@ -27,20 +29,30 @@ function Splash() {
 
 export function App() {
   const provider = useDataProvider();
+  const { t } = useTranslation('common');
   const bootstrap = useAppStore((s) => s.bootstrap);
   const ready = useAppStore((s) => s.ready);
+  const language = useAppStore((s) => s.settings.language);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     bootstrap(provider).catch((e) => setError(String(e)));
   }, [bootstrap, provider]);
 
+  // The browser supplies the first guess; once a preference is loaded (or the
+  // user changes it in Settings) it becomes authoritative. See ADR 0012.
+  useEffect(() => {
+    if (language && i18n.language !== language) {
+      void i18n.changeLanguage(language);
+    }
+  }, [language]);
+
   if (error) {
     return (
       <div className="grid min-h-screen place-items-center p-6 text-center">
         <div>
           <h1 className="text-xl font-bold text-terracotta-600">
-            Something went wrong
+            {t('app.somethingWentWrong')}
           </h1>
           <p className="mt-2 text-sm text-ink/60">{error}</p>
         </div>

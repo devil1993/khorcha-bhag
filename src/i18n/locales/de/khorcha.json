@@ -1,0 +1,110 @@
+{
+  "dashboard": {
+    "title": "Übersicht",
+    "subtitle": "Wo dein Khorcha landet.",
+    "range": {
+      "month": "Diesen Monat",
+      "3months": "Letzte 3 Monate",
+      "all": "Gesamte Zeit"
+    },
+    "empty": {
+      "title": "Noch kein Khorcha",
+      "description": "Fang an, deine Ausgaben zu erfassen, und dein Dashboard füllt sich mit nützlichen Einblicken.",
+      "action": "Erste Ausgabe hinzufügen"
+    },
+    "stats": {
+      "totalSpent": "Gesamt ausgegeben",
+      "averagePerDay": "Durchschnitt / Tag",
+      "topCategory": "Top-Kategorie",
+      "expenses": "Ausgaben"
+    },
+    "byCategory": {
+      "heading": "Nach Kategorie",
+      "empty": "Nichts in diesem Zeitraum."
+    },
+    "monthlyTrend": {
+      "heading": "Monatstrend"
+    },
+    "recentExpenses": {
+      "heading": "Aktuelle Ausgaben",
+      "viewAll": "Alle anzeigen"
+    },
+    "fallback": {
+      "expense": "Ausgabe",
+      "uncategorised": "Ohne Kategorie"
+    }
+  },
+  "expenses": {
+    "title": "Ausgaben",
+    "subtitle": "Jede Taka, erfasst.",
+    "addButton": "Ausgabe hinzufügen",
+    "filterAriaLabel": "Nach Kategorie filtern",
+    "allCategories": "Alle Kategorien",
+    "empty": {
+      "titleAll": "Noch keine Ausgaben",
+      "titleFiltered": "Nichts in dieser Kategorie",
+      "descriptionNoCategories": "Füge zuerst eine Kategorie hinzu und erfasse dann deine Ausgaben.",
+      "descriptionHasCategories": "Tippe auf «Ausgabe hinzufügen», um deine erste Ausgabe zu erfassen."
+    },
+    "row": {
+      "editAria": "Ausgabe bearbeiten",
+      "deleteAria": "Ausgabe löschen",
+      "fallback": "Ausgabe",
+      "uncategorised": "Ohne Kategorie"
+    },
+    "editor": {
+      "titleAdd": "Ausgabe hinzufügen",
+      "titleEdit": "Ausgabe bearbeiten",
+      "categoryPlaceholder": "Kategorie auswählen",
+      "notePlaceholder": "z. B. Mittagessen mit dem Team"
+    },
+    "errors": {
+      "amountRequired": "Gib einen Betrag größer als null ein.",
+      "categoryRequired": "Wähle eine Kategorie."
+    },
+    "delete": {
+      "modalTitle": "Ausgabe löschen?",
+      "bodyPrefix": "Dadurch wird dauerhaft entfernt:",
+      "bodySuffix": "Dies kann nicht rückgängig gemacht werden."
+    }
+  },
+  "categories": {
+    "title": "Kategorien",
+    "subtitle": "Organisiere, wohin dein Geld geht.",
+    "newButton": "Neue Kategorie",
+    "empty": {
+      "title": "Noch keine Kategorien",
+      "description": "Erstelle ein paar Bereiche — Essen, Transport, Miete — um mit der Erfassung zu beginnen."
+    },
+    "card": {
+      "totalLabel": "{{amount}} Gesamt",
+      "editAria": "{{name}} bearbeiten",
+      "deleteAria": "{{name}} löschen"
+    },
+    "budget": {
+      "overBudget": "· über Budget",
+      "progressAria": "{{name}} Budget verwendet"
+    },
+    "editor": {
+      "titleAdd": "Neue Kategorie",
+      "titleEdit": "Kategorie bearbeiten",
+      "createButton": "Kategorie erstellen",
+      "iconLabel": "Symbol",
+      "colourLabel": "Farbe",
+      "monthlyBudgetLabel": "Monatliches Budget",
+      "monthlyBudgetHint": "Optional — leer lassen, wenn kein Budget gewünscht.",
+      "namePlaceholder": "z. B. Kaffeepausen"
+    },
+    "errors": {
+      "nameRequired": "Gib der Kategorie einen Namen.",
+      "budgetNegative": "Das Budget kann nicht negativ sein."
+    },
+    "delete": {
+      "modalTitle": "Kategorie löschen?",
+      "bodyNoExpenses": "<strong>{{name}}</strong> löschen? Dies kann nicht rückgängig gemacht werden.",
+      "bodyWithExpenses": "<strong>{{name}}</strong> löschen? Sie enthält <strong>{{n}} {{expenseWord}}</strong>, die ohne Kategorie verbleiben. Dies kann nicht rückgängig gemacht werden.",
+      "expenseSingular": "Ausgabe",
+      "expensePlural": "Ausgaben"
+    }
+  }
+}

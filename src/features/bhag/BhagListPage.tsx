@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Users, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { computeBalances } from '@/core/balances';
 import { formatMoney } from '@/core/money';
@@ -48,6 +49,7 @@ interface DraftMember {
 }
 
 function BhagCard({ bhag }: { bhag: Bhag }) {
+  const { t } = useTranslation('bhag');
   const groupExpenses = useAppStore((s) => s.groupExpenses);
   const settlements = useAppStore((s) => s.settlements);
 
@@ -99,12 +101,12 @@ function BhagCard({ bhag }: { bhag: Bhag }) {
         <div className="text-right">
           {settled ? (
             <span className="text-sm font-semibold text-ink/50">
-              All settled
+              {t('list.card.allSettled')}
             </span>
           ) : (
             <>
               <p className="text-[11px] font-semibold uppercase tracking-wide text-ink/40">
-                {owed ? 'you are owed' : 'you owe'}
+                {owed ? t('list.card.youAreOwed') : t('list.card.youOwe')}
               </p>
               <p
                 className={`text-base font-bold ${
@@ -128,6 +130,7 @@ function CreateBhagModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useTranslation('bhag');
   const addBhag = useAppStore((s) => s.addBhag);
   const displayName = useAppStore((s) => s.settings.displayName);
   const defaultCurrency = useAppStore((s) => s.settings.defaultCurrency);
@@ -169,14 +172,14 @@ function CreateBhagModal({
     setError(null);
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError('Please give your Bhag a name.');
+      setError(t('create.errorNoName'));
       return;
     }
     const cleaned = members
       .map((m) => ({ name: m.name.trim(), email: m.email.trim() }))
       .filter((m) => m.name);
     if (cleaned.length < 2) {
-      setError('Add at least two members to split with.');
+      setError(t('create.errorTooFewMembers'));
       return;
     }
     const built: Member[] = cleaned.map((m) => ({
@@ -195,34 +198,38 @@ function CreateBhagModal({
       });
       close();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not create the Bhag.');
+      setError(e instanceof Error ? e.message : t('create.errorSave'));
       setSaving(false);
     }
   }
 
   return (
-    <Modal open={open} onClose={close} title="Create a Bhag">
+    <Modal open={open} onClose={close} title={t('create.modalTitle')}>
       <div className="space-y-4">
-        <Field label="Name" htmlFor="bhag-name">
+        <Field label={t('common:fields.name')} htmlFor="bhag-name">
           <TextInput
             id="bhag-name"
             value={name}
-            placeholder="Goa Trip, Flat 3B, Lunch crew…"
+            placeholder={t('create.namePlaceholder')}
             onChange={(e) => setName(e.target.value)}
             autoFocus
           />
         </Field>
 
-        <Field label="Description" htmlFor="bhag-desc" hint="Optional">
+        <Field
+          label={t('common:fields.description')}
+          htmlFor="bhag-desc"
+          hint={t('common:labels.optional')}
+        >
           <TextInput
             id="bhag-desc"
             value={description}
-            placeholder="What's this group for?"
+            placeholder={t('create.descPlaceholder')}
             onChange={(e) => setDescription(e.target.value)}
           />
         </Field>
 
-        <Field label="Currency" htmlFor="bhag-currency">
+        <Field label={t('common:fields.currency')} htmlFor="bhag-currency">
           <Select
             id="bhag-currency"
             value={currency}
@@ -237,22 +244,26 @@ function CreateBhagModal({
         </Field>
 
         <div>
-          <span className="label">Members</span>
+          <span className="label">{t('create.membersLabel')}</span>
           <div className="space-y-2">
             {members.map((m, i) => (
               <div key={m.key} className="flex items-start gap-2">
                 <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
                   <TextInput
-                    aria-label={`Member ${i + 1} name`}
+                    aria-label={t('create.memberNameAria', { n: i + 1 })}
                     value={m.name}
-                    placeholder={i === 0 ? 'You' : 'Name'}
+                    placeholder={
+                      i === 0
+                        ? t('create.memberNamePlaceholder')
+                        : t('create.memberNameOtherPlaceholder')
+                    }
                     onChange={(e) => updateMember(m.key, { name: e.target.value })}
                   />
                   <TextInput
-                    aria-label={`Member ${i + 1} email`}
+                    aria-label={t('create.memberEmailAria', { n: i + 1 })}
                     type="email"
                     value={m.email}
-                    placeholder="email (optional)"
+                    placeholder={t('create.memberEmailPlaceholder')}
                     onChange={(e) =>
                       updateMember(m.key, { email: e.target.value })
                     }
@@ -261,7 +272,7 @@ function CreateBhagModal({
                 <Button
                   variant="ghost"
                   type="button"
-                  aria-label={`Remove member ${i + 1}`}
+                  aria-label={t('create.removeMemberAria', { n: i + 1 })}
                   className="!px-2.5"
                   disabled={members.length <= 1}
                   onClick={() =>
@@ -284,7 +295,7 @@ function CreateBhagModal({
               ])
             }
           >
-            <Plus size={16} /> Add member
+            <Plus size={16} /> {t('create.addMemberBtn')}
           </Button>
         </div>
 
@@ -294,10 +305,10 @@ function CreateBhagModal({
 
         <div className="flex justify-end gap-2 pt-1">
           <Button variant="ghost" type="button" onClick={close}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="button" onClick={submit} disabled={saving}>
-            Create Bhag
+            {t('create.submitBtn')}
           </Button>
         </div>
       </div>
@@ -306,6 +317,7 @@ function CreateBhagModal({
 }
 
 export function BhagListPage() {
+  const { t } = useTranslation('bhag');
   const bhags = useAppStore((s) => s.bhags);
   const [creating, setCreating] = useState(false);
 
@@ -318,24 +330,22 @@ export function BhagListPage() {
     <div className="mx-auto w-full max-w-5xl px-4 py-6">
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Your Bhags</h1>
-          <p className="text-sm text-ink/60">
-            Split shared expenses and keep everyone square.
-          </p>
+          <h1 className="text-2xl font-bold">{t('list.heading')}</h1>
+          <p className="text-sm text-ink/60">{t('list.subtitle')}</p>
         </div>
         <Button onClick={() => setCreating(true)}>
-          <Plus size={18} /> Create a Bhag
+          <Plus size={18} /> {t('list.createBtn')}
         </Button>
       </header>
 
       {sorted.length === 0 ? (
         <EmptyState
           icon={<Users size={36} />}
-          title="No Bhags yet"
-          description="Create a group to start splitting expenses with friends, flatmates, or your travel crew."
+          title={t('list.empty.title')}
+          description={t('list.empty.description')}
           action={
             <Button onClick={() => setCreating(true)}>
-              <Plus size={18} /> Create a Bhag
+              <Plus size={18} /> {t('list.createBtn')}
             </Button>
           }
         />

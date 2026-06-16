@@ -1,0 +1,39 @@
+{
+  "brand": "Khorcha-Bhag",
+  "nav": {
+    "dashboard": "Übersicht",
+    "expenses": "Ausgaben",
+    "categories": "Kategorien",
+    "bhags": "Bhags",
+    "settings": "Einstellungen"
+  },
+  "shell": {
+    "offlineNote": "Offline-Modus · Daten bleiben auf diesem Gerät"
+  },
+  "app": {
+    "somethingWentWrong": "Etwas ist schiefgelaufen"
+  },
+  "actions": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saveChanges": "Änderungen speichern",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "create": "Erstellen",
+    "close": "Schließen",
+    "dismiss": "Ausblenden"
+  },
+  "fields": {
+    "amount": "Betrag",
+    "date": "Datum",
+    "note": "Notiz",
+    "description": "Beschreibung",
+    "name": "Name",
+    "category": "Kategorie",
+    "currency": "Währung"
+  },
+  "labels": {
+    "thisMonth": "Diesen Monat",
+    "optional": "Optional"
+  }
+}

@@ -10,6 +10,7 @@
 import { useMemo, useState } from 'react';
 import { startOfMonth } from 'date-fns';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { useTranslation, Trans } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { formatMoney, toMajor, toMinor } from '@/core/money';
 import {
@@ -51,6 +52,8 @@ function emptyDraft(): DraftState {
 }
 
 export function CategoriesPage() {
+  const { t } = useTranslation('khorcha');
+
   const categories = useAppStore((s) => s.categories);
   const expenses = useAppStore((s) => s.expenses);
   const currency = useAppStore((s) => s.settings.defaultCurrency);
@@ -104,14 +107,14 @@ export function CategoriesPage() {
   async function handleSave() {
     const name = draft.name.trim();
     if (!name) {
-      setError('Give the category a name.');
+      setError(t('categories.errors.nameRequired'));
       return;
     }
     const trimmedBudget = draft.budget.trim();
     const budgetMinor =
       trimmedBudget === '' ? undefined : toMinor(trimmedBudget);
     if (budgetMinor != null && budgetMinor < 0) {
-      setError('Budget cannot be negative.');
+      setError(t('categories.errors.budgetNegative'));
       return;
     }
     const patch = {
@@ -142,21 +145,21 @@ export function CategoriesPage() {
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl">Categories</h1>
-          <p className="text-sm text-ink/60">Organise where your money goes.</p>
+          <h1 className="text-2xl">{t('categories.title')}</h1>
+          <p className="text-sm text-ink/60">{t('categories.subtitle')}</p>
         </div>
         <Button onClick={openAdd}>
-          <Plus size={18} /> New category
+          <Plus size={18} /> {t('categories.newButton')}
         </Button>
       </div>
 
       {categories.length === 0 ? (
         <EmptyState
-          title="No categories yet"
-          description="Create a few buckets — food, transport, rent — to start tracking."
+          title={t('categories.empty.title')}
+          description={t('categories.empty.description')}
           action={
             <Button onClick={openAdd}>
-              <Plus size={18} /> New category
+              <Plus size={18} /> {t('categories.newButton')}
             </Button>
           }
         />
@@ -187,13 +190,15 @@ export function CategoriesPage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-ink">{c.name}</p>
                     <p className="text-xs text-ink/50">
-                      {formatMoney(total, currency)} total
+                      {t('categories.card.totalLabel', {
+                        amount: formatMoney(total, currency),
+                      })}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center">
                     <button
                       type="button"
-                      aria-label={`Edit ${c.name}`}
+                      aria-label={t('categories.card.editAria', { name: c.name })}
                       className="rounded-full p-1.5 text-ink/50 hover:bg-black/5"
                       onClick={() => openEdit(c)}
                     >
@@ -201,7 +206,7 @@ export function CategoriesPage() {
                     </button>
                     <button
                       type="button"
-                      aria-label={`Delete ${c.name}`}
+                      aria-label={t('categories.card.deleteAria', { name: c.name })}
                       className="rounded-full p-1.5 text-terracotta-500 hover:bg-terracotta-400/10"
                       onClick={() => setPendingDelete(c)}
                     >
@@ -213,14 +218,14 @@ export function CategoriesPage() {
                 {rawPct != null && budget != null && (
                   <div>
                     <div className="mb-1 flex items-baseline justify-between text-xs">
-                      <span className="text-ink/50">This month</span>
+                      <span className="text-ink/50">{t('common:labels.thisMonth')}</span>
                       <span
                         className={clsx(
                           'font-semibold tabular-nums',
                           over ? 'text-terracotta-600' : 'text-ink/70',
                         )}
                       >
-                        {rawPct}%{over && ' · over budget'}
+                        {rawPct}%{over && ` ${t('categories.budget.overBudget')}`}
                       </span>
                     </div>
                     <div
@@ -229,7 +234,7 @@ export function CategoriesPage() {
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={barPct ?? 0}
-                      aria-label={`${c.name} budget used`}
+                      aria-label={t('categories.budget.progressAria', { name: c.name })}
                     >
                       <div
                         className="h-full rounded-full transition-all"
@@ -255,7 +260,7 @@ export function CategoriesPage() {
       <Modal
         open={editorOpen}
         onClose={() => setEditorOpen(false)}
-        title={editingId ? 'Edit category' : 'New category'}
+        title={editingId ? t('categories.editor.titleEdit') : t('categories.editor.titleAdd')}
       >
         <form
           className="space-y-4"
@@ -264,11 +269,11 @@ export function CategoriesPage() {
             void handleSave();
           }}
         >
-          <Field label="Name" htmlFor="cat-name">
+          <Field label={t('common:fields.name')} htmlFor="cat-name">
             <TextInput
               id="cat-name"
               type="text"
-              placeholder="e.g. Coffee runs"
+              placeholder={t('categories.editor.namePlaceholder')}
               autoFocus
               value={draft.name}
               onChange={(e) =>
@@ -277,7 +282,7 @@ export function CategoriesPage() {
             />
           </Field>
 
-          <Field label="Icon">
+          <Field label={t('categories.editor.iconLabel')}>
             <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
               {ICON_CHOICES.map((name) => {
                 const active = draft.icon === name;
@@ -309,7 +314,7 @@ export function CategoriesPage() {
             </div>
           </Field>
 
-          <Field label="Colour">
+          <Field label={t('categories.editor.colourLabel')}>
             <div className="flex flex-wrap gap-2">
               {COLOR_CHOICES.map((color) => {
                 const active = draft.color === color;
@@ -334,9 +339,9 @@ export function CategoriesPage() {
           </Field>
 
           <Field
-            label="Monthly budget"
+            label={t('categories.editor.monthlyBudgetLabel')}
             htmlFor="cat-budget"
-            hint="Optional — leave blank for no budget."
+            hint={t('categories.editor.monthlyBudgetHint')}
           >
             <TextInput
               id="cat-budget"
@@ -360,10 +365,12 @@ export function CategoriesPage() {
               variant="ghost"
               onClick={() => setEditorOpen(false)}
             >
-              Cancel
+              {t('common:actions.cancel')}
             </Button>
             <Button type="submit">
-              {editingId ? 'Save changes' : 'Create category'}
+              {editingId
+                ? t('common:actions.saveChanges')
+                : t('categories.editor.createButton')}
             </Button>
           </div>
         </form>
@@ -373,29 +380,38 @@ export function CategoriesPage() {
       <Modal
         open={pendingDelete !== null}
         onClose={() => setPendingDelete(null)}
-        title="Delete category?"
+        title={t('categories.delete.modalTitle')}
       >
         <p className="text-sm text-ink/70">
-          Delete{' '}
-          <span className="font-semibold">{pendingDelete?.name}</span>?
-          {deleteCount > 0 && (
-            <>
-              {' '}
-              It has{' '}
-              <span className="font-semibold text-terracotta-600">
-                {deleteCount} {deleteCount === 1 ? 'expense' : 'expenses'}
-              </span>{' '}
-              that will become uncategorised.
-            </>
-          )}{' '}
-          This can't be undone.
+          {deleteCount > 0 ? (
+            <Trans
+              t={t}
+              i18nKey="categories.delete.bodyWithExpenses"
+              values={{
+                name: pendingDelete?.name ?? '',
+                n: deleteCount,
+                expenseWord:
+                  deleteCount === 1
+                    ? t('categories.delete.expenseSingular')
+                    : t('categories.delete.expensePlural'),
+              }}
+              components={{ strong: <strong /> }}
+            />
+          ) : (
+            <Trans
+              t={t}
+              i18nKey="categories.delete.bodyNoExpenses"
+              values={{ name: pendingDelete?.name ?? '' }}
+              components={{ strong: <strong /> }}
+            />
+          )}
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setPendingDelete(null)}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button variant="danger" onClick={() => void confirmDelete()}>
-            Delete
+            {t('common:actions.delete')}
           </Button>
         </div>
       </Modal>

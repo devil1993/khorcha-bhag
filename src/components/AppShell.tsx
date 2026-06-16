@@ -12,24 +12,29 @@ import {
   Wallet,
 } from 'lucide-react';
 import { clsx } from 'clsx';
+import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 
 interface NavItem {
   to: string;
+  /** Key into the `common:nav` namespace. */
+  labelKey: string;
   label: string;
   icon: ReactNode;
   end?: boolean;
 }
 
-const NAV: NavItem[] = [
-  { to: '/khorcha', label: 'Dashboard', icon: <LayoutDashboard size={20} />, end: true },
-  { to: '/khorcha/expenses', label: 'Expenses', icon: <ReceiptText size={20} /> },
-  { to: '/khorcha/categories', label: 'Categories', icon: <Tags size={20} /> },
-  { to: '/bhag', label: 'Bhags', icon: <Users size={20} /> },
-  { to: '/settings', label: 'Settings', icon: <SettingsIcon size={20} /> },
+const NAV: Omit<NavItem, 'label'>[] = [
+  { to: '/khorcha', labelKey: 'nav.dashboard', icon: <LayoutDashboard size={20} />, end: true },
+  { to: '/khorcha/expenses', labelKey: 'nav.expenses', icon: <ReceiptText size={20} /> },
+  { to: '/khorcha/categories', labelKey: 'nav.categories', icon: <Tags size={20} /> },
+  { to: '/bhag', labelKey: 'nav.bhags', icon: <Users size={20} /> },
+  { to: '/settings', labelKey: 'nav.settings', icon: <SettingsIcon size={20} /> },
 ];
 
 export function AppShell() {
+  const { t } = useTranslation('common');
+  const items: NavItem[] = NAV.map((item) => ({ ...item, label: t(item.labelKey) }));
   return (
     <div className="min-h-screen md:flex">
       {/* Desktop sidebar */}
@@ -43,12 +48,12 @@ export function AppShell() {
           </span>
         </NavLink>
         <nav className="flex flex-col gap-1">
-          {NAV.map((item) => (
+          {items.map((item) => (
             <NavItem key={item.to} {...item} />
           ))}
         </nav>
         <p className="mt-auto pt-6 text-xs text-ink/40">
-          Offline mode · data stays on this device
+          {t('shell.offlineNote')}
         </p>
       </aside>
 
@@ -61,7 +66,7 @@ export function AppShell() {
 
       {/* Mobile bottom tab bar */}
       <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-black/5 bg-white/95 backdrop-blur md:hidden">
-        {NAV.map((item) => (
+        {items.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

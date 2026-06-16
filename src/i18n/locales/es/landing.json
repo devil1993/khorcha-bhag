@@ -1,0 +1,101 @@
+{
+  "header": { "openApp": "Abrir la app" },
+  "hero": {
+    "punNote": "— “dividir el gasto”, en bengalí",
+    "trackYour": "Registra tu",
+    "splitYour": "Divide tu",
+    "lead": "Una cartera sin conexión para tus gastos personales y una forma justa de repartir costes con la gente con la que compartes la vida — viajes, pisos, cenas. Sin cuentas, sin servidores, sin complicaciones."
+  },
+  "cta": {
+    "startTracking": "Empezar a registrar",
+    "createBhag": "Crear un Bhag",
+    "openTracker": "Abrir el registro"
+  },
+  "badges": {
+    "offline": "Funciona sin conexión",
+    "pwa": "PWA instalable",
+    "noSignup": "Sin registro"
+  },
+  "stats": {
+    "offline": {
+      "title": "Sin conexión primero",
+      "copy": "Anota gastos en cualquier sitio — el tren, el mercado, una zona sin cobertura."
+    },
+    "charts": {
+      "title": "Gráficos e ideas",
+      "copy": "Mira a dónde se fue el mes, por categoría y a lo largo del tiempo."
+    },
+    "splitting": {
+      "title": "Reparto justo",
+      "copy": "Partes iguales, por porcentaje o personalizadas — salda cuentas sin líos."
+    },
+    "export": {
+      "title": "Exportar CSV / JSON",
+      "copy": "Tus datos son tuyos. Expórtalos cuando quieras, sin ataduras."
+    }
+  },
+  "khorcha": {
+    "eyebrow": "খরচ · registro de gastos",
+    "title": "Khorcha — tu registro de gastos",
+    "body": "Captura cada gasto en el momento en que ocurre. Etiquétalo, clasifícalo y deja que el panel convierta tus hábitos en gráficos claros y honestos — todo guardado en tu dispositivo.",
+    "bullets": [
+      "Registro rápido de gastos con categorías inteligentes",
+      "Un panel con tendencias y desglose por categoría",
+      "Busca, filtra y exporta cada transacción"
+    ]
+  },
+  "bhag": {
+    "eyebrow": "ভাগ · reparte con justicia",
+    "title": "Khorcha-Bhag — reparte con tu gente",
+    "body": "Crea un Bhag para cualquier gasto compartido, añade al grupo y repártelo como sea justo — a partes iguales, por porcentaje o por partes personalizadas. Nosotros hacemos las cuentas incómodas para que nadie tenga que hacerlas.",
+    "bullets": [
+      "Repartos iguales, por porcentaje y por partes personalizadas",
+      "Invita a miembros y sigue cada saldo",
+      "Saldo mínimo: la menor cantidad de pagos posible"
+    ]
+  },
+  "how": {
+    "eyebrow": "tres pasos",
+    "title": "Cómo funciona Khorcha-Bhag",
+    "stepLabel": "Paso {{num}}"
+  },
+  "steps": {
+    "track": {
+      "title": "Registra tu khorcha",
+      "copy": "Añade gastos en segundos, etiquétalos por categoría y mira cómo se ilumina tu panel."
+    },
+    "create": {
+      "title": "Crea un Bhag",
+      "copy": "Inicia un grupo compartido para un viaje, un piso o una cena, e invita a tu gente."
+    },
+    "settle": {
+      "title": "Salda el bhag",
+      "copy": "Calculamos quién debe a quién con la menor cantidad de transferencias. Paga y sigue adelante."
+    }
+  },
+  "privacy": {
+    "title": "Tus datos se quedan en tu dispositivo",
+    "body": "Khorcha-Bhag es sin conexión por diseño. Todo lo que anotas vive en tu navegador — sin cuenta que crear, nada que subir, nada que rastrear. Instálala como una app y simplemente funciona, incluso sin señal.",
+    "roadmap": "La sincronización en línea opcional está en la hoja de ruta — opcional, nunca obligatoria."
+  },
+  "finalCta": {
+    "title": "Registra tu khorcha. Divide tu bhag. Mantén la paz.",
+    "sub": "Gratis, sin conexión y tuya. No hace falta registrarse para empezar."
+  },
+  "footer": {
+    "glossExpense": "(khorcha) = gasto",
+    "glossSplit": "(bhag) = dividir.",
+    "tagline": "Registra el gasto, divide la cuenta.",
+    "madeWith": "Hecho con",
+    "offlineFirst": "sin conexión primero"
+  },
+  "mockKhorcha": {
+    "groceries": "Compra",
+    "transport": "Transporte",
+    "bills": "Facturas"
+  },
+  "mockBhag": {
+    "members": "{{n}} miembros",
+    "settleUp": "Salda en {{n}} pagos"
+  }
+}

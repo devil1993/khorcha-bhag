@@ -1,0 +1,76 @@
+{
+  "title": "Settings",
+  "subtitle": "Manage your profile, back up your data, and keep things tidy.",
+  "profile": {
+    "title": "Profile & preferences",
+    "description": "How you appear in shared Bhags, plus your language and default currency."
+  },
+  "displayName": {
+    "label": "Display name",
+    "hint": "Shown as “you” when splitting expenses offline.",
+    "placeholder": "Your name",
+    "updated": "Display name updated."
+  },
+  "currency": {
+    "label": "Default currency",
+    "updated": "Default currency set to {{code}}."
+  },
+  "language": {
+    "label": "Language",
+    "hint": "Defaults to your browser's language. English, Spanish and German are available.",
+    "updated": "Language set to {{name}}."
+  },
+  "export": {
+    "title": "Export data",
+    "description": "Download a full backup or share human-readable reports.",
+    "backupJson": "Backup all data (JSON)",
+    "expensesCsv": "Expenses (CSV)",
+    "backupDownloaded": "Backup downloaded.",
+    "backupError": "Could not build the backup. Please try again.",
+    "expensesExported": "Exported {{n}} expense(s) to CSV.",
+    "perBhag": "Per-Bhag report",
+    "createToExport": "Create a Bhag to export its expenses and final balances.",
+    "chooseBhagAria": "Choose a Bhag",
+    "chooseBhagOption": "Choose a Bhag…",
+    "reportCsv": "Report (CSV)",
+    "reportJson": "Report (JSON)",
+    "bhagCsvExported": "Exported \"{{name}}\" expenses to CSV.",
+    "bhagJsonExported": "Exported \"{{name}}\" report (JSON)."
+  },
+  "restore": {
+    "title": "Import / restore",
+    "description": "Restore from a backup file you exported earlier.",
+    "warning": "Restoring <strong>replaces all data</strong> currently on this device. Consider backing up first.",
+    "choose": "Choose backup file…",
+    "readError": "Could not read that file.",
+    "invalidBackup": "That file is not a valid Khorcha-Bhag backup (version 1).",
+    "invalidJson": "That file is not valid JSON.",
+    "restored": "Backup restored. All data was replaced.",
+    "restoreFailed": "Restore failed. Your existing data is unchanged."
+  },
+  "online": {
+    "title": "Online mode",
+    "description": "Sync and share across devices — coming soon.",
+    "chip": "Planned",
+    "body": "Khorcha-Bhag is <strong>offline-first</strong>: your data lives only on this device right now. An online mode with secure sign-in (Firebase auth) and live Bhag sharing is on the roadmap — the architecture already makes room for it.",
+    "goOnline": "Go online",
+    "comingSoon": "Coming soon"
+  },
+  "danger": {
+    "title": "Danger zone",
+    "description": "Irreversible actions. Please be careful.",
+    "reset": "Reset all data",
+    "resetDone": "All data has been reset.",
+    "resetFailed": "Reset failed. Please try again."
+  },
+  "importModal": {
+    "title": "Restore from backup?",
+    "body": "This will <strong>replace everything</strong> currently on this device with the contents of the backup file. This cannot be undone.",
+    "confirm": "Replace my data"
+  },
+  "resetModal": {
+    "title": "Reset all data?",
+    "body": "This permanently deletes all expenses, Bhags, and settlements on this device. Your profile and preferences are kept. This cannot be undone — export a backup first if you might need it.",
+    "confirm": "Yes, reset everything"
+  }
+}

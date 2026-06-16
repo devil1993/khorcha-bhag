@@ -1,0 +1,76 @@
+{
+  "title": "Einstellungen",
+  "subtitle": "Verwalte dein Profil, sichere deine Daten und halte alles ordentlich.",
+  "profile": {
+    "title": "Profil & Einstellungen",
+    "description": "Wie du in geteilten Bhags erscheinst, sowie deine Sprache und Standardwährung."
+  },
+  "displayName": {
+    "label": "Anzeigename",
+    "hint": "Wird offline als „du“ beim Aufteilen von Ausgaben angezeigt.",
+    "placeholder": "Dein Name",
+    "updated": "Anzeigename aktualisiert."
+  },
+  "currency": {
+    "label": "Standardwährung",
+    "updated": "Standardwährung auf {{code}} gesetzt."
+  },
+  "language": {
+    "label": "Sprache",
+    "hint": "Standardmäßig die Sprache deines Browsers. Englisch, Spanisch und Deutsch sind verfügbar.",
+    "updated": "Sprache auf {{name}} gesetzt."
+  },
+  "export": {
+    "title": "Daten exportieren",
+    "description": "Lade eine vollständige Sicherung herunter oder teile lesbare Berichte.",
+    "backupJson": "Alle Daten sichern (JSON)",
+    "expensesCsv": "Ausgaben (CSV)",
+    "backupDownloaded": "Sicherung heruntergeladen.",
+    "backupError": "Sicherung konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "expensesExported": "{{n}} Ausgabe(n) als CSV exportiert.",
+    "perBhag": "Bericht pro Bhag",
+    "createToExport": "Erstelle ein Bhag, um seine Ausgaben und Endsalden zu exportieren.",
+    "chooseBhagAria": "Wähle ein Bhag",
+    "chooseBhagOption": "Wähle ein Bhag…",
+    "reportCsv": "Bericht (CSV)",
+    "reportJson": "Bericht (JSON)",
+    "bhagCsvExported": "Ausgaben von \"{{name}}\" als CSV exportiert.",
+    "bhagJsonExported": "Bericht von \"{{name}}\" exportiert (JSON)."
+  },
+  "restore": {
+    "title": "Importieren / wiederherstellen",
+    "description": "Stelle aus einer zuvor exportierten Sicherungsdatei wieder her.",
+    "warning": "Das Wiederherstellen <strong>ersetzt alle Daten</strong>, die sich derzeit auf diesem Gerät befinden. Erwäge, vorher eine Sicherung zu erstellen.",
+    "choose": "Sicherungsdatei wählen…",
+    "readError": "Diese Datei konnte nicht gelesen werden.",
+    "invalidBackup": "Diese Datei ist keine gültige Khorcha-Bhag-Sicherung (Version 1).",
+    "invalidJson": "Diese Datei ist kein gültiges JSON.",
+    "restored": "Sicherung wiederhergestellt. Alle Daten wurden ersetzt.",
+    "restoreFailed": "Wiederherstellung fehlgeschlagen. Deine vorhandenen Daten bleiben unverändert."
+  },
+  "online": {
+    "title": "Online-Modus",
+    "description": "Geräteübergreifend synchronisieren und teilen — demnächst.",
+    "chip": "Geplant",
+    "body": "Khorcha-Bhag ist <strong>offline-first</strong>: Deine Daten liegen derzeit nur auf diesem Gerät. Ein Online-Modus mit sicherer Anmeldung (Firebase auth) und Live-Bhag-Sharing ist auf der Roadmap — die Architektur lässt bereits Raum dafür.",
+    "goOnline": "Online gehen",
+    "comingSoon": "Demnächst"
+  },
+  "danger": {
+    "title": "Gefahrenzone",
+    "description": "Unumkehrbare Aktionen. Bitte sei vorsichtig.",
+    "reset": "Alle Daten zurücksetzen",
+    "resetDone": "Alle Daten wurden zurückgesetzt.",
+    "resetFailed": "Zurücksetzen fehlgeschlagen. Bitte versuche es erneut."
+  },
+  "importModal": {
+    "title": "Aus Sicherung wiederherstellen?",
+    "body": "Dies <strong>ersetzt alles</strong>, was sich derzeit auf diesem Gerät befindet, durch den Inhalt der Sicherungsdatei. Dies kann nicht rückgängig gemacht werden.",
+    "confirm": "Meine Daten ersetzen"
+  },
+  "resetModal": {
+    "title": "Alle Daten zurücksetzen?",
+    "body": "Dies löscht dauerhaft alle Ausgaben, Bhags und Ausgleiche auf diesem Gerät. Dein Profil und deine Einstellungen bleiben erhalten. Dies kann nicht rückgängig gemacht werden — exportiere zuerst eine Sicherung, falls du sie brauchst.",
+    "confirm": "Ja, alles zurücksetzen"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Ajustes",
+  "subtitle": "Gestiona tu perfil, haz copias de seguridad de tus datos y mantén todo en orden.",
+  "profile": {
+    "title": "Perfil y preferencias",
+    "description": "Cómo apareces en los Bhags compartidos, además de tu idioma y moneda predeterminada."
+  },
+  "displayName": {
+    "label": "Nombre visible",
+    "hint": "Se muestra como “tú” al repartir gastos sin conexión.",
+    "placeholder": "Tu nombre",
+    "updated": "Nombre visible actualizado."
+  },
+  "currency": {
+    "label": "Moneda predeterminada",
+    "updated": "Moneda predeterminada establecida en {{code}}."
+  },
+  "language": {
+    "label": "Idioma",
+    "hint": "Por defecto usa el idioma de tu navegador. Disponible en inglés, español y alemán.",
+    "updated": "Idioma establecido en {{name}}."
+  },
+  "export": {
+    "title": "Exportar datos",
+    "description": "Descarga una copia completa o comparte informes legibles.",
+    "backupJson": "Copia de todos los datos (JSON)",
+    "expensesCsv": "Gastos (CSV)",
+    "backupDownloaded": "Copia de seguridad descargada.",
+    "backupError": "No se pudo crear la copia. Inténtalo de nuevo.",
+    "expensesExported": "Se exportaron {{n}} gasto(s) a CSV.",
+    "perBhag": "Informe por Bhag",
+    "createToExport": "Crea un Bhag para exportar sus gastos y saldos finales.",
+    "chooseBhagAria": "Elige un Bhag",
+    "chooseBhagOption": "Elige un Bhag…",
+    "reportCsv": "Informe (CSV)",
+    "reportJson": "Informe (JSON)",
+    "bhagCsvExported": "Se exportaron los gastos de \"{{name}}\" a CSV.",
+    "bhagJsonExported": "Se exportó el informe de \"{{name}}\" (JSON)."
+  },
+  "restore": {
+    "title": "Importar / restaurar",
+    "description": "Restaura desde un archivo de copia que exportaste antes.",
+    "warning": "Restaurar <strong>reemplaza todos los datos</strong> que hay ahora en este dispositivo. Considera hacer una copia primero.",
+    "choose": "Elegir archivo de copia…",
+    "readError": "No se pudo leer ese archivo.",
+    "invalidBackup": "Ese archivo no es una copia válida de Khorcha-Bhag (versión 1).",
+    "invalidJson": "Ese archivo no es un JSON válido.",
+    "restored": "Copia restaurada. Se reemplazaron todos los datos.",
+    "restoreFailed": "La restauración falló. Tus datos actuales no han cambiado."
+  },
+  "online": {
+    "title": "Modo en línea",
+    "description": "Sincroniza y comparte entre dispositivos — próximamente.",
+    "chip": "Planeado",
+    "body": "Khorcha-Bhag es <strong>sin conexión primero</strong>: tus datos viven solo en este dispositivo por ahora. Un modo en línea con inicio de sesión seguro (Firebase auth) y uso compartido de Bhags en vivo está en la hoja de ruta — la arquitectura ya deja espacio para ello.",
+    "goOnline": "Conectarse",
+    "comingSoon": "Próximamente"
+  },
+  "danger": {
+    "title": "Zona de peligro",
+    "description": "Acciones irreversibles. Ten cuidado.",
+    "reset": "Restablecer todos los datos",
+    "resetDone": "Se han restablecido todos los datos.",
+    "resetFailed": "El restablecimiento falló. Inténtalo de nuevo."
+  },
+  "importModal": {
+    "title": "¿Restaurar desde la copia?",
+    "body": "Esto <strong>reemplazará todo</strong> lo que hay ahora en este dispositivo por el contenido del archivo de copia. No se puede deshacer.",
+    "confirm": "Reemplazar mis datos"
+  },
+  "resetModal": {
+    "title": "¿Restablecer todos los datos?",
+    "body": "Esto elimina de forma permanente todos los gastos, Bhags y saldos de este dispositivo. Tu perfil y preferencias se conservan. No se puede deshacer — exporta una copia primero por si la necesitas.",
+    "confirm": "Sí, restablecer todo"
+  }
+}

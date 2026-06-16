@@ -1,0 +1,110 @@
+{
+  "dashboard": {
+    "title": "Panel",
+    "subtitle": "A dónde va tu khorcha.",
+    "range": {
+      "month": "Este mes",
+      "3months": "Últimos 3 meses",
+      "all": "Todo el tiempo"
+    },
+    "empty": {
+      "title": "Aún sin khorcha",
+      "description": "Empieza a registrar tus gastos y tu panel se llenará de información.",
+      "action": "Añade tu primer gasto"
+    },
+    "stats": {
+      "totalSpent": "Total gastado",
+      "averagePerDay": "Promedio / día",
+      "topCategory": "Categoría principal",
+      "expenses": "Gastos"
+    },
+    "byCategory": {
+      "heading": "Por categoría",
+      "empty": "Nada en este período."
+    },
+    "monthlyTrend": {
+      "heading": "Tendencia mensual"
+    },
+    "recentExpenses": {
+      "heading": "Gastos recientes",
+      "viewAll": "Ver todos"
+    },
+    "fallback": {
+      "expense": "Gasto",
+      "uncategorised": "Sin categoría"
+    }
+  },
+  "expenses": {
+    "title": "Gastos",
+    "subtitle": "Cada taka, registrado.",
+    "addButton": "Añadir gasto",
+    "filterAriaLabel": "Filtrar por categoría",
+    "allCategories": "Todas las categorías",
+    "empty": {
+      "titleAll": "Aún sin gastos",
+      "titleFiltered": "Nada en esta categoría",
+      "descriptionNoCategories": "Añade una categoría primero y luego empieza a registrar gastos.",
+      "descriptionHasCategories": "Toca «Añadir gasto» para registrar tu primer gasto."
+    },
+    "row": {
+      "editAria": "Editar gasto",
+      "deleteAria": "Eliminar gasto",
+      "fallback": "Gasto",
+      "uncategorised": "Sin categoría"
+    },
+    "editor": {
+      "titleAdd": "Añadir gasto",
+      "titleEdit": "Editar gasto",
+      "categoryPlaceholder": "Selecciona una categoría",
+      "notePlaceholder": "p. ej. Almuerzo con el equipo"
+    },
+    "errors": {
+      "amountRequired": "Introduce un importe mayor que cero.",
+      "categoryRequired": "Elige una categoría."
+    },
+    "delete": {
+      "modalTitle": "¿Eliminar gasto?",
+      "bodyPrefix": "Esto eliminará de forma permanente",
+      "bodySuffix": "Esta acción no se puede deshacer."
+    }
+  },
+  "categories": {
+    "title": "Categorías",
+    "subtitle": "Organiza a dónde va tu dinero.",
+    "newButton": "Nueva categoría",
+    "empty": {
+      "title": "Aún sin categorías",
+      "description": "Crea algunos apartados — comida, transporte, alquiler — para empezar a registrar."
+    },
+    "card": {
+      "totalLabel": "{{amount}} total",
+      "editAria": "Editar {{name}}",
+      "deleteAria": "Eliminar {{name}}"
+    },
+    "budget": {
+      "overBudget": "· fuera de presupuesto",
+      "progressAria": "{{name}} presupuesto usado"
+    },
+    "editor": {
+      "titleAdd": "Nueva categoría",
+      "titleEdit": "Editar categoría",
+      "createButton": "Crear categoría",
+      "iconLabel": "Icono",
+      "colourLabel": "Color",
+      "monthlyBudgetLabel": "Presupuesto mensual",
+      "monthlyBudgetHint": "Opcional — deja en blanco para no establecer presupuesto.",
+      "namePlaceholder": "p. ej. Cafeterías"
+    },
+    "errors": {
+      "nameRequired": "Dale un nombre a la categoría.",
+      "budgetNegative": "El presupuesto no puede ser negativo."
+    },
+    "delete": {
+      "modalTitle": "¿Eliminar categoría?",
+      "bodyNoExpenses": "¿Eliminar <strong>{{name}}</strong>? Esta acción no se puede deshacer.",
+      "bodyWithExpenses": "¿Eliminar <strong>{{name}}</strong>? Tiene <strong>{{n}} {{expenseWord}}</strong> que quedarán sin categoría. Esta acción no se puede deshacer.",
+      "expenseSingular": "gasto",
+      "expensePlural": "gastos"
+    }
+  }
+}

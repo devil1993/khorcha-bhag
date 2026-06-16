@@ -1,0 +1,101 @@
+{
+  "header": { "openApp": "Open app" },
+  "hero": {
+    "punNote": "— “split the spending”, in Bengali",
+    "trackYour": "Track your",
+    "splitYour": "Split your",
+    "lead": "An offline-first wallet for your personal spending and a fair way to split costs with the people you share life with — trips, flatmates, dinners. No accounts, no servers, no fuss."
+  },
+  "cta": {
+    "startTracking": "Start tracking",
+    "createBhag": "Create a Bhag",
+    "openTracker": "Open the tracker"
+  },
+  "badges": {
+    "offline": "Works offline",
+    "pwa": "Installable PWA",
+    "noSignup": "No sign-up"
+  },
+  "stats": {
+    "offline": {
+      "title": "Offline-first",
+      "copy": "Log expenses anywhere — the train, the haat, a dead zone."
+    },
+    "charts": {
+      "title": "Charts & insights",
+      "copy": "See where the month went, by category and over time."
+    },
+    "splitting": {
+      "title": "Fair splitting",
+      "copy": "Equal, percentage or custom shares — settle up cleanly."
+    },
+    "export": {
+      "title": "CSV / JSON export",
+      "copy": "Your data is yours. Export it any time, no lock-in."
+    }
+  },
+  "khorcha": {
+    "eyebrow": "খরচ · spend tracker",
+    "title": "Khorcha — your spend tracker",
+    "body": "Capture every expense the moment it happens. Tag it, categorise it, and let the dashboard turn your habits into clear, honest charts — all stored on your device.",
+    "bullets": [
+      "Quick expense logging with smart categories",
+      "A dashboard with trends and category breakdowns",
+      "Search, filter and export every transaction"
+    ]
+  },
+  "bhag": {
+    "eyebrow": "ভাগ · split fairly",
+    "title": "Khorcha-Bhag — split with your people",
+    "body": "Start a Bhag for any shared cost, add the crew, and split it however is fair — evenly, by percentage, or by custom shares. We do the awkward maths so nobody has to.",
+    "bullets": [
+      "Equal, percentage and custom-share splits",
+      "Invite members and track each balance",
+      "Minimal settle-up: the fewest payments possible"
+    ]
+  },
+  "how": {
+    "eyebrow": "three steps",
+    "title": "How Khorcha-Bhag works",
+    "stepLabel": "Step {{num}}"
+  },
+  "steps": {
+    "track": {
+      "title": "Track your khorcha",
+      "copy": "Add expenses in seconds, tag them by category, and watch your dashboard light up."
+    },
+    "create": {
+      "title": "Create a Bhag",
+      "copy": "Start a shared group for a trip, a flat or a dinner, and invite your people."
+    },
+    "settle": {
+      "title": "Settle the bhag",
+      "copy": "We compute who owes whom with the fewest transfers. Pay up and move on."
+    }
+  },
+  "privacy": {
+    "title": "Your data stays on your device",
+    "body": "Khorcha-Bhag is offline-first by design. Everything you log lives in your browser — no account to create, nothing uploaded, nothing tracked. Install it like an app and it just works, even with no signal.",
+    "roadmap": "Optional online sync is on the roadmap — opt-in, never required."
+  },
+  "finalCta": {
+    "title": "Track your khorcha. Split your bhag. Keep your peace.",
+    "sub": "Free, offline, and yours. No sign-up required to start."
+  },
+  "footer": {
+    "glossExpense": "(khorcha) = expense",
+    "glossSplit": "(bhag) = to split.",
+    "tagline": "Track the spending, split the bill.",
+    "madeWith": "Made with",
+    "offlineFirst": "offline-first"
+  },
+  "mockKhorcha": {
+    "groceries": "Groceries",
+    "transport": "Transport",
+    "bills": "Bills"
+  },
+  "mockBhag": {
+    "members": "{{n}} members",
+    "settleUp": "Settle up in {{n}} payments"
+  }
+}

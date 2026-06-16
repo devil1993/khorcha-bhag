@@ -1,0 +1,110 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Where your khorcha goes.",
+    "range": {
+      "month": "This month",
+      "3months": "Last 3 months",
+      "all": "All time"
+    },
+    "empty": {
+      "title": "No khorcha yet",
+      "description": "Start logging what you spend and your dashboard will fill up with insights.",
+      "action": "Add your first expense"
+    },
+    "stats": {
+      "totalSpent": "Total spent",
+      "averagePerDay": "Average / day",
+      "topCategory": "Top category",
+      "expenses": "Expenses"
+    },
+    "byCategory": {
+      "heading": "By category",
+      "empty": "Nothing in this range."
+    },
+    "monthlyTrend": {
+      "heading": "Monthly trend"
+    },
+    "recentExpenses": {
+      "heading": "Recent expenses",
+      "viewAll": "View all"
+    },
+    "fallback": {
+      "expense": "Expense",
+      "uncategorised": "Uncategorised"
+    }
+  },
+  "expenses": {
+    "title": "Expenses",
+    "subtitle": "Every taka, tracked.",
+    "addButton": "Add expense",
+    "filterAriaLabel": "Filter by category",
+    "allCategories": "All categories",
+    "empty": {
+      "titleAll": "No expenses yet",
+      "titleFiltered": "Nothing in this category",
+      "descriptionNoCategories": "Add a category first, then start logging expenses.",
+      "descriptionHasCategories": "Tap \"Add expense\" to log your first spend."
+    },
+    "row": {
+      "editAria": "Edit expense",
+      "deleteAria": "Delete expense",
+      "fallback": "Expense",
+      "uncategorised": "Uncategorised"
+    },
+    "editor": {
+      "titleAdd": "Add expense",
+      "titleEdit": "Edit expense",
+      "categoryPlaceholder": "Select a category",
+      "notePlaceholder": "e.g. Lunch with team"
+    },
+    "errors": {
+      "amountRequired": "Enter an amount greater than zero.",
+      "categoryRequired": "Pick a category."
+    },
+    "delete": {
+      "modalTitle": "Delete expense?",
+      "bodyPrefix": "This will permanently remove",
+      "bodySuffix": "This can't be undone."
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Organise where your money goes.",
+    "newButton": "New category",
+    "empty": {
+      "title": "No categories yet",
+      "description": "Create a few buckets — food, transport, rent — to start tracking."
+    },
+    "card": {
+      "totalLabel": "{{amount}} total",
+      "editAria": "Edit {{name}}",
+      "deleteAria": "Delete {{name}}"
+    },
+    "budget": {
+      "overBudget": "· over budget",
+      "progressAria": "{{name}} budget used"
+    },
+    "editor": {
+      "titleAdd": "New category",
+      "titleEdit": "Edit category",
+      "createButton": "Create category",
+      "iconLabel": "Icon",
+      "colourLabel": "Colour",
+      "monthlyBudgetLabel": "Monthly budget",
+      "monthlyBudgetHint": "Optional — leave blank for no budget.",
+      "namePlaceholder": "e.g. Coffee runs"
+    },
+    "errors": {
+      "nameRequired": "Give the category a name.",
+      "budgetNegative": "Budget cannot be negative."
+    },
+    "delete": {
+      "modalTitle": "Delete category?",
+      "bodyNoExpenses": "Delete <strong>{{name}}</strong>? This can't be undone.",
+      "bodyWithExpenses": "Delete <strong>{{name}}</strong>? It has <strong>{{n}} {{expenseWord}}</strong> that will become uncategorised. This can't be undone.",
+      "expenseSingular": "expense",
+      "expensePlural": "expenses"
+    }
+  }
+}

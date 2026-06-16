@@ -26,6 +26,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { formatMoney, toMajor } from '@/core/money';
 import {
@@ -40,12 +41,6 @@ import { CategoryIcon } from './categoryIcons';
 import type { Expense } from '@/core/types';
 
 type RangeKey = 'month' | '3months' | 'all';
-
-const RANGE_LABELS: Record<RangeKey, string> = {
-  month: 'This month',
-  '3months': 'Last 3 months',
-  all: 'All time',
-};
 
 /** Inclusive [start, end] epoch-ms window for a range, plus its day span. */
 function rangeWindow(range: RangeKey): { start: number; end: number; days: number } {
@@ -63,6 +58,8 @@ function rangeWindow(range: RangeKey): { start: number; end: number; days: numbe
 }
 
 export function DashboardPage() {
+  const { t } = useTranslation('khorcha');
+
   const expenses = useAppStore((s) => s.expenses);
   const categories = useAppStore((s) => s.categories);
   const currency = useAppStore((s) => s.settings.defaultCurrency);
@@ -123,11 +120,11 @@ export function DashboardPage() {
         <Header range={range} onRange={setRange} />
         <EmptyState
           icon={<Wallet size={36} />}
-          title="No khorcha yet"
-          description="Start logging what you spend and your dashboard will fill up with insights."
+          title={t('dashboard.empty.title')}
+          description={t('dashboard.empty.description')}
           action={
             <Link to="/khorcha/expenses">
-              <Button>Add your first expense</Button>
+              <Button>{t('dashboard.empty.action')}</Button>
             </Link>
           }
         />
@@ -143,26 +140,26 @@ export function DashboardPage() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
           icon={<Wallet size={18} />}
-          label="Total spent"
+          label={t('dashboard.stats.totalSpent')}
           value={formatMoney(total, currency)}
           tone="brand"
         />
         <StatCard
           icon={<CalendarDays size={18} />}
-          label="Average / day"
+          label={t('dashboard.stats.averagePerDay')}
           value={formatMoney(avgPerDay, currency)}
           tone="turmeric"
         />
         <StatCard
           icon={<TrendingUp size={18} />}
-          label="Top category"
+          label={t('dashboard.stats.topCategory')}
           value={topSlice ? topSlice.name : '—'}
           sub={topSlice ? formatMoney(topSlice.totalMinor, currency) : undefined}
           tone="terracotta"
         />
         <StatCard
           icon={<Receipt size={18} />}
-          label="Expenses"
+          label={t('dashboard.stats.expenses')}
           value={String(scoped.filtered.length)}
           tone="ink"
         />
@@ -173,11 +170,11 @@ export function DashboardPage() {
         <Card>
           <div className="mb-4 flex items-center gap-2">
             <Layers size={18} className="text-brand-700" />
-            <h2 className="text-lg">By category</h2>
+            <h2 className="text-lg">{t('dashboard.byCategory.heading')}</h2>
           </div>
           {slices.length === 0 ? (
             <p className="py-10 text-center text-sm text-ink/50">
-              Nothing in this range.
+              {t('dashboard.byCategory.empty')}
             </p>
           ) : (
             <div className="flex flex-col items-center gap-4 sm:flex-row">
@@ -230,7 +227,7 @@ export function DashboardPage() {
         <Card>
           <div className="mb-4 flex items-center gap-2">
             <TrendingUp size={18} className="text-turmeric-600" />
-            <h2 className="text-lg">Monthly trend</h2>
+            <h2 className="text-lg">{t('dashboard.monthlyTrend.heading')}</h2>
           </div>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -270,12 +267,12 @@ export function DashboardPage() {
       {/* Recent expenses */}
       <Card>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg">Recent expenses</h2>
+          <h2 className="text-lg">{t('dashboard.recentExpenses.heading')}</h2>
           <Link
             to="/khorcha/expenses"
             className="text-sm font-semibold text-brand-700 hover:text-brand-800"
           >
-            View all
+            {t('dashboard.recentExpenses.viewAll')}
           </Link>
         </div>
         <ul className="divide-y divide-black/5">
@@ -300,11 +297,19 @@ function Header({
   range: RangeKey;
   onRange: (r: RangeKey) => void;
 }) {
+  const { t } = useTranslation('khorcha');
+
+  const RANGE_LABELS: Record<RangeKey, string> = {
+    month: t('dashboard.range.month'),
+    '3months': t('dashboard.range.3months'),
+    all: t('dashboard.range.all'),
+  };
+
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl">Dashboard</h1>
-        <p className="text-sm text-ink/60">Where your khorcha goes.</p>
+        <h1 className="text-2xl">{t('dashboard.title')}</h1>
+        <p className="text-sm text-ink/60">{t('dashboard.subtitle')}</p>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {(Object.keys(RANGE_LABELS) as RangeKey[]).map((key) => (
@@ -371,6 +376,8 @@ function RecentRow({
   category: { name: string; icon: string; color: string } | undefined;
   currency: string;
 }) {
+  const { t } = useTranslation('khorcha');
+
   return (
     <li className="flex items-center gap-3 py-2.5">
       <span
@@ -385,10 +392,10 @@ function RecentRow({
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-ink">
-          {expense.note || category?.name || 'Expense'}
+          {expense.note || category?.name || t('dashboard.fallback.expense')}
         </p>
         <p className="text-xs text-ink/50">
-          {category?.name ?? 'Uncategorised'} ·{' '}
+          {category?.name ?? t('dashboard.fallback.uncategorised')} ·{' '}
           {format(new Date(expense.date), 'd MMM yyyy')}
         </p>
       </div>

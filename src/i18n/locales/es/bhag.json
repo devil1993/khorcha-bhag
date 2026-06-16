@@ -1,0 +1,126 @@
+{
+  "list": {
+    "heading": "Tus Bhags",
+    "subtitle": "Divide los gastos compartidos y mantén las cuentas claras.",
+    "createBtn": "Create a Bhag",
+    "empty": {
+      "title": "Aún no hay Bhags",
+      "description": "Crea un grupo para empezar a dividir gastos con amigos, compañeros de piso o tus compañeros de viaje."
+    },
+    "card": {
+      "allSettled": "Todo saldado",
+      "youAreOwed": "te deben",
+      "youOwe": "debes"
+    }
+  },
+  "create": {
+    "modalTitle": "Create a Bhag",
+    "namePlaceholder": "Goa Trip, Piso 3B, Equipo de almuerzos…",
+    "descPlaceholder": "¿Para qué es este grupo?",
+    "membersLabel": "Miembros",
+    "memberNameAria": "Member {{n}} name",
+    "memberEmailAria": "Correo del miembro {{n}}",
+    "removeMemberAria": "Eliminar miembro {{n}}",
+    "memberNamePlaceholder": "Tú",
+    "memberNameOtherPlaceholder": "Nombre",
+    "memberEmailPlaceholder": "correo (opcional)",
+    "addMemberBtn": "Add member",
+    "submitBtn": "Create Bhag",
+    "errorNoName": "Por favor, dale un nombre a tu Bhag.",
+    "errorTooFewMembers": "Añade al menos dos miembros para dividir los gastos.",
+    "errorSave": "No se pudo crear el Bhag."
+  },
+  "detail": {
+    "allBhagsLink": "Todos los Bhags",
+    "memberCount": "{{n}} miembros · {{currency}}",
+    "notFound": {
+      "title": "Bhag no encontrado",
+      "description": "Es posible que este grupo haya sido eliminado.",
+      "backBtn": "Volver a Bhags"
+    }
+  },
+  "tabs": {
+    "balances": "Saldos",
+    "expenses": "Gastos",
+    "settlements": "Liquidaciones",
+    "members": "Miembros"
+  },
+  "balances": {
+    "sectionTitle": "Saldos",
+    "settled": "saldado",
+    "settleUp": {
+      "title": "Saldar cuentas",
+      "allSquare": "Todos están en paz — nada que saldar.",
+      "pays": "paga a",
+      "recordPaymentBtn": "Registrar pago"
+    }
+  },
+  "expenses": {
+    "sectionTitle": "Gastos",
+    "addBtn": "Add expense",
+    "empty": {
+      "title": "Aún no hay gastos",
+      "description": "Añade el primer gasto compartido para empezar a saber quién debe qué."
+    },
+    "paidBy": "{{name}} pagó",
+    "editAria": "Editar {{description}}",
+    "deleteAria": "Eliminar {{description}}",
+    "deleteConfirm": "¿Eliminar “{{description}}”?"
+  },
+  "settlements": {
+    "sectionTitle": "Liquidaciones",
+    "recordBtn": "Registrar pago",
+    "empty": "Aún no hay pagos registrados.",
+    "paidRow": "pagó a",
+    "deleteConfirm": "¿Eliminar este pago?",
+    "deleteAria": "Eliminar liquidación"
+  },
+  "members": {
+    "sectionTitle": "Miembros",
+    "addBtn": "Add member",
+    "youMarker": "(tú)"
+  },
+  "expense": {
+    "modalTitleAdd": "Añadir gasto",
+    "modalTitleEdit": "Editar gasto",
+    "descPlaceholder": "Cena, taxi, compras…",
+    "amountLabel": "Importe ({{currency}})",
+    "paidByLabel": "Pagado por",
+    "splitLabel": "Reparto",
+    "splitTypeAria": "Tipo de reparto",
+    "participantsLabel": "Participantes",
+    "percentHint": "porcentaje (suma 100)",
+    "sharesHint": "pesos",
+    "includeAria": "Incluir a {{name}}",
+    "participantPercentAria": "{{name}} porcentaje",
+    "participantSharesAria": "{{name}} partes",
+    "participantOwesAria": "{{name}} debe",
+    "addBtn": "Añadir gasto",
+    "errorNoDesc": "Añade una descripción.",
+    "errorNoAmount": "Introduce un importe mayor que cero.",
+    "errorSave": "No se pudo guardar el gasto.",
+    "splitTypes": {
+      "equal": "A partes iguales",
+      "percentage": "Por %",
+      "share": "Por partes"
+    }
+  },
+  "settlement": {
+    "modalTitle": "Registrar un pago",
+    "fromLabel": "De (pagador)",
+    "toLabel": "A (receptor)",
+    "amountLabel": "Importe ({{currency}})",
+    "notePlaceholder": "p. ej. transferencia, efectivo",
+    "submitBtn": "Registrar pago",
+    "errorSameParty": "El pagador y el receptor deben ser distintos.",
+    "errorNoAmount": "Introduce un importe mayor que cero.",
+    "errorSave": "No se pudo registrar el pago."
+  },
+  "addMember": {
+    "modalTitle": "Añadir un miembro",
+    "emailLabel": "Correo electrónico",
+    "submitBtn": "Añadir miembro",
+    "errorNoName": "Introduce un nombre.",
+    "errorSave": "No se pudo añadir el miembro."
+  }
+}

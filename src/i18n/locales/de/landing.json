@@ -1,0 +1,101 @@
+{
+  "header": { "openApp": "App öffnen" },
+  "hero": {
+    "punNote": "— „die Ausgaben teilen“, auf Bengalisch",
+    "trackYour": "Verfolge dein",
+    "splitYour": "Teile dein",
+    "lead": "Eine offline-fähige Geldbörse für deine persönlichen Ausgaben und ein fairer Weg, Kosten mit den Menschen zu teilen, mit denen du dein Leben teilst — Reisen, Mitbewohner, Abendessen. Keine Konten, keine Server, kein Aufwand."
+  },
+  "cta": {
+    "startTracking": "Loslegen",
+    "createBhag": "Bhag erstellen",
+    "openTracker": "Tracker öffnen"
+  },
+  "badges": {
+    "offline": "Funktioniert offline",
+    "pwa": "Installierbare PWA",
+    "noSignup": "Keine Anmeldung"
+  },
+  "stats": {
+    "offline": {
+      "title": "Offline zuerst",
+      "copy": "Erfasse Ausgaben überall — im Zug, auf dem Markt, im Funkloch."
+    },
+    "charts": {
+      "title": "Diagramme & Einblicke",
+      "copy": "Sieh, wohin der Monat ging — nach Kategorie und über die Zeit."
+    },
+    "splitting": {
+      "title": "Faires Teilen",
+      "copy": "Gleich, prozentual oder per Anteil — sauber ausgleichen."
+    },
+    "export": {
+      "title": "CSV-/JSON-Export",
+      "copy": "Deine Daten gehören dir. Exportiere sie jederzeit, ohne Bindung."
+    }
+  },
+  "khorcha": {
+    "eyebrow": "খরচ · Ausgaben-Tracker",
+    "title": "Khorcha — dein Ausgaben-Tracker",
+    "body": "Erfasse jede Ausgabe in dem Moment, in dem sie passiert. Versieh sie mit Tags, ordne sie ein und lass die Übersicht deine Gewohnheiten in klare, ehrliche Diagramme verwandeln — alles auf deinem Gerät gespeichert.",
+    "bullets": [
+      "Schnelle Ausgabenerfassung mit cleveren Kategorien",
+      "Eine Übersicht mit Trends und Kategorie-Aufschlüsselung",
+      "Jede Transaktion durchsuchen, filtern und exportieren"
+    ]
+  },
+  "bhag": {
+    "eyebrow": "ভাগ · fair teilen",
+    "title": "Khorcha-Bhag — teile mit deinen Leuten",
+    "body": "Starte ein Bhag für jede geteilte Ausgabe, füge die Runde hinzu und teile sie so, wie es fair ist — gleichmäßig, prozentual oder per Anteil. Wir übernehmen die unangenehme Rechnerei, damit es niemand tun muss.",
+    "bullets": [
+      "Gleiche, prozentuale und anteilige Aufteilungen",
+      "Mitglieder einladen und jeden Saldo verfolgen",
+      "Minimaler Ausgleich: so wenige Zahlungen wie möglich"
+    ]
+  },
+  "how": {
+    "eyebrow": "drei Schritte",
+    "title": "So funktioniert Khorcha-Bhag",
+    "stepLabel": "Schritt {{num}}"
+  },
+  "steps": {
+    "track": {
+      "title": "Verfolge dein khorcha",
+      "copy": "Füge Ausgaben in Sekunden hinzu, ordne sie nach Kategorie ein und sieh, wie deine Übersicht aufleuchtet."
+    },
+    "create": {
+      "title": "Erstelle ein Bhag",
+      "copy": "Starte eine geteilte Gruppe für eine Reise, eine WG oder ein Abendessen und lade deine Leute ein."
+    },
+    "settle": {
+      "title": "Gleiche das bhag aus",
+      "copy": "Wir berechnen mit den wenigsten Überweisungen, wer wem etwas schuldet. Zahlen und weitermachen."
+    }
+  },
+  "privacy": {
+    "title": "Deine Daten bleiben auf deinem Gerät",
+    "body": "Khorcha-Bhag ist offline-first by design. Alles, was du erfasst, lebt in deinem Browser — kein Konto anzulegen, nichts hochgeladen, nichts getrackt. Installiere es wie eine App und es funktioniert einfach, auch ohne Signal.",
+    "roadmap": "Optionale Online-Synchronisierung ist auf der Roadmap — freiwillig, nie verpflichtend."
+  },
+  "finalCta": {
+    "title": "Verfolge dein khorcha. Teile dein bhag. Bewahre deinen Frieden.",
+    "sub": "Kostenlos, offline und deins. Keine Anmeldung nötig, um zu starten."
+  },
+  "footer": {
+    "glossExpense": "(khorcha) = Ausgabe",
+    "glossSplit": "(bhag) = teilen.",
+    "tagline": "Erfasse die Ausgaben, teile die Rechnung.",
+    "madeWith": "Gemacht mit",
+    "offlineFirst": "offline-first"
+  },
+  "mockKhorcha": {
+    "groceries": "Lebensmittel",
+    "transport": "Transport",
+    "bills": "Rechnungen"
+  },
+  "mockBhag": {
+    "members": "{{n}} Mitglieder",
+    "settleUp": "Gleich in {{n}} Zahlungen aus"
+  }
+}

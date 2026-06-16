@@ -1,0 +1,126 @@
+{
+  "list": {
+    "heading": "Deine Bhags",
+    "subtitle": "Teile gemeinsame Ausgaben auf und behalte den Überblick.",
+    "createBtn": "Create a Bhag",
+    "empty": {
+      "title": "Noch keine Bhags",
+      "description": "Erstelle eine Gruppe, um Ausgaben mit Freunden, Mitbewohnern oder deiner Reisegruppe aufzuteilen."
+    },
+    "card": {
+      "allSettled": "Alles ausgeglichen",
+      "youAreOwed": "du bekommst",
+      "youOwe": "du schuldest"
+    }
+  },
+  "create": {
+    "modalTitle": "Create a Bhag",
+    "namePlaceholder": "Goa Trip, WG 3B, Mittagsteam…",
+    "descPlaceholder": "Wofür ist diese Gruppe?",
+    "membersLabel": "Mitglieder",
+    "memberNameAria": "Member {{n}} name",
+    "memberEmailAria": "E-Mail von Mitglied {{n}}",
+    "removeMemberAria": "Mitglied {{n}} entfernen",
+    "memberNamePlaceholder": "Du",
+    "memberNameOtherPlaceholder": "Name",
+    "memberEmailPlaceholder": "E-Mail (optional)",
+    "addMemberBtn": "Add member",
+    "submitBtn": "Create Bhag",
+    "errorNoName": "Bitte gib deinem Bhag einen Namen.",
+    "errorTooFewMembers": "Füge mindestens zwei Mitglieder hinzu, um Ausgaben aufzuteilen.",
+    "errorSave": "Der Bhag konnte nicht erstellt werden."
+  },
+  "detail": {
+    "allBhagsLink": "Alle Bhags",
+    "memberCount": "{{n}} Mitglieder · {{currency}}",
+    "notFound": {
+      "title": "Bhag nicht gefunden",
+      "description": "Diese Gruppe wurde möglicherweise gelöscht.",
+      "backBtn": "Zurück zu Bhags"
+    }
+  },
+  "tabs": {
+    "balances": "Salden",
+    "expenses": "Ausgaben",
+    "settlements": "Ausgleiche",
+    "members": "Mitglieder"
+  },
+  "balances": {
+    "sectionTitle": "Salden",
+    "settled": "ausgeglichen",
+    "settleUp": {
+      "title": "Ausgleichen",
+      "allSquare": "Alle sind quitt — nichts zu begleichen.",
+      "pays": "zahlt an",
+      "recordPaymentBtn": "Zahlung erfassen"
+    }
+  },
+  "expenses": {
+    "sectionTitle": "Ausgaben",
+    "addBtn": "Add expense",
+    "empty": {
+      "title": "Noch keine Ausgaben",
+      "description": "Füge die erste gemeinsame Ausgabe hinzu, um nachzuverfolgen, wer was schuldet."
+    },
+    "paidBy": "{{name}} hat bezahlt",
+    "editAria": "{{description}} bearbeiten",
+    "deleteAria": "{{description}} löschen",
+    "deleteConfirm": "„{{description}}“ löschen?"
+  },
+  "settlements": {
+    "sectionTitle": "Ausgleiche",
+    "recordBtn": "Zahlung erfassen",
+    "empty": "Noch keine Zahlungen erfasst.",
+    "paidRow": "hat bezahlt an",
+    "deleteConfirm": "Diese Zahlung löschen?",
+    "deleteAria": "Ausgleich löschen"
+  },
+  "members": {
+    "sectionTitle": "Mitglieder",
+    "addBtn": "Add member",
+    "youMarker": "(du)"
+  },
+  "expense": {
+    "modalTitleAdd": "Ausgabe hinzufügen",
+    "modalTitleEdit": "Ausgabe bearbeiten",
+    "descPlaceholder": "Abendessen, Taxi, Lebensmittel…",
+    "amountLabel": "Betrag ({{currency}})",
+    "paidByLabel": "Bezahlt von",
+    "splitLabel": "Aufteilung",
+    "splitTypeAria": "Art der Aufteilung",
+    "participantsLabel": "Teilnehmer",
+    "percentHint": "Prozent (Summe 100)",
+    "sharesHint": "Gewichtungen",
+    "includeAria": "{{name}} einschließen",
+    "participantPercentAria": "{{name}} Prozent",
+    "participantSharesAria": "{{name}} Anteile",
+    "participantOwesAria": "{{name}} schuldet",
+    "addBtn": "Ausgabe hinzufügen",
+    "errorNoDesc": "Füge eine Beschreibung hinzu.",
+    "errorNoAmount": "Gib einen Betrag größer als null ein.",
+    "errorSave": "Die Ausgabe konnte nicht gespeichert werden.",
+    "splitTypes": {
+      "equal": "Gleichmäßig",
+      "percentage": "Nach %",
+      "share": "Nach Anteilen"
+    }
+  },
+  "settlement": {
+    "modalTitle": "Zahlung erfassen",
+    "fromLabel": "Von (Zahler)",
+    "toLabel": "An (Empfänger)",
+    "amountLabel": "Betrag ({{currency}})",
+    "notePlaceholder": "z.B. Überweisung, Bargeld",
+    "submitBtn": "Zahlung erfassen",
+    "errorSameParty": "Zahler und Empfänger müssen unterschiedlich sein.",
+    "errorNoAmount": "Gib einen Betrag größer als null ein.",
+    "errorSave": "Die Zahlung konnte nicht erfasst werden."
+  },
+  "addMember": {
+    "modalTitle": "Mitglied hinzufügen",
+    "emailLabel": "E-Mail",
+    "submitBtn": "Mitglied hinzufügen",
+    "errorNoName": "Gib einen Namen ein.",
+    "errorSave": "Das Mitglied konnte nicht hinzugefügt werden."
+  }
+}

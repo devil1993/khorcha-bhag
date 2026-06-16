@@ -1,0 +1,126 @@
+{
+  "list": {
+    "heading": "Your Bhags",
+    "subtitle": "Split shared expenses and keep everyone square.",
+    "createBtn": "Create a Bhag",
+    "empty": {
+      "title": "No Bhags yet",
+      "description": "Create a group to start splitting expenses with friends, flatmates, or your travel crew."
+    },
+    "card": {
+      "allSettled": "All settled",
+      "youAreOwed": "you are owed",
+      "youOwe": "you owe"
+    }
+  },
+  "create": {
+    "modalTitle": "Create a Bhag",
+    "namePlaceholder": "Goa Trip, Flat 3B, Lunch crew…",
+    "descPlaceholder": "What’s this group for?",
+    "membersLabel": "Members",
+    "memberNameAria": "Member {{n}} name",
+    "memberEmailAria": "Member {{n}} email",
+    "removeMemberAria": "Remove member {{n}}",
+    "memberNamePlaceholder": "You",
+    "memberNameOtherPlaceholder": "Name",
+    "memberEmailPlaceholder": "email (optional)",
+    "addMemberBtn": "Add member",
+    "submitBtn": "Create Bhag",
+    "errorNoName": "Please give your Bhag a name.",
+    "errorTooFewMembers": "Add at least two members to split with.",
+    "errorSave": "Could not create the Bhag."
+  },
+  "detail": {
+    "allBhagsLink": "All Bhags",
+    "memberCount": "{{n}} members · {{currency}}",
+    "notFound": {
+      "title": "Bhag not found",
+      "description": "This group may have been deleted.",
+      "backBtn": "Back to Bhags"
+    }
+  },
+  "tabs": {
+    "balances": "Balances",
+    "expenses": "Expenses",
+    "settlements": "Settlements",
+    "members": "Members"
+  },
+  "balances": {
+    "sectionTitle": "Balances",
+    "settled": "settled",
+    "settleUp": {
+      "title": "Settle up",
+      "allSquare": "Everyone is square — nothing to settle.",
+      "pays": "pays",
+      "recordPaymentBtn": "Record payment"
+    }
+  },
+  "expenses": {
+    "sectionTitle": "Expenses",
+    "addBtn": "Add expense",
+    "empty": {
+      "title": "No expenses yet",
+      "description": "Add the first shared expense to start tracking who owes what."
+    },
+    "paidBy": "{{name}} paid",
+    "editAria": "Edit {{description}}",
+    "deleteAria": "Delete {{description}}",
+    "deleteConfirm": "Delete “{{description}}”?"
+  },
+  "settlements": {
+    "sectionTitle": "Settlements",
+    "recordBtn": "Record payment",
+    "empty": "No payments recorded yet.",
+    "paidRow": "paid",
+    "deleteConfirm": "Delete this payment?",
+    "deleteAria": "Delete settlement"
+  },
+  "members": {
+    "sectionTitle": "Members",
+    "addBtn": "Add member",
+    "youMarker": "(you)"
+  },
+  "expense": {
+    "modalTitleAdd": "Add expense",
+    "modalTitleEdit": "Edit expense",
+    "descPlaceholder": "Dinner, cab, groceries…",
+    "amountLabel": "Amount ({{currency}})",
+    "paidByLabel": "Paid by",
+    "splitLabel": "Split",
+    "splitTypeAria": "Split type",
+    "participantsLabel": "Participants",
+    "percentHint": "percent (sums to 100)",
+    "sharesHint": "weights",
+    "includeAria": "Include {{name}}",
+    "participantPercentAria": "{{name}} percent",
+    "participantSharesAria": "{{name}} shares",
+    "participantOwesAria": "{{name}} owes",
+    "addBtn": "Add expense",
+    "errorNoDesc": "Add a description.",
+    "errorNoAmount": "Enter an amount greater than zero.",
+    "errorSave": "Could not save the expense.",
+    "splitTypes": {
+      "equal": "Equally",
+      "percentage": "By %",
+      "share": "By shares"
+    }
+  },
+  "settlement": {
+    "modalTitle": "Record a payment",
+    "fromLabel": "From (payer)",
+    "toLabel": "To (receiver)",
+    "amountLabel": "Amount ({{currency}})",
+    "notePlaceholder": "e.g. UPI, cash",
+    "submitBtn": "Record payment",
+    "errorSameParty": "Payer and receiver must be different.",
+    "errorNoAmount": "Enter an amount greater than zero.",
+    "errorSave": "Could not record the payment."
+  },
+  "addMember": {
+    "modalTitle": "Add a member",
+    "emailLabel": "Email",
+    "submitBtn": "Add member",
+    "errorNoName": "Enter a name.",
+    "errorSave": "Could not add member."
+  }
+}
