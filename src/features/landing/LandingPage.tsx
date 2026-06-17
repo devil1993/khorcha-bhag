@@ -341,7 +341,7 @@ export function LandingPage() {
             {t('footer.tagline')}
           </p>
           <p className="text-sm text-ink/45">
-            {t('footer.madeWith')} <span aria-hidden="true">❤️</span> —{' '}
+            {t('footer.madeWith')} <span aria-hidden="true">❤️</span> —{' Samanway Ghatak '}
             {t('footer.offlineFirst')} · <span>© {YEAR} Khorcha-Bhag</span>
           </p>
         </div>
