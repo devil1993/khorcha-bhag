@@ -8,6 +8,7 @@
  * provisioned in the architecture but not yet enabled.
  */
 import { useMemo, useRef, useState } from 'react';
+import { clsx } from 'clsx';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
@@ -138,6 +139,11 @@ export function SettingsPage() {
     await updateSettings({ language });
     const meta = SUPPORTED_LANGUAGES.find((l) => l.code === language);
     notify('success', t('language.updated', { name: meta?.nativeName ?? language }));
+  }
+
+  async function handlePoSwitchToggle(next: boolean) {
+    await updateSettings({ poSwitchEnabled: next });
+    notify('success', t(next ? 'poSwitch.enabled' : 'poSwitch.disabled'));
   }
 
   // --- Exports --------------------------------------------------------------
@@ -303,6 +309,28 @@ export function SettingsPage() {
             ))}
           </Select>
         </Field>
+      </Card>
+
+      {/* Po - Switch: per-month category budgets (ADR 0015) */}
+      <Card className="space-y-4">
+        <SectionHeading
+          title={t('poSwitch.title')}
+          description={t('poSwitch.description')}
+          chip={t('poSwitch.chip')}
+        />
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-ink">
+              {t('poSwitch.label')}
+            </p>
+            <p className="mt-0.5 text-xs text-ink/50">{t('poSwitch.hint')}</p>
+          </div>
+          <Toggle
+            checked={settings.poSwitchEnabled ?? false}
+            onChange={(next) => void handlePoSwitchToggle(next)}
+            label={t('poSwitch.label')}
+          />
+        </div>
       </Card>
 
       {/* Export data */}
@@ -524,6 +552,37 @@ function SectionHeading({
         <p className="mt-0.5 text-sm text-ink/60">{description}</p>
       )}
     </div>
+  );
+}
+
+function Toggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
+      className={clsx(
+        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2',
+        checked ? 'bg-brand-600' : 'bg-black/15',
+      )}
+    >
+      <span
+        className={clsx(
+          'inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform',
+          checked ? 'translate-x-5' : 'translate-x-0.5',
+        )}
+      />
+    </button>
   );
 }
 

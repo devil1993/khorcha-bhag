@@ -46,6 +46,24 @@ structural changes — the ADRs explain *why* things are the way they are.
 - Styling via Tailwind + the component classes in `src/index.css`
   (`card`, `btn-*`, `input`, `label`, `chip`) and the warm Bengali-inspired
   palette (`brand`, `turmeric`, `terracotta`, `parchment`, `ink`). (ADR 0010)
+- **Budgets:** a category's flat monthly budget is `budgetMinor`; optional
+  per-month overrides live in `monthlyBudgets` (`"YYYY-MM"` → minor) and are
+  used only when the `poSwitchEnabled` setting ("Po - Switch") is on. All
+  budget-window maths goes through `windowBudgetMinor` in `core/analytics.ts` —
+  don't recompute it in components. Budgets are spend-only. (ADR 0011/0015)
+- **Flows (spend / earning / investment):** every `Expense` has a
+  `direction` (`expense` | `income`, default `expense`) and amounts stay
+  **positive** — the direction carries the sign. Every `Category` has a `kind`
+  (`spend` | `earning` | `investment`, default `spend`). Spend totals, the pie
+  and budgets count only spend-kind categories; earnings ("Aye") and investments
+  are separate. Never sum `amountMinor` for spend directly — go through the
+  kind/direction-aware helpers in `core/analytics.ts` (`spendTotalMinor`,
+  `earningsTotalMinor`, `investmentNetMinor`, `spendByCategory`, `spendByMonth`).
+  No negative amounts. (ADR 0017)
+- **Persisted UI preferences** (chosen language, hidden pie categories,
+  Po - Switch) live in `Settings` and flow through the `DataProvider` seam — not
+  `localStorage` — so they travel with a backup and are ready for online mode.
+  (ADR 0012/0015/0016)
 
 ## Before you push
 

@@ -2,7 +2,27 @@
  * Pure aggregation helpers that turn raw expenses into chart-ready series.
  * No React, no DOM — unit tested in analytics.test.ts.
  */
-import type { Category, Expense, ID } from './types';
+import type { Category, CategoryKind, Expense, ID } from './types';
+
+/** A category's flow. Absent `kind` means the original spend behaviour. */
+export function categoryKind(cat: Category | undefined): CategoryKind {
+  return cat?.kind ?? 'spend';
+}
+
+/** True when a transaction is money-in. Absent `direction` means expense. */
+export function isIncome(e: Expense): boolean {
+  return (e.direction ?? 'expense') === 'income';
+}
+
+/**
+ * Signed spend contribution (minor units) of a transaction: an expense in a
+ * spend category adds to spend, an income (refund) subtracts, everything else
+ * (earnings, investments) contributes nothing.
+ */
+function spendDelta(e: Expense, catMap: Map<ID, Category>): number {
+  if (categoryKind(catMap.get(e.categoryId)) !== 'spend') return 0;
+  return isIncome(e) ? -e.amountMinor : e.amountMinor;
+}
 
 export interface CategorySlice {
   categoryId: ID;
@@ -23,18 +43,66 @@ export function totalSpent(expenses: Expense[]): number {
   return expenses.reduce((sum, e) => sum + e.amountMinor, 0);
 }
 
-/** Spend grouped by category, sorted descending, with fractions of the total. */
+/**
+ * Net spend (minor units) across `expenses`: expenses in spend-kind categories
+ * minus any income (refunds) in those categories. Earnings and investments do
+ * not count. With no `kind`/`direction` set this equals the old `totalSpent`.
+ */
+export function spendTotalMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  return expenses.reduce((sum, e) => sum + spendDelta(e, catMap), 0);
+}
+
+/** Net earnings ("Aye", minor units): income minus expenses in earning-kind categories. */
+export function earningsTotalMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  return expenses.reduce((sum, e) => {
+    if (categoryKind(catMap.get(e.categoryId)) !== 'earning') return sum;
+    return sum + (isIncome(e) ? e.amountMinor : -e.amountMinor);
+  }, 0);
+}
+
+/**
+ * Net capital deployed to investments (minor units): contributions (expenses)
+ * minus liquidations (income) in investment-kind categories. Positive = net
+ * invested, negative = net pulled out.
+ */
+export function investmentNetMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  return expenses.reduce((sum, e) => {
+    if (categoryKind(catMap.get(e.categoryId)) !== 'investment') return sum;
+    return sum + (isIncome(e) ? -e.amountMinor : e.amountMinor);
+  }, 0);
+}
+
+/**
+ * Spend grouped by category, sorted descending, with fractions of the total.
+ * Only spend-kind categories are included, and income (refunds) nets against
+ * its category; categories that net to zero or below are dropped.
+ */
 export function spendByCategory(
   expenses: Expense[],
   categories: Category[],
 ): CategorySlice[] {
-  const total = totalSpent(expenses);
+  const catMap = new Map(categories.map((c) => [c.id, c]));
   const byId = new Map<ID, number>();
   for (const e of expenses) {
-    byId.set(e.categoryId, (byId.get(e.categoryId) ?? 0) + e.amountMinor);
+    const delta = spendDelta(e, catMap);
+    if (delta === 0) continue;
+    byId.set(e.categoryId, (byId.get(e.categoryId) ?? 0) + delta);
   }
-  const catMap = new Map(categories.map((c) => [c.id, c]));
-  return [...byId.entries()]
+  const positive = [...byId.entries()].filter(([, net]) => net > 0);
+  const total = positive.reduce((sum, [, net]) => sum + net, 0);
+  return positive
     .map(([categoryId, totalMinor]) => {
       const cat = catMap.get(categoryId);
       return {
@@ -48,13 +116,25 @@ export function spendByCategory(
     .sort((a, b) => b.totalMinor - a.totalMinor);
 }
 
-/** Monthly spend series across the given range, oldest → newest. */
-export function spendByMonth(expenses: Expense[]): MonthlyPoint[] {
+/**
+ * Monthly spend series, oldest → newest. When `categories` is supplied the
+ * series is net spend (spend-kind categories, income netted); without it, a
+ * plain sum of every amount (legacy behaviour).
+ */
+export function spendByMonth(
+  expenses: Expense[],
+  categories?: Category[],
+): MonthlyPoint[] {
+  const catMap = categories
+    ? new Map(categories.map((c) => [c.id, c]))
+    : null;
   const byMonth = new Map<string, number>();
   for (const e of expenses) {
+    const amount = catMap ? spendDelta(e, catMap) : e.amountMinor;
+    if (amount === 0) continue;
     const d = new Date(e.date);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    byMonth.set(key, (byMonth.get(key) ?? 0) + e.amountMinor);
+    byMonth.set(key, (byMonth.get(key) ?? 0) + amount);
   }
   return [...byMonth.entries()]
     .map(([month, totalMinor]) => ({ month, totalMinor }))
@@ -74,4 +154,64 @@ export function filterByDateRange(
 export function averagePerDay(expenses: Expense[], days: number): number {
   if (days < 1) return 0;
   return Math.round(totalSpent(expenses) / days);
+}
+
+/**
+ * The "YYYY-MM" keys for a window of the last `months` calendar months ending
+ * at `now` (inclusive of the current month), oldest → newest. `months` is
+ * clamped to at least 1.
+ */
+export function windowMonthKeys(
+  months: number,
+  now: number = Date.now(),
+): string[] {
+  const span = Math.max(1, months);
+  const ref = new Date(now);
+  const keys: string[] = [];
+  for (let i = span - 1; i >= 0; i--) {
+    // Day 1 avoids month-length overflow (e.g. Mar 31 → "Feb").
+    const m = new Date(ref.getFullYear(), ref.getMonth() - i, 1);
+    keys.push(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`);
+  }
+  return keys;
+}
+
+/** The budget inputs a category contributes — a subset of {@link Category}. */
+export interface BudgetInput {
+  budgetMinor?: number;
+  monthlyBudgets?: Record<string, number>;
+}
+
+/**
+ * Total budget (minor units) for a category across a `months`-long window.
+ *
+ * - **Po - Switch off:** flat `budgetMinor × months` (null if no flat budget).
+ * - **Po - Switch on:** the sum of each month's value in the window, taking
+ *   `monthlyBudgets[key]` when present and otherwise falling back to
+ *   `budgetMinor`. Returns null only when neither a flat budget nor any
+ *   per-month value applies (so the card shows no bar, exactly as before).
+ *
+ * See ADR 0015.
+ */
+export function windowBudgetMinor(
+  cat: BudgetInput,
+  months: number,
+  poSwitch: boolean,
+  now: number = Date.now(),
+): number | null {
+  const span = Math.max(1, months);
+  if (!poSwitch) {
+    return cat.budgetMinor != null ? cat.budgetMinor * span : null;
+  }
+  const per = cat.monthlyBudgets ?? {};
+  let sum = 0;
+  let any = false;
+  for (const key of windowMonthKeys(span, now)) {
+    const value = per[key] ?? cat.budgetMinor;
+    if (value != null) {
+      sum += value;
+      any = true;
+    }
+  }
+  return any ? sum : null;
 }

@@ -20,6 +20,15 @@
     "hint": "Standardmäßig die Sprache deines Browsers. Englisch, Spanisch und Deutsch sind verfügbar.",
     "updated": "Sprache auf {{name}} gesetzt."
   },
+  "poSwitch": {
+    "title": "Po - Switch",
+    "chip": "Beta",
+    "description": "Feingranulares Budget: Lege pro Kategorie ein Budget für jeden Monat fest.",
+    "label": "Monatliche Budgets pro Kategorie verwenden",
+    "hint": "Wenn aktiviert, summieren mehrmonatige Budget-Gesamtwerte das eigene Budget jedes Monats, statt das feste Monatsbudget zu wiederholen. Lege die monatlichen Beträge im Kategorie-Editor auf der Seite „Kategorien“ fest.",
+    "enabled": "Po - Switch ist an. Kategoriebudgets nutzen jetzt monatliche Werte.",
+    "disabled": "Po - Switch ist aus. Kategoriebudgets nutzen den festen Monatsbetrag."
+  },
   "export": {
     "title": "Daten exportieren",
     "description": "Lade eine vollständige Sicherung herunter oder teile lesbare Berichte.",

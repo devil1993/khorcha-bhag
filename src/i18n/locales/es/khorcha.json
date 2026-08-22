@@ -16,11 +16,18 @@
       "totalSpent": "Total gastado",
       "averagePerDay": "Promedio / día",
       "topCategory": "Categoría principal",
-      "expenses": "Gastos"
+      "expenses": "Gastos",
+      "earned": "Ingresos",
+      "net": "Neto",
+      "invested": "Invertido"
     },
     "byCategory": {
       "heading": "Por categoría",
-      "empty": "Nada en este período."
+      "empty": "Nada en este período.",
+      "hint": "Toca una categoría para mostrarla u ocultarla en el gráfico.",
+      "allHidden": "Todas las categorías ocultas.",
+      "toggleShow": "Mostrar {{name}} en el gráfico",
+      "toggleHide": "Ocultar {{name}} del gráfico"
     },
     "monthlyTrend": {
       "heading": "Tendencia mensual"
@@ -39,7 +46,21 @@
     "subtitle": "Cada taka, registrado.",
     "addButton": "Añadir gasto",
     "filterAriaLabel": "Filtrar por categoría",
+    "filterFlowAria": "Filtrar por flujo",
     "allCategories": "Todas las categorías",
+    "flow": {
+      "all": "Todos",
+      "spend": "Gastos",
+      "earning": "Ingresos",
+      "investment": "Inversiones"
+    },
+    "direction": {
+      "expense": "Gasto",
+      "income": "Ingreso",
+      "refund": "Reembolso",
+      "contribute": "Aportar",
+      "liquidate": "Liquidar"
+    },
     "empty": {
       "titleAll": "Aún sin gastos",
       "titleFiltered": "Nada en esta categoría",
@@ -56,7 +77,8 @@
       "titleAdd": "Añadir gasto",
       "titleEdit": "Editar gasto",
       "categoryPlaceholder": "Selecciona una categoría",
-      "notePlaceholder": "p. ej. Almuerzo con el equipo"
+      "notePlaceholder": "p. ej. Almuerzo con el equipo",
+      "directionLabel": "Dirección"
     },
     "errors": {
       "amountRequired": "Introduce un importe mayor que cero.",
@@ -78,21 +100,40 @@
     },
     "card": {
       "totalLabel": "{{amount}} total",
+      "earnedLabel": "{{amount}} ingresado",
+      "investedLabel": "{{amount}} invertido neto",
       "editAria": "Editar {{name}}",
       "deleteAria": "Eliminar {{name}}"
+    },
+    "kind": {
+      "spend": "Gasto",
+      "earning": "Ingresos",
+      "investment": "Inversión"
     },
     "budget": {
       "overBudget": "· fuera de presupuesto",
       "progressAria": "{{name}} presupuesto usado"
     },
+    "period": {
+      "label": "Período del presupuesto",
+      "m1": "Este mes",
+      "m3": "3 meses",
+      "m6": "6 meses",
+      "m12": "12 meses",
+      "windowLast": "Últimos {{months}} meses"
+    },
     "editor": {
       "titleAdd": "Nueva categoría",
       "titleEdit": "Editar categoría",
       "createButton": "Crear categoría",
+      "kindLabel": "Tipo",
+      "kindHint": "Gasto se cuenta en tus presupuestos y en el gráfico. Ingresos es dinero que entra. Las inversiones quedan fuera del gasto.",
       "iconLabel": "Icono",
       "colourLabel": "Color",
       "monthlyBudgetLabel": "Presupuesto mensual",
       "monthlyBudgetHint": "Opcional — deja en blanco para no establecer presupuesto.",
+      "monthlyBudgetsLabel": "Presupuestos por mes",
+      "monthlyBudgetsHint": "Po - Switch está activado — define un presupuesto para cada mes del período seleccionado. Los meses en blanco usan el presupuesto mensual de arriba.",
       "namePlaceholder": "p. ej. Cafeterías"
     },
     "errors": {

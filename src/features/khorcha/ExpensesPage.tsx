@@ -10,7 +10,9 @@ import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { clsx } from 'clsx';
 import { useAppStore } from '@/app/store';
+import { categoryKind, isIncome } from '@/core/analytics';
 import { formatMoney, toMajor, toMinor } from '@/core/money';
 import {
   Button,
@@ -22,7 +24,43 @@ import {
   TextInput,
 } from '@/components/ui';
 import { CategoryIcon } from './categoryIcons';
-import type { Expense } from '@/core/types';
+import type { CategoryKind, Expense, TransactionDirection } from '@/core/types';
+
+/** The natural default direction when logging into a category of this kind. */
+function defaultDirectionFor(kind: CategoryKind): TransactionDirection {
+  return kind === 'earning' ? 'income' : 'expense';
+}
+
+/** Kind-aware labels for the two direction choices (ADR 0017). */
+function directionLabels(
+  kind: CategoryKind,
+  t: (key: string) => string,
+): { expense: string; income: string } {
+  if (kind === 'investment') {
+    return {
+      expense: t('expenses.direction.contribute'),
+      income: t('expenses.direction.liquidate'),
+    };
+  }
+  if (kind === 'earning') {
+    return {
+      expense: t('expenses.direction.expense'),
+      income: t('expenses.direction.income'),
+    };
+  }
+  return {
+    expense: t('expenses.direction.expense'),
+    income: t('expenses.direction.refund'),
+  };
+}
+
+type FlowFilter = 'all' | CategoryKind;
+const FLOW_FILTERS: readonly FlowFilter[] = [
+  'all',
+  'spend',
+  'earning',
+  'investment',
+];
 
 /** Local epoch → "yyyy-MM-dd" for grouping and for `<input type="date">`. */
 function toDateInput(epoch: number): string {
@@ -38,14 +76,19 @@ function fromDateInput(value: string): number {
 interface DraftState {
   amount: string;
   categoryId: string;
+  direction: TransactionDirection;
   note: string;
   date: string;
 }
 
-function emptyDraft(defaultCategoryId: string): DraftState {
+function emptyDraft(
+  defaultCategoryId: string,
+  direction: TransactionDirection = 'expense',
+): DraftState {
   return {
     amount: '',
     categoryId: defaultCategoryId,
+    direction,
     note: '',
     date: toDateInput(Date.now()),
   };
@@ -62,6 +105,7 @@ export function ExpensesPage() {
   const deleteExpense = useAppStore((s) => s.deleteExpense);
 
   const [filter, setFilter] = useState<string>('all');
+  const [flow, setFlow] = useState<FlowFilter>('all');
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftState>(() =>
@@ -75,12 +119,17 @@ export function ExpensesPage() {
     [categories],
   );
 
-  // Filter, then bucket by calendar day, newest day first.
+  const kindOf = (categoryId: string): CategoryKind =>
+    categoryKind(catById.get(categoryId));
+
+  // Filter by flow (category kind) and category, then bucket by calendar day,
+  // newest day first.
   const grouped = useMemo(() => {
-    const filtered =
-      filter === 'all'
-        ? expenses
-        : expenses.filter((e) => e.categoryId === filter);
+    const filtered = expenses.filter(
+      (e) =>
+        (filter === 'all' || e.categoryId === filter) &&
+        (flow === 'all' || categoryKind(catById.get(e.categoryId)) === flow),
+    );
     const sorted = [...filtered].sort((a, b) => b.date - a.date);
     const buckets = new Map<string, Expense[]>();
     for (const e of sorted) {
@@ -90,11 +139,12 @@ export function ExpensesPage() {
       else buckets.set(key, [e]);
     }
     return [...buckets.entries()];
-  }, [expenses, filter]);
+  }, [expenses, filter, flow, catById]);
 
   function openAdd() {
+    const firstId = categories[0]?.id ?? '';
     setEditingId(null);
-    setDraft(emptyDraft(categories[0]?.id ?? ''));
+    setDraft(emptyDraft(firstId, defaultDirectionFor(kindOf(firstId))));
     setError(null);
     setEditorOpen(true);
   }
@@ -104,11 +154,22 @@ export function ExpensesPage() {
     setDraft({
       amount: String(toMajor(e.amountMinor)),
       categoryId: e.categoryId,
+      direction: e.direction ?? 'expense',
       note: e.note,
       date: toDateInput(e.date),
     });
     setError(null);
     setEditorOpen(true);
+  }
+
+  // Switching category re-defaults the direction to that kind's natural one
+  // (so picking a Salary category flips to income, an investment to contribute).
+  function selectCategory(categoryId: string) {
+    setDraft((d) => ({
+      ...d,
+      categoryId,
+      direction: defaultDirectionFor(kindOf(categoryId)),
+    }));
   }
 
   async function handleSave() {
@@ -124,6 +185,7 @@ export function ExpensesPage() {
     const patch = {
       categoryId: draft.categoryId,
       amountMinor,
+      direction: draft.direction,
       currency,
       note: draft.note.trim(),
       date: fromDateInput(draft.date),
@@ -154,20 +216,43 @@ export function ExpensesPage() {
         </Button>
       </div>
 
-      {/* Category filter */}
-      <div className="max-w-xs">
-        <Select
-          aria-label={t('expenses.filterAriaLabel')}
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
+      {/* Flow + category filters */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className="flex flex-wrap gap-1.5"
+          role="group"
+          aria-label={t('expenses.filterFlowAria')}
         >
-          <option value="all">{t('expenses.allCategories')}</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
+          {FLOW_FILTERS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFlow(f)}
+              aria-pressed={flow === f}
+              className={
+                flow === f
+                  ? 'btn-primary px-3 py-1.5 text-xs'
+                  : 'btn-secondary px-3 py-1.5 text-xs'
+              }
+            >
+              {f === 'all' ? t('expenses.flow.all') : t(`expenses.flow.${f}`)}
+            </button>
           ))}
-        </Select>
+        </div>
+        <div className="w-full sm:max-w-xs">
+          <Select
+            aria-label={t('expenses.filterAriaLabel')}
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option value="all">{t('expenses.allCategories')}</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </Select>
+        </div>
       </div>
 
       {grouped.length === 0 ? (
@@ -200,6 +285,7 @@ export function ExpensesPage() {
               <Card className="divide-y divide-black/5 p-0">
                 {items.map((e) => {
                   const cat = catById.get(e.categoryId);
+                  const income = isIncome(e);
                   return (
                     <div
                       key={e.id}
@@ -231,7 +317,13 @@ export function ExpensesPage() {
                           {cat?.name ?? t('expenses.row.uncategorised')}
                         </span>
                       </div>
-                      <span className="shrink-0 text-sm font-semibold tabular-nums">
+                      <span
+                        className={clsx(
+                          'shrink-0 text-sm font-semibold tabular-nums',
+                          income ? 'text-brand-700' : 'text-ink',
+                        )}
+                      >
+                        {income ? '+ ' : ''}
                         {formatMoney(e.amountMinor, currency)}
                       </span>
                       <div className="flex shrink-0 items-center">
@@ -294,9 +386,7 @@ export function ExpensesPage() {
             <Select
               id="exp-category"
               value={draft.categoryId}
-              onChange={(e) =>
-                setDraft((d) => ({ ...d, categoryId: e.target.value }))
-              }
+              onChange={(e) => selectCategory(e.target.value)}
             >
               <option value="" disabled>
                 {t('expenses.editor.categoryPlaceholder')}
@@ -308,6 +398,40 @@ export function ExpensesPage() {
               ))}
             </Select>
           </Field>
+
+          {(() => {
+            const labels = directionLabels(kindOf(draft.categoryId), t);
+            const options: TransactionDirection[] = ['expense', 'income'];
+            return (
+              <Field label={t('expenses.editor.directionLabel')}>
+                <div className="flex gap-2" role="group">
+                  {options.map((dir) => {
+                    const active = draft.direction === dir;
+                    return (
+                      <button
+                        key={dir}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setDraft((d) => ({ ...d, direction: dir }))
+                        }
+                        className={clsx(
+                          'flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition',
+                          active
+                            ? dir === 'income'
+                              ? 'border-transparent bg-brand-600 text-white'
+                              : 'border-transparent bg-ink text-white'
+                            : 'border-black/10 text-ink/70 hover:bg-black/5',
+                        )}
+                      >
+                        {labels[dir]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </Field>
+            );
+          })()}
 
           <Field
             label={t('common:fields.note')}

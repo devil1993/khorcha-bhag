@@ -20,6 +20,15 @@
     "hint": "Por defecto usa el idioma de tu navegador. Disponible en inglés, español y alemán.",
     "updated": "Idioma establecido en {{name}}."
   },
+  "poSwitch": {
+    "title": "Po - Switch",
+    "chip": "Beta",
+    "description": "Presupuesto detallado: define un presupuesto por categoría para cada mes.",
+    "label": "Usar presupuestos mensuales por categoría",
+    "hint": "Cuando está activado, los totales de varios meses suman el presupuesto propio de cada mes en lugar de repetir el presupuesto mensual fijo. Define los importes por mes en el editor de la página de Categorías.",
+    "enabled": "Po - Switch activado. Los presupuestos de categoría ahora usan valores por mes.",
+    "disabled": "Po - Switch desactivado. Los presupuestos de categoría usan el importe mensual fijo."
+  },
   "export": {
     "title": "Exportar datos",
     "description": "Descarga una copia completa o comparte informes legibles.",

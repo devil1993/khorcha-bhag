@@ -20,6 +20,15 @@
     "hint": "Defaults to your browser's language. English, Spanish and German are available.",
     "updated": "Language set to {{name}}."
   },
+  "poSwitch": {
+    "title": "Po - Switch",
+    "chip": "Beta",
+    "description": "Fine-grained budgeting: set a budget per category for each month.",
+    "label": "Use per-month category budgets",
+    "hint": "When on, multi-month budget totals add up each month's own budget instead of repeating the flat monthly budget. Set the per-month amounts in the category editor on the Categories page.",
+    "enabled": "Po - Switch is on. Category budgets now use per-month values.",
+    "disabled": "Po - Switch is off. Category budgets use the flat monthly amount."
+  },
   "export": {
     "title": "Export data",
     "description": "Download a full backup or share human-readable reports.",

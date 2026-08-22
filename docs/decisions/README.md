@@ -25,12 +25,15 @@ the old one.
 | 0012 | Internationalization (i18n) with resource files  | Accepted |
 | 0013 | App versioning & the About dialog                 | Accepted |
 | 0014 | Continuous deployment to GitHub Pages             | Accepted |
+| 0015 | Multi-month budget windows & "Po - Switch"        | Accepted |
+| 0016 | Persisted dashboard pie-chart category visibility | Accepted |
+| 0017 | Income ("Aye") & investments as non-spend flows   | Accepted |
 
 ## Categories of decisions recorded
 
-- **Analysis** — what we are building and the scope boundaries (0001, 0011, 0012).
+- **Analysis** — what we are building and the scope boundaries (0001, 0011, 0012, 0015, 0017).
 - **Architecture** — the major structural seams (0002, 0003, 0006, 0007, 0009, 0012).
-- **Design** — domain modelling & algorithms (0004, 0005), visual language (0010),
-  and feature surfacing (0011).
+- **Design** — domain modelling & algorithms (0004, 0005, 0017), visual language (0010),
+  and feature surfacing (0011, 0015, 0016, 0017).
 - **Implementation / process** — how we validate quality (0008), how we
   version & release (0013), and how we deploy (0014).

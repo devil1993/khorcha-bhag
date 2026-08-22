@@ -16,11 +16,18 @@
       "totalSpent": "Gesamt ausgegeben",
       "averagePerDay": "Durchschnitt / Tag",
       "topCategory": "Top-Kategorie",
-      "expenses": "Ausgaben"
+      "expenses": "Ausgaben",
+      "earned": "Einnahmen",
+      "net": "Netto",
+      "invested": "Investiert"
     },
     "byCategory": {
       "heading": "Nach Kategorie",
-      "empty": "Nichts in diesem Zeitraum."
+      "empty": "Nichts in diesem Zeitraum.",
+      "hint": "Tippe auf eine Kategorie, um sie im Diagramm ein- oder auszublenden.",
+      "allHidden": "Alle Kategorien ausgeblendet.",
+      "toggleShow": "{{name}} im Diagramm anzeigen",
+      "toggleHide": "{{name}} aus dem Diagramm ausblenden"
     },
     "monthlyTrend": {
       "heading": "Monatstrend"
@@ -39,7 +46,21 @@
     "subtitle": "Jede Taka, erfasst.",
     "addButton": "Ausgabe hinzufügen",
     "filterAriaLabel": "Nach Kategorie filtern",
+    "filterFlowAria": "Nach Fluss filtern",
     "allCategories": "Alle Kategorien",
+    "flow": {
+      "all": "Alle",
+      "spend": "Ausgaben",
+      "earning": "Einnahmen",
+      "investment": "Investitionen"
+    },
+    "direction": {
+      "expense": "Ausgabe",
+      "income": "Einnahme",
+      "refund": "Erstattung",
+      "contribute": "Einzahlen",
+      "liquidate": "Auflösen"
+    },
     "empty": {
       "titleAll": "Noch keine Ausgaben",
       "titleFiltered": "Nichts in dieser Kategorie",
@@ -56,7 +77,8 @@
       "titleAdd": "Ausgabe hinzufügen",
       "titleEdit": "Ausgabe bearbeiten",
       "categoryPlaceholder": "Kategorie auswählen",
-      "notePlaceholder": "z. B. Mittagessen mit dem Team"
+      "notePlaceholder": "z. B. Mittagessen mit dem Team",
+      "directionLabel": "Richtung"
     },
     "errors": {
       "amountRequired": "Gib einen Betrag größer als null ein.",
@@ -78,21 +100,40 @@
     },
     "card": {
       "totalLabel": "{{amount}} Gesamt",
+      "earnedLabel": "{{amount}} eingenommen",
+      "investedLabel": "{{amount}} netto investiert",
       "editAria": "{{name}} bearbeiten",
       "deleteAria": "{{name}} löschen"
+    },
+    "kind": {
+      "spend": "Ausgabe",
+      "earning": "Einnahmen",
+      "investment": "Investition"
     },
     "budget": {
       "overBudget": "· über Budget",
       "progressAria": "{{name}} Budget verwendet"
     },
+    "period": {
+      "label": "Budgetzeitraum",
+      "m1": "Diesen Monat",
+      "m3": "3 Monate",
+      "m6": "6 Monate",
+      "m12": "12 Monate",
+      "windowLast": "Letzte {{months}} Monate"
+    },
     "editor": {
       "titleAdd": "Neue Kategorie",
       "titleEdit": "Kategorie bearbeiten",
       "createButton": "Kategorie erstellen",
+      "kindLabel": "Art",
+      "kindHint": "Ausgaben zählen in Budgets & Diagramm. Einnahmen sind eingehendes Geld. Investitionen bleiben außerhalb der Ausgaben.",
       "iconLabel": "Symbol",
       "colourLabel": "Farbe",
       "monthlyBudgetLabel": "Monatliches Budget",
       "monthlyBudgetHint": "Optional — leer lassen, wenn kein Budget gewünscht.",
+      "monthlyBudgetsLabel": "Budgets pro Monat",
+      "monthlyBudgetsHint": "Po - Switch ist an — lege für jeden Monat im gewählten Zeitraum ein Budget fest. Leere Monate verwenden das monatliche Budget oben.",
       "namePlaceholder": "z. B. Kaffeepausen"
     },
     "errors": {

@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   averagePerDay,
+  earningsTotalMinor,
   filterByDateRange,
+  investmentNetMinor,
   spendByCategory,
   spendByMonth,
+  spendTotalMinor,
   totalSpent,
+  windowBudgetMinor,
+  windowMonthKeys,
 } from './analytics';
 import type { Category, Expense } from './types';
 
@@ -82,5 +87,162 @@ describe('averagePerDay', () => {
   });
   it('guards against zero days', () => {
     expect(averagePerDay([exp('food', 700, JAN)], 0)).toBe(0);
+  });
+});
+
+// A mid-month reference so month arithmetic can't accidentally roll over.
+const MAR_2026 = new Date('2026-03-15').getTime();
+
+describe('windowMonthKeys', () => {
+  it('returns the current month for a 1-month window', () => {
+    expect(windowMonthKeys(1, MAR_2026)).toEqual(['2026-03']);
+  });
+
+  it('spans N calendar months ending at now, oldest first', () => {
+    expect(windowMonthKeys(3, MAR_2026)).toEqual(['2026-01', '2026-02', '2026-03']);
+  });
+
+  it('crosses year boundaries correctly', () => {
+    expect(windowMonthKeys(6, MAR_2026)).toEqual([
+      '2025-10',
+      '2025-11',
+      '2025-12',
+      '2026-01',
+      '2026-02',
+      '2026-03',
+    ]);
+  });
+
+  it('clamps months below 1', () => {
+    expect(windowMonthKeys(0, MAR_2026)).toEqual(['2026-03']);
+  });
+});
+
+describe('windowBudgetMinor', () => {
+  it('off: flat budget × months', () => {
+    expect(windowBudgetMinor({ budgetMinor: 5000 }, 3, false, MAR_2026)).toBe(15_000);
+  });
+
+  it('off: null when no flat budget, even with per-month values', () => {
+    expect(
+      windowBudgetMinor({ monthlyBudgets: { '2026-03': 9000 } }, 3, false, MAR_2026),
+    ).toBeNull();
+  });
+
+  it('on: sums per-month values across the window', () => {
+    const cat = {
+      monthlyBudgets: { '2026-01': 4000, '2026-02': 6000, '2026-03': 5000 },
+    };
+    expect(windowBudgetMinor(cat, 3, true, MAR_2026)).toBe(15_000);
+  });
+
+  it('on: falls back to the flat budget for months without an override', () => {
+    const cat = { budgetMinor: 5000, monthlyBudgets: { '2026-03': 8000 } };
+    // Jan + Feb fall back to 5000, Mar overrides to 8000.
+    expect(windowBudgetMinor(cat, 3, true, MAR_2026)).toBe(18_000);
+  });
+
+  it('on: null when neither a flat budget nor any in-window value applies', () => {
+    expect(
+      windowBudgetMinor({ monthlyBudgets: { '2020-01': 9000 } }, 3, true, MAR_2026),
+    ).toBeNull();
+  });
+
+  it('on with only a flat budget equals the off result', () => {
+    const cat = { budgetMinor: 5000 };
+    expect(windowBudgetMinor(cat, 6, true, MAR_2026)).toBe(
+      windowBudgetMinor(cat, 6, false, MAR_2026),
+    );
+  });
+});
+
+// --- income / investment flows (ADR 0017) ---------------------------------
+
+const flowCats: Category[] = [
+  { id: 'food', name: 'Food', icon: '', color: '#f00', kind: 'spend', createdAt: 0, updatedAt: 0 },
+  { id: 'salary', name: 'Salary', icon: '', color: '#0f0', kind: 'earning', createdAt: 0, updatedAt: 0 },
+  { id: 'invest', name: 'Investments', icon: '', color: '#00f', kind: 'investment', createdAt: 0, updatedAt: 0 },
+];
+
+function tx(
+  categoryId: string,
+  amountMinor: number,
+  direction: 'expense' | 'income',
+): Expense {
+  return { ...exp(categoryId, amountMinor, JAN), direction };
+}
+
+describe('spendTotalMinor', () => {
+  it('counts only spend categories and nets refunds', () => {
+    const rows = [
+      tx('food', 1000, 'expense'),
+      tx('food', 200, 'income'), // refund nets down
+      tx('salary', 80_000, 'income'), // ignored
+      tx('invest', 5000, 'expense'), // ignored
+    ];
+    expect(spendTotalMinor(rows, flowCats)).toBe(800);
+  });
+
+  it('treats missing kind/direction as spend expense (legacy)', () => {
+    const rows = [exp('food', 1000, JAN), exp('travel', 500, JAN)];
+    expect(spendTotalMinor(rows, cats)).toBe(1500);
+  });
+});
+
+describe('earningsTotalMinor', () => {
+  it('nets income minus expenses in earning categories only', () => {
+    const rows = [
+      tx('salary', 80_000, 'income'),
+      tx('salary', 5000, 'expense'), // e.g. a correction
+      tx('food', 1000, 'expense'), // ignored
+    ];
+    expect(earningsTotalMinor(rows, flowCats)).toBe(75_000);
+  });
+});
+
+describe('investmentNetMinor', () => {
+  it('is contributions minus liquidations (net deployed)', () => {
+    const rows = [
+      tx('invest', 10_000, 'expense'), // contribute
+      tx('invest', 10_500, 'income'), // liquidate a bit more
+    ];
+    expect(investmentNetMinor(rows, flowCats)).toBe(-500);
+  });
+});
+
+describe('spendByCategory (flow-aware)', () => {
+  it('excludes earning & investment categories', () => {
+    const slices = spendByCategory(
+      [
+        tx('food', 1000, 'expense'),
+        tx('salary', 80_000, 'income'),
+        tx('invest', 5000, 'expense'),
+      ],
+      flowCats,
+    );
+    expect(slices).toHaveLength(1);
+    expect(slices[0]).toMatchObject({ categoryId: 'food', totalMinor: 1000, fraction: 1 });
+  });
+
+  it('drops a spend category that nets to zero or below', () => {
+    const slices = spendByCategory(
+      [tx('food', 1000, 'expense'), tx('food', 1000, 'income')],
+      flowCats,
+    );
+    expect(slices).toHaveLength(0);
+  });
+});
+
+describe('spendByMonth (flow-aware)', () => {
+  it('nets spend and ignores non-spend categories when given categories', () => {
+    const series = spendByMonth(
+      [
+        tx('food', 1000, 'expense'),
+        tx('salary', 80_000, 'income'),
+        tx('food', 200, 'income'),
+      ],
+      flowCats,
+    );
+    expect(series).toEqual([{ month: '2026-01', totalMinor: 800 }]);
   });
 });

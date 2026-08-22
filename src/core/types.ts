@@ -18,6 +18,24 @@ export type EpochMs = number;
 // Khorcha — personal spend tracker
 // ---------------------------------------------------------------------------
 
+/**
+ * What flow a category belongs to (ADR 0017). Absent is treated as `'spend'`,
+ * so every pre-existing category keeps its meaning with no migration.
+ *  - `spend`      — money consumed (food, rent). Counted in spend totals.
+ *  - `earning`    — money earned ("Aye": salary, gifts). Counted as income.
+ *  - `investment` — capital moved in/out (mutual funds, stocks). Tracked as
+ *                   net deployed and kept *out* of spend and earnings.
+ */
+export type CategoryKind = 'spend' | 'earning' | 'investment';
+
+/**
+ * Direction of a Khorcha transaction (ADR 0017). Amounts are always stored
+ * positive; the direction carries the sign. Absent is treated as `'expense'`.
+ *  - `expense` — money out (a spend, an investment contribution).
+ *  - `income`  — money in (salary, a refund, an investment liquidation).
+ */
+export type TransactionDirection = 'expense' | 'income';
+
 export interface Category {
   id: ID;
   name: string;
@@ -25,8 +43,18 @@ export interface Category {
   icon: string;
   /** Tailwind-ish hex used for charts & chips. */
   color: string;
+  /** Which flow this category belongs to. Absent → `'spend'`. See ADR 0017. */
+  kind?: CategoryKind;
   /** Optional monthly budget in minor units. */
   budgetMinor?: number;
+  /**
+   * Optional per-month budget overrides, keyed by "YYYY-MM" → minor units.
+   * Used only when the "Po - Switch" setting is on (see ADR 0015): a
+   * multi-month budget is the sum of these per-month values (falling back to
+   * {@link budgetMinor} for months without an explicit entry) instead of
+   * `budgetMinor × months`. Purely additive — ignored when the switch is off.
+   */
+  monthlyBudgets?: Record<string, number>;
   createdAt: EpochMs;
   updatedAt: EpochMs;
 }
@@ -36,6 +64,11 @@ export interface Expense {
   categoryId: ID;
   amountMinor: number;
   currency: CurrencyCode;
+  /**
+   * Money direction (ADR 0017). Absent → `'expense'`, so every pre-existing
+   * row stays a spend. `amountMinor` is always positive regardless.
+   */
+  direction?: TransactionDirection;
   note: string;
   /** Date the spend happened (epoch ms, local midnight-ish). */
   date: EpochMs;
@@ -138,5 +171,17 @@ export interface Settings {
    * online mode.
    */
   language?: LanguageCode;
+  /**
+   * Category ids the user has hidden from the dashboard's "by category" pie
+   * chart. Persisted here — through the DataProvider seam — so the choice
+   * survives reloads and travels with a backup. Absent/empty means show all.
+   */
+  hiddenChartCategoryIds?: ID[];
+  /**
+   * "Po - Switch" — when on, category budgets over a multi-month window are
+   * computed from per-month values ({@link Category.monthlyBudgets}) rather
+   * than a flat monthly budget × months. See ADR 0015. Off/absent = flat.
+   */
+  poSwitchEnabled?: boolean;
   onboardedAt?: EpochMs;
 }

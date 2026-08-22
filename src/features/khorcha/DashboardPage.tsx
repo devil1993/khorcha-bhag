@@ -20,21 +20,26 @@ import {
   YAxis,
 } from 'recharts';
 import {
+  ArrowUpDown,
+  Banknote,
   CalendarDays,
+  EyeOff,
   Layers,
-  Receipt,
+  PiggyBank,
   TrendingUp,
   Wallet,
 } from 'lucide-react';
+import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { formatMoney, toMajor } from '@/core/money';
 import {
-  averagePerDay,
+  earningsTotalMinor,
   filterByDateRange,
+  investmentNetMinor,
   spendByCategory,
   spendByMonth,
-  totalSpent,
+  spendTotalMinor,
 } from '@/core/analytics';
 import { Button, Card, EmptyState } from '@/components/ui';
 import { CategoryIcon } from './categoryIcons';
@@ -63,6 +68,10 @@ export function DashboardPage() {
   const expenses = useAppStore((s) => s.expenses);
   const categories = useAppStore((s) => s.categories);
   const currency = useAppStore((s) => s.settings.defaultCurrency);
+  const hiddenChartCategoryIds = useAppStore(
+    (s) => s.settings.hiddenChartCategoryIds,
+  );
+  const updateSettings = useAppStore((s) => s.updateSettings);
 
   const [range, setRange] = useState<RangeKey>('month');
 
@@ -86,13 +95,40 @@ export function DashboardPage() {
     () => spendByCategory(scoped.filtered, categories),
     [scoped.filtered, categories],
   );
-  const monthly = useMemo(
-    () => spendByMonth(scoped.filtered),
-    [scoped.filtered],
+
+  // Categories the user has hidden from the pie. The pie and its percentages
+  // are computed over only the *visible* slices, so removing a dominant
+  // category (e.g. Investments) lets the rest fill the chart proportionally.
+  const hidden = useMemo(
+    () => new Set(hiddenChartCategoryIds ?? []),
+    [hiddenChartCategoryIds],
+  );
+  const visibleSlices = useMemo(
+    () => slices.filter((s) => !hidden.has(s.categoryId)),
+    [slices, hidden],
+  );
+  const visibleTotal = useMemo(
+    () => visibleSlices.reduce((sum, s) => sum + s.totalMinor, 0),
+    [visibleSlices],
   );
 
-  const total = totalSpent(scoped.filtered);
-  const avgPerDay = averagePerDay(scoped.filtered, scoped.days);
+  function toggleSlice(categoryId: string) {
+    const next = new Set(hidden);
+    if (next.has(categoryId)) next.delete(categoryId);
+    else next.add(categoryId);
+    void updateSettings({ hiddenChartCategoryIds: [...next] });
+  }
+
+  const monthly = useMemo(
+    () => spendByMonth(scoped.filtered, categories),
+    [scoped.filtered, categories],
+  );
+
+  const total = spendTotalMinor(scoped.filtered, categories);
+  const earned = earningsTotalMinor(scoped.filtered, categories);
+  const invested = investmentNetMinor(scoped.filtered, categories);
+  const net = earned - total;
+  const avgPerDay = scoped.days > 0 ? Math.round(total / scoped.days) : 0;
   const topSlice = slices[0];
   const recent = useMemo(
     () => [...scoped.filtered].sort((a, b) => b.date - a.date).slice(0, 8),
@@ -137,12 +173,30 @@ export function DashboardPage() {
       <Header range={range} onRange={setRange} />
 
       {/* Summary stat cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard
           icon={<Wallet size={18} />}
           label={t('dashboard.stats.totalSpent')}
           value={formatMoney(total, currency)}
           tone="brand"
+        />
+        <StatCard
+          icon={<Banknote size={18} />}
+          label={t('dashboard.stats.earned')}
+          value={formatMoney(earned, currency)}
+          tone="turmeric"
+        />
+        <StatCard
+          icon={<ArrowUpDown size={18} />}
+          label={t('dashboard.stats.net')}
+          value={formatMoney(net, currency)}
+          tone={net >= 0 ? 'brand' : 'terracotta'}
+        />
+        <StatCard
+          icon={<PiggyBank size={18} />}
+          label={t('dashboard.stats.invested')}
+          value={formatMoney(invested, currency)}
+          tone="ink"
         />
         <StatCard
           icon={<CalendarDays size={18} />}
@@ -156,12 +210,6 @@ export function DashboardPage() {
           value={topSlice ? topSlice.name : '—'}
           sub={topSlice ? formatMoney(topSlice.totalMinor, currency) : undefined}
           tone="terracotta"
-        />
-        <StatCard
-          icon={<Receipt size={18} />}
-          label={t('dashboard.stats.expenses')}
-          value={String(scoped.filtered.length)}
-          tone="ink"
         />
       </div>
 
@@ -178,47 +226,91 @@ export function DashboardPage() {
             </p>
           ) : (
             <div className="flex flex-col items-center gap-4 sm:flex-row">
-              <div className="h-44 w-44 shrink-0">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={slices}
-                      dataKey="totalMinor"
-                      nameKey="name"
-                      innerRadius={48}
-                      outerRadius={80}
-                      paddingAngle={2}
-                      stroke="none"
-                    >
-                      {slices.map((s) => (
-                        <Cell key={s.categoryId} fill={s.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      formatter={(v) => formatMoney(Number(v), currency)}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              <ul className="w-full space-y-2">
-                {slices.slice(0, 6).map((s) => (
-                  <li
-                    key={s.categoryId}
-                    className="flex items-center justify-between gap-2 text-sm"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="inline-block h-3 w-3 rounded-full"
-                        style={{ backgroundColor: s.color }}
+              <div className="grid h-44 w-44 shrink-0 place-items-center">
+                {visibleSlices.length === 0 ? (
+                  <p className="px-4 text-center text-xs text-ink/40">
+                    {t('dashboard.byCategory.allHidden')}
+                  </p>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={visibleSlices}
+                        dataKey="totalMinor"
+                        nameKey="name"
+                        innerRadius={48}
+                        outerRadius={80}
+                        paddingAngle={2}
+                        stroke="none"
+                      >
+                        {visibleSlices.map((s) => (
+                          <Cell key={s.categoryId} fill={s.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        formatter={(v) => formatMoney(Number(v), currency)}
                       />
-                      <span className="text-ink/80">{s.name}</span>
-                    </span>
-                    <span className="font-semibold tabular-nums">
-                      {Math.round(s.fraction * 100)}%
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                    </PieChart>
+                  </ResponsiveContainer>
+                )}
+              </div>
+              <div className="w-full">
+                <ul className="space-y-1">
+                  {slices.map((s) => {
+                    const isHidden = hidden.has(s.categoryId);
+                    const pct =
+                      !isHidden && visibleTotal > 0
+                        ? Math.round((s.totalMinor / visibleTotal) * 100)
+                        : 0;
+                    return (
+                      <li key={s.categoryId}>
+                        <button
+                          type="button"
+                          onClick={() => toggleSlice(s.categoryId)}
+                          aria-pressed={!isHidden}
+                          aria-label={t(
+                            isHidden
+                              ? 'dashboard.byCategory.toggleShow'
+                              : 'dashboard.byCategory.toggleHide',
+                            { name: s.name },
+                          )}
+                          className="flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-sm transition hover:bg-black/5"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span
+                              className={clsx(
+                                'inline-block h-3 w-3 shrink-0 rounded-full',
+                                isHidden && 'opacity-30',
+                              )}
+                              style={{ backgroundColor: s.color }}
+                            />
+                            <span
+                              className={clsx(
+                                'truncate',
+                                isHidden
+                                  ? 'text-ink/40 line-through'
+                                  : 'text-ink/80',
+                              )}
+                            >
+                              {s.name}
+                            </span>
+                          </span>
+                          {isHidden ? (
+                            <EyeOff size={14} className="shrink-0 text-ink/40" />
+                          ) : (
+                            <span className="shrink-0 font-semibold tabular-nums">
+                              {pct}%
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-2 px-1.5 text-xs text-ink/40">
+                  {t('dashboard.byCategory.hint')}
+                </p>
+              </div>
             </div>
           )}
         </Card>
