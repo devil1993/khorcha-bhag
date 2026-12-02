@@ -84,6 +84,11 @@ export interface Expense {
   note: string;
   /** Date the spend happened (epoch ms, local midnight-ish). */
   date: EpochMs;
+  /**
+   * Links transactions that were created together, e.g. the lines of one
+   * paycheck (ADR 0021). Absent for ordinary single entries.
+   */
+  groupId?: ID;
   createdAt: EpochMs;
   updatedAt: EpochMs;
 }
@@ -195,5 +200,35 @@ export interface Settings {
    * than a flat monthly budget × months. See ADR 0015. Off/absent = flat.
    */
   poSwitchEnabled?: boolean;
+  /**
+   * The last paycheck the user entered, used to pre-fill the next one
+   * ("repeat last paycheck"). Stored here, through the DataProvider seam, so it
+   * travels with a backup. See ADR 0021.
+   */
+  paycheckTemplate?: PaycheckTemplate;
   onboardedAt?: EpochMs;
+}
+
+/** One deduction line on a paycheck: tax, an investment or another deduction. */
+export interface PaycheckDeduction {
+  /** A tax-, investment- or spend-kind category. */
+  categoryId: ID;
+  amountMinor: number;
+  note: string;
+}
+
+/**
+ * A paycheck as entered in the Paycheck form (ADR 0021): gross pay into an
+ * earning category, deductions taken from it, and an optional employer
+ * contribution that is both earned and invested.
+ */
+export interface PaycheckTemplate {
+  earningCategoryId: ID;
+  grossMinor: number;
+  note: string;
+  deductions: PaycheckDeduction[];
+  employer?: {
+    amountMinor: number;
+    investmentCategoryId: ID;
+  };
 }
