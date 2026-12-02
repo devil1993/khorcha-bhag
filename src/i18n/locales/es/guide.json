@@ -65,7 +65,7 @@
     },
     "dashboard": {
       "title": "Leer el panel",
-      "intro": "El panel suma tus movimientos del período que elijas: este mes, los últimos 3 meses o todo el tiempo.",
+      "intro": "El panel suma tus movimientos del período que elijas: un mes (usa las flechas para ir al mes pasado o antes), los últimos 3 meses o todo el tiempo. En la vista de un mes, Gastado también indica cómo se compara con el mes anterior; en el mes en curso, con el mismo punto del mes anterior.",
       "items": {
         "spent": "<strong>Gastado</strong>: todo lo de las categorías de Gasto, menos reembolsos, con tu media diaria. Si hay categorías con presupuesto, una barra muestra cuánto has usado del presupuesto del período y se pone roja cuando te pasas. La categoría más grande aparece arriba en la lista Por categoría.",
         "takeHome": "<strong>Neto cobrado</strong>: lo que ganas después de impuestos. La línea de debajo muestra cuántos impuestos se restaron.",

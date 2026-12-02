@@ -4,8 +4,12 @@
     "subtitle": "Where your khorcha goes.",
     "range": {
       "month": "This month",
+      "lastMonth": "Last month",
       "3months": "Last 3 months",
-      "all": "All time"
+      "all": "All time",
+      "monthGroup": "Choose a month",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month"
     },
     "empty": {
       "title": "No khorcha yet",
@@ -28,6 +32,13 @@
       "used": "{{pct}}% of {{budget}} budget",
       "over": "{{amount}} over the {{budget}} budget",
       "aria": "Budget used"
+    },
+    "compare": {
+      "more": "{{pct}}% more than {{month}}",
+      "less": "{{pct}}% less than {{month}}",
+      "moreSoFar": "{{pct}}% more than by this day in {{month}}",
+      "lessSoFar": "{{pct}}% less than by this day in {{month}}",
+      "same": "Same as {{month}}"
     },
     "byCategory": {
       "heading": "By category",

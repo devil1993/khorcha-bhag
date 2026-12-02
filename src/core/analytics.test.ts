@@ -8,6 +8,11 @@ import {
   investmentFlowsMinor,
   investmentNetMinor,
   leftOverMinor,
+  monthKeyOf,
+  monthWindow,
+  percentChange,
+  previousComparableWindow,
+  shiftMonthKey,
   takeHomeMinor,
   taxTotalMinor,
   transferNetMinor,
@@ -395,5 +400,54 @@ describe('investmentFlowsMinor', () => {
       withdrawnMinor: 20_000,
     });
     expect(investmentNetMinor(rows, flowCats)).toBe(35_000);
+  });
+});
+
+describe('month windows & comparison', () => {
+  const at = (s: string) => new Date(s).getTime();
+
+  it('shifts month keys across years', () => {
+    expect(shiftMonthKey('2026-01', -1)).toBe('2025-12');
+    expect(shiftMonthKey('2026-12', 1)).toBe('2027-01');
+    expect(monthKeyOf(at('2026-03-31T23:00:00'))).toBe('2026-03');
+  });
+
+  it('a finished month spans the whole month', () => {
+    const w = monthWindow('2026-02', at('2026-12-02T10:00:00'));
+    expect(w.start).toBe(at('2026-02-01T00:00:00'));
+    expect(w.end).toBe(at('2026-03-01T00:00:00') - 1);
+    expect(w.days).toBe(28);
+  });
+
+  it('the current month ends now', () => {
+    const now = at('2026-12-05T12:00:00');
+    const w = monthWindow('2026-12', now);
+    expect(w.end).toBe(now);
+    expect(w.days).toBe(5);
+  });
+
+  it('compares a part-month with the same point last month', () => {
+    const now = at('2026-12-05T12:00:00');
+    const p = previousComparableWindow('2026-12', now);
+    expect(p.start).toBe(at('2026-11-01T00:00:00'));
+    expect(p.end).toBe(at('2026-11-05T12:00:00'));
+  });
+
+  it('caps the comparison at the end of a shorter previous month', () => {
+    const now = at('2026-03-31T20:00:00');
+    const p = previousComparableWindow('2026-03', now);
+    expect(p.end).toBe(at('2026-03-01T00:00:00') - 1); // end of Feb
+  });
+
+  it('a finished month compares with the whole previous month', () => {
+    const p = previousComparableWindow('2026-11', at('2026-12-02T00:00:00'));
+    expect(p.start).toBe(at('2026-10-01T00:00:00'));
+    expect(p.end).toBe(at('2026-11-01T00:00:00') - 1);
+  });
+
+  it('percent change', () => {
+    expect(percentChange(120, 100)).toBe(20);
+    expect(percentChange(50, 200)).toBe(-75);
+    expect(percentChange(10, 0)).toBeNull();
   });
 });

@@ -65,7 +65,7 @@
     },
     "dashboard": {
       "title": "Die Übersicht lesen",
-      "intro": "Die Übersicht summiert deine Einträge für den gewählten Zeitraum: diesen Monat, die letzten 3 Monate oder die gesamte Zeit.",
+      "intro": "Die Übersicht summiert deine Einträge für den gewählten Zeitraum: einen Monat (mit den Pfeilen gehst du zum letzten Monat oder weiter zurück), die letzten 3 Monate oder die gesamte Zeit. In der Monatsansicht zeigt Ausgegeben auch den Vergleich mit dem Vormonat; im laufenden Monat bis zum selben Tag des Vormonats.",
       "items": {
         "spent": "<strong>Ausgegeben</strong>: alles in Ausgabe-Kategorien, abzüglich Erstattungen, mit deinem Durchschnitt pro Tag. Haben Kategorien ein Budget, zeigt ein Balken, wie viel vom Budget des Zeitraums verbraucht ist, und wird beim Überschreiten rot. Die größte Kategorie steht oben in der Liste Nach Kategorie.",
         "takeHome": "<strong>Netto-Einkommen</strong>: dein Verdienst nach Steuern. Die Zeile darunter zeigt, wie viel Steuer abgezogen wurde.",

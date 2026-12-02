@@ -4,8 +4,12 @@
     "subtitle": "Wo dein Khorcha landet.",
     "range": {
       "month": "Diesen Monat",
+      "lastMonth": "Letzter Monat",
       "3months": "Letzte 3 Monate",
-      "all": "Gesamte Zeit"
+      "all": "Gesamte Zeit",
+      "monthGroup": "Monat wählen",
+      "prevMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat"
     },
     "empty": {
       "title": "Noch kein Khorcha",
@@ -28,6 +32,13 @@
       "used": "{{pct}} % von {{budget}} Budget",
       "over": "{{amount}} über dem Budget von {{budget}}",
       "aria": "Budget verbraucht"
+    },
+    "compare": {
+      "more": "{{pct}} % mehr als im {{month}}",
+      "less": "{{pct}} % weniger als im {{month}}",
+      "moreSoFar": "{{pct}} % mehr als bis zu diesem Tag im {{month}}",
+      "lessSoFar": "{{pct}} % weniger als bis zu diesem Tag im {{month}}",
+      "same": "Gleich wie im {{month}}"
     },
     "byCategory": {
       "heading": "Nach Kategorie",

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useAppStore } from '@/app/store';
 import { DashboardPage } from './DashboardPage';
@@ -240,5 +240,55 @@ describe('DashboardPage', () => {
     const leftCard = screen.getByText(/left over/i).parentElement!;
     expect(leftCard).toHaveTextContent('-₹300.00');
     expect(leftCard).toHaveTextContent(/savings you already had/i);
+  });
+
+  describe('month picker and comparison', () => {
+    afterEach(() => vi.useRealTimers());
+
+    function at(iso: string) {
+      return new Date(iso).getTime();
+    }
+
+    it('compares this month with the same point last month', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(at('2026-12-15T12:00:00'));
+      seed([
+        expense({ categoryId: 'food', amountMinor: 30_000, date: at('2026-12-10T10:00:00') }),
+        expense({ categoryId: 'food', amountMinor: 20_000, date: at('2026-11-10T10:00:00') }),
+        // After the 15th last month: outside the like-for-like window.
+        expense({ categoryId: 'food', amountMinor: 99_000, date: at('2026-11-20T10:00:00') }),
+      ]);
+      renderDashboard();
+
+      expect(
+        await screen.findByText(/50% more than by this day in Nov 2026/i),
+      ).toBeInTheDocument();
+    });
+
+    it('steps back to last month and compares the whole months', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(at('2026-12-15T12:00:00'));
+      seed([
+        expense({ categoryId: 'food', amountMinor: 30_000, date: at('2026-11-20T10:00:00') }),
+        expense({ categoryId: 'food', amountMinor: 60_000, date: at('2026-10-05T10:00:00') }),
+      ]);
+      renderDashboard();
+
+      fireEvent.click(await screen.findByRole('button', { name: /previous month/i }));
+      expect(screen.getByRole('button', { name: /last month/i })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      const spentCard = screen.getByText(/^spent$/i).parentElement!;
+      expect(spentCard).toHaveTextContent('₹300.00');
+      expect(spentCard).toHaveTextContent(/50% less than Oct 2026/i);
+      expect(screen.getByRole('button', { name: /next month/i })).toBeEnabled();
+    });
+
+    it('cannot step past the current month', async () => {
+      seed([expense({ categoryId: 'food', amountMinor: 1_000 })]);
+      renderDashboard();
+      expect(await screen.findByRole('button', { name: /next month/i })).toBeDisabled();
+    });
   });
 });

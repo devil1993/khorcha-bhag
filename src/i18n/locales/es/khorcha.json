@@ -4,8 +4,12 @@
     "subtitle": "A dónde va tu khorcha.",
     "range": {
       "month": "Este mes",
+      "lastMonth": "Mes pasado",
       "3months": "Últimos 3 meses",
-      "all": "Todo el tiempo"
+      "all": "Todo el tiempo",
+      "monthGroup": "Elegir un mes",
+      "prevMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente"
     },
     "empty": {
       "title": "Aún sin khorcha",
@@ -28,6 +32,13 @@
       "used": "{{pct}} % del presupuesto de {{budget}}",
       "over": "{{amount}} por encima del presupuesto de {{budget}}",
       "aria": "Presupuesto usado"
+    },
+    "compare": {
+      "more": "{{pct}} % más que en {{month}}",
+      "less": "{{pct}} % menos que en {{month}}",
+      "moreSoFar": "{{pct}} % más que a estas alturas de {{month}}",
+      "lessSoFar": "{{pct}} % menos que a estas alturas de {{month}}",
+      "same": "Igual que en {{month}}"
     },
     "byCategory": {
       "heading": "Por categoría",
