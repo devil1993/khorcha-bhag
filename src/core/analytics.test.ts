@@ -12,6 +12,7 @@ import {
   monthWindow,
   percentChange,
   previousComparableWindow,
+  savingsMinor,
   shiftMonthKey,
   takeHomeMinor,
   taxTotalMinor,
@@ -256,6 +257,47 @@ describe('spendByMonth (flow-aware)', () => {
       flowCats,
     );
     expect(series).toEqual([{ month: '2026-01', totalMinor: 800 }]);
+  });
+});
+
+describe('savingsMinor', () => {
+  const opening = { amountMinor: 500_000, date: JAN };
+  const at = (row: Expense, date: number): Expense => ({ ...row, date });
+
+  it('is null when no opening balance is set', () => {
+    expect(savingsMinor([tx('salary', 1_000, 'income')], flowCats, undefined, FEB)).toBeNull();
+  });
+
+  it('is null before the opening date', () => {
+    expect(savingsMinor([], flowCats, opening, JAN - 1)).toBeNull();
+  });
+
+  it('equals the opening amount with nothing logged since', () => {
+    expect(savingsMinor([], flowCats, opening, FEB)).toBe(500_000);
+  });
+
+  it('adds left over from the opening date to asOf, drawing down when negative', () => {
+    const rows = [
+      at(tx('salary', 100_000, 'income'), JAN),
+      at(tx('food', 60_000, 'expense'), JAN),
+      at(tx('invest', 70_000, 'expense'), FEB),
+    ];
+    // 500k + (100k − 60k − 70k) = 470k
+    expect(savingsMinor(rows, flowCats, opening, FEB)).toBe(470_000);
+    // As of January only the January rows count: 500k + 40k.
+    expect(savingsMinor(rows, flowCats, opening, JAN)).toBe(540_000);
+  });
+
+  it('ignores entries before the opening date and transfers', () => {
+    const cats2: Category[] = [
+      ...flowCats,
+      { id: 'loan', name: 'Loan', icon: '', color: '#999', kind: 'transfer', createdAt: 0, updatedAt: 0 },
+    ];
+    const rows = [
+      at(tx('food', 99_000, 'expense'), JAN - 86_400_000),
+      at(tx('loan', 20_000, 'expense'), JAN),
+    ];
+    expect(savingsMinor(rows, cats2, opening, FEB)).toBe(500_000);
   });
 });
 

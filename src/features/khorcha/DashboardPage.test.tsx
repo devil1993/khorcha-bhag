@@ -242,6 +242,36 @@ describe('DashboardPage', () => {
     expect(leftCard).toHaveTextContent(/savings you already had/i);
   });
 
+  it('with an opening balance, shows savings drawn on and what remains', async () => {
+    const start = new Date();
+    start.setDate(1);
+    start.setHours(0, 0, 0, 0);
+    seed(
+      [
+        expense({ categoryId: 'salary', amountMinor: 100_000, direction: 'income' }),
+        expense({ categoryId: 'funds', amountMinor: 130_000 }),
+        // Before the opening date: already part of the opening amount.
+        expense({ categoryId: 'food', amountMinor: 50_000, date: start.getTime() - 86_400_000 }),
+      ],
+      { openingBalance: { amountMinor: 1_000_000, date: start.getTime() } },
+    );
+    renderDashboard();
+
+    const leftCard = (await screen.findByText(/left over/i)).parentElement!;
+    expect(leftCard).toHaveTextContent('-₹300.00');
+    expect(leftCard).toHaveTextContent('Drew ₹300.00 from your savings.');
+    expect(leftCard).toHaveTextContent('Savings: ₹9,700.00');
+    expect(leftCard).toHaveTextContent(/started with ₹10,000.00/);
+    expect(leftCard).not.toHaveTextContent(/savings you already had/i);
+  });
+
+  it('shows no savings line without an opening balance', async () => {
+    seed([expense({ categoryId: 'salary', amountMinor: 100_000, direction: 'income' })]);
+    renderDashboard();
+    const leftCard = (await screen.findByText(/left over/i)).parentElement!;
+    expect(leftCard).not.toHaveTextContent(/savings:/i);
+  });
+
   describe('month picker and comparison', () => {
     afterEach(() => vi.useRealTimers());
 

@@ -29,6 +29,18 @@
     "enabled": "Po - Switch ist an. Kategoriebudgets nutzen jetzt monatliche Werte.",
     "disabled": "Po - Switch ist aus. Kategoriebudgets nutzen den festen Monatsbetrag."
   },
+  "openingBalance": {
+    "title": "Anfangsbestand",
+    "chip": "Optional",
+    "description": "Bargeld und Bankguthaben, die du zu Beginn der Erfassung hattest. Das Dashboard zeigt ein negatives Übrig dann als Entnahme aus Ersparnissen, und wie viel noch übrig ist.",
+    "amount": "Ersparnisse",
+    "date": "Stand am",
+    "save": "Speichern",
+    "clear": "Entfernen",
+    "saved": "Anfangsbestand gespeichert.",
+    "cleared": "Anfangsbestand entfernt.",
+    "invalid": "Gib einen Betrag von null oder mehr und ein Datum ein."
+  },
   "export": {
     "title": "Daten exportieren",
     "description": "Lade eine vollständige Sicherung herunter oder teile lesbare Berichte.",

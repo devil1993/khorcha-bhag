@@ -206,7 +206,19 @@ export interface Settings {
    * travels with a backup. See ADR 0021.
    */
   paycheckTemplate?: PaycheckTemplate;
+  /**
+   * Optional cash and bank savings the user had when they started tracking.
+   * Lets the dashboard show a negative Left over as savings drawn on, with
+   * what remains. Absent = not set; the dashboard is unchanged. See ADR 0023.
+   */
+  openingBalance?: OpeningBalance;
   onboardedAt?: EpochMs;
+}
+
+/** Savings on a given day: a positive amount in minor units, from local midnight. */
+export interface OpeningBalance {
+  amountMinor: number;
+  date: EpochMs;
 }
 
 /** One deduction line on a paycheck: tax, an investment or another deduction. */

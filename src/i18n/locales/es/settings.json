@@ -29,6 +29,18 @@
     "enabled": "Po - Switch activado. Los presupuestos de categoría ahora usan valores por mes.",
     "disabled": "Po - Switch desactivado. Los presupuestos de categoría usan el importe mensual fijo."
   },
+  "openingBalance": {
+    "title": "Saldo inicial",
+    "chip": "Opcional",
+    "description": "El efectivo y los ahorros en el banco que tenías al empezar a registrar. El panel muestra entonces un Restante negativo como ahorros usados, y cuánto queda.",
+    "amount": "Ahorros",
+    "date": "A fecha de",
+    "save": "Guardar",
+    "clear": "Quitar",
+    "saved": "Saldo inicial guardado.",
+    "cleared": "Saldo inicial quitado.",
+    "invalid": "Introduce un importe de cero o más y una fecha."
+  },
   "export": {
     "title": "Exportar datos",
     "description": "Descarga una copia completa o comparte informes legibles.",

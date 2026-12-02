@@ -26,7 +26,10 @@
       "investedFlows": "{{contributed}} aportado · {{withdrawn}} retirado",
       "leftOver": "Restante",
       "leftOverHint": "Neto − gastos − invertido",
-      "leftOverNegative": "Salió más de lo que entró: el resto salió de ahorros que ya tenías."
+      "leftOverNegative": "Salió más de lo que entró: el resto salió de ahorros que ya tenías.",
+      "drewFromSavings": "Usaste {{amount}} de tus ahorros.",
+      "savings": "Ahorros: {{amount}}",
+      "savingsSince": "(empezaste con {{amount}} el {{date}})"
     },
     "budget": {
       "used": "{{pct}} % del presupuesto de {{budget}}",

@@ -26,6 +26,8 @@ import {
 import { useAppStore } from '@/app/store';
 import { useDataProvider } from '@/data/DataProviderContext';
 import { toCsv, toJson } from '@/core/export';
+import { toMajor, toMinor } from '@/core/money';
+import { format } from 'date-fns';
 import { downloadFile, dateStamp } from '@/lib/download';
 import i18n from '@/i18n/config';
 import { SUPPORTED_LANGUAGES, normalizeLanguage } from '@/i18n/resources';
@@ -146,6 +148,22 @@ export function SettingsPage() {
   async function handlePoSwitchToggle(next: boolean) {
     await updateSettings({ poSwitchEnabled: next });
     notify('success', t(next ? 'poSwitch.enabled' : 'poSwitch.disabled'));
+  }
+
+  async function handleOpeningBalanceSave(amount: string, date: string) {
+    const amountMinor = toMinor(amount);
+    const at = new Date(`${date}T00:00:00`).getTime();
+    if (amount.trim() === '' || amountMinor < 0 || Number.isNaN(at)) {
+      notify('error', t('openingBalance.invalid'));
+      return;
+    }
+    await updateSettings({ openingBalance: { amountMinor, date: at } });
+    notify('success', t('openingBalance.saved'));
+  }
+
+  async function handleOpeningBalanceClear() {
+    await updateSettings({ openingBalance: undefined });
+    notify('success', t('openingBalance.cleared'));
   }
 
   // --- Exports --------------------------------------------------------------
@@ -347,6 +365,15 @@ export function SettingsPage() {
         </div>
       </Card>
 
+      {/* Opening balance: savings when tracking started (ADR 0023) */}
+      <OpeningBalanceCard
+        key={`${settings.openingBalance?.amountMinor ?? ''}-${settings.openingBalance?.date ?? ''}`}
+        amountMinor={settings.openingBalance?.amountMinor}
+        date={settings.openingBalance?.date}
+        onSave={(amount, date) => void handleOpeningBalanceSave(amount, date)}
+        onClear={() => void handleOpeningBalanceClear()}
+      />
+
       {/* Export data */}
       <Card className="space-y-4">
         <SectionHeading
@@ -542,6 +569,70 @@ export function SettingsPage() {
 
       <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>
+  );
+}
+
+/**
+ * Optional opening savings balance: an amount and the date it was true on.
+ * Keyed on the saved value by the parent, so the inputs reset after a save.
+ */
+function OpeningBalanceCard({
+  amountMinor,
+  date,
+  onSave,
+  onClear,
+}: {
+  amountMinor: number | undefined;
+  date: number | undefined;
+  onSave: (amount: string, date: string) => void;
+  onClear: () => void;
+}) {
+  const { t } = useTranslation('settings');
+  const [amount, setAmount] = useState(
+    amountMinor == null ? '' : String(toMajor(amountMinor)),
+  );
+  const [day, setDay] = useState(
+    format(new Date(date ?? Date.now()), 'yyyy-MM-dd'),
+  );
+  return (
+    <Card className="space-y-4">
+      <SectionHeading
+        title={t('openingBalance.title')}
+        description={t('openingBalance.description')}
+        chip={t('openingBalance.chip')}
+      />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label={t('openingBalance.amount')} htmlFor="opening-amount">
+          <TextInput
+            id="opening-amount"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.01"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+        </Field>
+        <Field label={t('openingBalance.date')} htmlFor="opening-date">
+          <TextInput
+            id="opening-date"
+            type="date"
+            value={day}
+            onChange={(e) => setDay(e.target.value)}
+          />
+        </Field>
+      </div>
+      <div className="flex gap-2">
+        <Button onClick={() => onSave(amount, day)}>
+          {t('openingBalance.save')}
+        </Button>
+        {amountMinor != null && (
+          <Button variant="secondary" onClick={onClear}>
+            {t('openingBalance.clear')}
+          </Button>
+        )}
+      </div>
+    </Card>
   );
 }
 
