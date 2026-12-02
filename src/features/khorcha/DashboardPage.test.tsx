@@ -224,4 +224,21 @@ describe('DashboardPage', () => {
       await screen.findByText(/₹150\.00 over the ₹100\.00 budget/i),
     ).toBeInTheDocument();
   });
+
+  it('shows Invested with money put in and taken out, and explains a negative Left over', async () => {
+    seed([
+      expense({ categoryId: 'salary', amountMinor: 100_000, direction: 'income' }),
+      expense({ categoryId: 'funds', amountMinor: 150_000 }),
+      expense({ categoryId: 'funds', amountMinor: 20_000, direction: 'income' }),
+    ]);
+    renderDashboard();
+
+    const investedCard = (await screen.findByText(/^invested$/i)).parentElement!;
+    expect(investedCard).toHaveTextContent('₹1,300.00');
+    expect(investedCard).toHaveTextContent('₹1,500.00 put in · ₹200.00 taken out');
+
+    const leftCard = screen.getByText(/left over/i).parentElement!;
+    expect(leftCard).toHaveTextContent('-₹300.00');
+    expect(leftCard).toHaveTextContent(/savings you already had/i);
+  });
 });
