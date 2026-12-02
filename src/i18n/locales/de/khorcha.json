@@ -13,16 +13,19 @@
       "action": "Erste Ausgabe hinzufügen"
     },
     "stats": {
-      "totalSpent": "Gesamt ausgegeben",
-      "averagePerDay": "Durchschnitt / Tag",
-      "topCategory": "Top-Kategorie",
-      "expenses": "Ausgaben",
-      "earned": "Einnahmen",
-      "leftOver": "Übrig",
-      "leftOverHint": "Einnahmen − Ausgaben − Investiert",
-      "invested": "Investiert",
+      "spent": "Ausgegeben",
+      "perDay": "Ø {{amount}} pro Tag",
       "hiddenExcluded": "Ohne {{amount}} in ausgeblendeten Kategorien",
-      "afterTax": "Nach {{amount}} Steuer"
+      "takeHome": "Netto-Einkommen",
+      "afterTax": "Nach {{amount}} Steuer",
+      "leftOver": "Übrig",
+      "investedSub": "{{amount}} investiert",
+      "leftOverHint": "Netto − Ausgaben − Investiert"
+    },
+    "budget": {
+      "used": "{{pct}} % von {{budget}} Budget",
+      "over": "{{amount}} über dem Budget von {{budget}}",
+      "aria": "Budget verbraucht"
     },
     "byCategory": {
       "heading": "Nach Kategorie",

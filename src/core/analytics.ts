@@ -285,3 +285,43 @@ export function windowBudgetMinor(
   }
   return any ? sum : null;
 }
+
+/** Spend against budget for a window — see {@link budgetSummary}. */
+export interface BudgetSummary {
+  /** Sum of the window budgets of every budgeted spend category. */
+  budgetMinor: number;
+  /** Net spend (refunds netted) in those same budgeted categories. */
+  spentMinor: number;
+}
+
+/**
+ * Overall budget progress for a `months`-long window: the summed window budget
+ * of every spend-kind category that has one (via {@link windowBudgetMinor}, so
+ * Po - Switch is honoured) against the net spend in exactly those categories.
+ * Unbudgeted categories are left out of both sides so the percentage is fair.
+ * `expenses` should already be scoped to the window. Returns null when no
+ * category has a budget.
+ */
+export function budgetSummary(
+  expenses: Expense[],
+  categories: Category[],
+  months: number,
+  poSwitch: boolean,
+  now: number = Date.now(),
+): BudgetSummary | null {
+  const budgeted = new Map<ID, number>();
+  for (const c of categories) {
+    if (categoryKind(c) !== 'spend') continue;
+    const b = windowBudgetMinor(c, months, poSwitch, now);
+    if (b != null) budgeted.set(c.id, b);
+  }
+  if (budgeted.size === 0) return null;
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  let spentMinor = 0;
+  for (const e of expenses) {
+    if (budgeted.has(e.categoryId)) spentMinor += spendDelta(e, catMap);
+  }
+  let budgetMinor = 0;
+  for (const b of budgeted.values()) budgetMinor += b;
+  return { budgetMinor, spentMinor };
+}

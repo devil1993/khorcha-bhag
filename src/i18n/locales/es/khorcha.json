@@ -13,16 +13,19 @@
       "action": "Añade tu primer gasto"
     },
     "stats": {
-      "totalSpent": "Total gastado",
-      "averagePerDay": "Promedio / día",
-      "topCategory": "Categoría principal",
-      "expenses": "Gastos",
-      "earned": "Ingresos",
-      "leftOver": "Restante",
-      "leftOverHint": "Ingresos − gastos − invertido",
-      "invested": "Invertido",
+      "spent": "Gastado",
+      "perDay": "{{amount}} al día de media",
       "hiddenExcluded": "Sin {{amount}} de categorías ocultas",
-      "afterTax": "Tras {{amount}} de impuestos"
+      "takeHome": "Neto cobrado",
+      "afterTax": "Tras {{amount}} de impuestos",
+      "leftOver": "Restante",
+      "investedSub": "{{amount}} invertido",
+      "leftOverHint": "Neto − gastos − invertido"
+    },
+    "budget": {
+      "used": "{{pct}} % del presupuesto de {{budget}}",
+      "over": "{{amount}} por encima del presupuesto de {{budget}}",
+      "aria": "Presupuesto usado"
     },
     "byCategory": {
       "heading": "Por categoría",

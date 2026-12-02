@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   averagePerDay,
+  budgetSummary,
   earningsTotalMinor,
   excludeCategories,
   filterByDateRange,
@@ -340,5 +341,41 @@ describe('tax and transfer kinds (ADR 0019)', () => {
   it('left over subtracts tax and ignores transfers', () => {
     // 400k − 75k − 50k − 40k
     expect(leftOverMinor(rows, kindCats)).toBe(235_000);
+  });
+});
+
+describe('budgetSummary', () => {
+  const NOW = new Date('2026-03-15T12:00:00').getTime();
+  const bCats: Category[] = [
+    { id: 'food', name: 'Food', icon: '', color: '#f00', budgetMinor: 10_000, createdAt: 0, updatedAt: 0 },
+    {
+      id: 'rent', name: 'Rent', icon: '', color: '#0f0', kind: 'spend', budgetMinor: 50_000,
+      monthlyBudgets: { '2026-03': 60_000 }, createdAt: 0, updatedAt: 0,
+    },
+    { id: 'misc', name: 'Misc', icon: '', color: '#00f', createdAt: 0, updatedAt: 0 },
+    { id: 'tax', name: 'Tax', icon: '', color: '#000', kind: 'tax', budgetMinor: 99_999, createdAt: 0, updatedAt: 0 },
+  ];
+  const rows = [
+    tx('food', 4_000, 'expense'),
+    tx('food', 1_000, 'income'), // refund
+    tx('rent', 50_000, 'expense'),
+    tx('misc', 7_000, 'expense'), // unbudgeted → ignored
+    tx('tax', 20_000, 'expense'), // not spend → ignored
+  ];
+
+  it('sums budgets and spend of budgeted spend categories only', () => {
+    expect(budgetSummary(rows, bCats, 1, false, NOW)).toEqual({
+      budgetMinor: 60_000,
+      spentMinor: 53_000,
+    });
+  });
+
+  it('honours Po - Switch per-month budgets and the window length', () => {
+    expect(budgetSummary(rows, bCats, 1, true, NOW)?.budgetMinor).toBe(70_000);
+    expect(budgetSummary(rows, bCats, 3, false, NOW)?.budgetMinor).toBe(180_000);
+  });
+
+  it('is null when nothing has a budget', () => {
+    expect(budgetSummary(rows, cats, 1, false, NOW)).toBeNull();
   });
 });

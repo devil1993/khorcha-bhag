@@ -116,8 +116,8 @@ describe('DashboardPage', () => {
     ]);
     renderDashboard();
 
-    // The "Total spent" stat card label renders…
-    expect(await screen.findByText(/total spent/i)).toBeInTheDocument();
+    // The "Spent" stat card label renders…
+    expect(await screen.findByText(/^spent$/i)).toBeInTheDocument();
     // …and the formatted total (250 + 150 = 400) appears somewhere on screen.
     expect(screen.getAllByText(/400\.00/).length).toBeGreaterThan(0);
   });
@@ -132,8 +132,8 @@ describe('DashboardPage', () => {
     );
     renderDashboard();
 
-    // Total spent is only the visible food spend (250)…
-    const totalCard = (await screen.findByText(/total spent/i)).parentElement!;
+    // Spent is only the visible food spend (250)…
+    const totalCard = (await screen.findByText(/^spent$/i)).parentElement!;
     expect(totalCard).toHaveTextContent('₹250.00');
     expect(totalCard).not.toHaveTextContent('₹1,150.00');
     // …with a note for the hidden 900.
@@ -178,15 +178,50 @@ describe('DashboardPage', () => {
     ]);
     renderDashboard();
 
-    const earnedCard = (await screen.findByText(/^earned$/i)).parentElement!;
+    const earnedCard = (await screen.findByText(/^take-home$/i)).parentElement!;
     expect(earnedCard).toHaveTextContent('₹3,200.00');
     expect(earnedCard).toHaveTextContent(/after ₹800\.00 tax/i);
 
-    const totalCard = screen.getByText(/total spent/i).parentElement!;
+    const totalCard = screen.getByText(/^spent$/i).parentElement!;
     expect(totalCard).toHaveTextContent('₹300.00');
 
     // Left over = 3200 − 300 − 0; the borrowed 1000 is ignored.
     const leftCard = screen.getByText(/left over/i).parentElement!;
     expect(leftCard).toHaveTextContent('₹2,900.00');
+  });
+
+  it('shows overall budget progress on the Spent card', async () => {
+    useAppStore.setState({
+      ready: true,
+      settings: SETTINGS,
+      categories: CATEGORIES.map((c) =>
+        c.id === 'food' ? { ...c, budgetMinor: 100_000 } : c,
+      ),
+      expenses: [
+        expense({ categoryId: 'food', amountMinor: 25_000 }),
+        expense({ categoryId: 'travel', amountMinor: 90_000 }), // unbudgeted
+      ],
+    });
+    renderDashboard();
+
+    const bar = await screen.findByRole('progressbar', { name: /budget used/i });
+    expect(bar).toHaveAttribute('aria-valuenow', '25');
+    expect(screen.getByText(/25% of ₹1,000\.00 budget/i)).toBeInTheDocument();
+  });
+
+  it('flags spending over budget', async () => {
+    useAppStore.setState({
+      ready: true,
+      settings: SETTINGS,
+      categories: CATEGORIES.map((c) =>
+        c.id === 'food' ? { ...c, budgetMinor: 10_000 } : c,
+      ),
+      expenses: [expense({ categoryId: 'food', amountMinor: 25_000 })],
+    });
+    renderDashboard();
+
+    expect(
+      await screen.findByText(/₹150\.00 over the ₹100\.00 budget/i),
+    ).toBeInTheDocument();
   });
 });

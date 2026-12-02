@@ -13,16 +13,19 @@
       "action": "Add your first expense"
     },
     "stats": {
-      "totalSpent": "Total spent",
-      "averagePerDay": "Average / day",
-      "topCategory": "Top category",
-      "expenses": "Expenses",
-      "earned": "Earned",
-      "leftOver": "Left over",
-      "leftOverHint": "Earned − spent − invested",
-      "invested": "Invested",
+      "spent": "Spent",
+      "perDay": "{{amount}} a day on average",
       "hiddenExcluded": "Excludes {{amount}} in hidden categories",
-      "afterTax": "After {{amount}} tax"
+      "takeHome": "Take-home",
+      "afterTax": "After {{amount}} tax",
+      "leftOver": "Left over",
+      "investedSub": "{{amount}} invested",
+      "leftOverHint": "Take-home − spent − invested"
+    },
+    "budget": {
+      "used": "{{pct}}% of {{budget}} budget",
+      "over": "{{amount}} over the {{budget}} budget",
+      "aria": "Budget used"
     },
     "byCategory": {
       "heading": "By category",
