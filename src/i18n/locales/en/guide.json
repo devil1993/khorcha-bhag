@@ -65,7 +65,7 @@
     },
     "dashboard": {
       "title": "Reading the dashboard",
-      "intro": "The dashboard adds up your entries for the range you choose: this month, the last 3 months or all time.",
+      "intro": "The dashboard adds up your entries for the period you choose: a month (use the arrows to go back to last month or earlier), the last 3 months or all time. In a month view, Spent also says how it compares with the month before; for the current month it compares with the same point last month.",
       "items": {
         "spent": "<strong>Spent</strong>: everything in Spend categories, minus refunds, with your average per day. When categories have budgets, a bar shows how much of the period's budget you have used and turns red when you go over. The biggest category is at the top of the By category list.",
         "takeHome": "<strong>Take-home</strong>: your earnings after tax. The line below shows how much tax came off.",

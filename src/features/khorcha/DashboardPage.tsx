@@ -21,6 +21,8 @@ import {
 } from 'recharts';
 import {
   ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
   Banknote,
   PiggyBank,
   EyeOff,
@@ -42,6 +44,11 @@ import {
   investmentNetMinor,
   isIncome,
   leftOverMinor,
+  monthKeyOf,
+  monthWindow,
+  percentChange,
+  previousComparableWindow,
+  shiftMonthKey,
   taxTotalMinor,
   spendByCategory,
   spendByMonth,
@@ -49,28 +56,34 @@ import {
 } from '@/core/analytics';
 import { Button, Card, EmptyState } from '@/components/ui';
 import { CategoryIcon } from './categoryIcons';
-import type { BudgetSummary } from '@/core/analytics';
+import type { BudgetSummary, DateWindow } from '@/core/analytics';
 import type { Category, Expense } from '@/core/types';
 
-type RangeKey = 'month' | '3months' | 'all';
+/** The dashboard's period: one calendar month, the last 3 months, or all time. */
+type Range = { kind: 'month'; key: string } | { kind: '3months' } | { kind: 'all' };
 
 /** Inclusive [start, end] epoch-ms window for a range, plus its day span. */
-function rangeWindow(range: RangeKey): { start: number; end: number; days: number } {
-  const end = Date.now();
-  if (range === 'all') {
+function rangeWindow(range: Range): DateWindow {
+  const now = Date.now();
+  if (range.kind === 'month') return monthWindow(range.key, now);
+  if (range.kind === 'all') {
     // A very early start so filterByDateRange keeps everything.
-    return { start: 0, end, days: 1 };
+    return { start: 0, end: now, days: 1 };
   }
-  const start =
-    range === 'month'
-      ? startOfMonth(new Date()).getTime()
-      : startOfMonth(subMonths(new Date(), 2)).getTime();
-  const days = Math.max(1, Math.ceil((end - start) / 86_400_000));
-  return { start, end, days };
+  const start = startOfMonth(subMonths(new Date(), 2)).getTime();
+  return { start, end: now, days: Math.max(1, Math.ceil((now - start) / 86_400_000)) };
+}
+
+/** Short, localised month label, e.g. "Nov 2026". */
+function monthLabel(key: string, lang: string): string {
+  return new Date(`${key}-01T00:00:00`).toLocaleDateString(lang, {
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
 export function DashboardPage() {
-  const { t } = useTranslation('khorcha');
+  const { t, i18n } = useTranslation('khorcha');
 
   const expenses = useAppStore((s) => s.expenses);
   const categories = useAppStore((s) => s.categories);
@@ -83,13 +96,16 @@ export function DashboardPage() {
     (s) => s.settings.poSwitchEnabled ?? false,
   );
 
-  const [range, setRange] = useState<RangeKey>('month');
+  const [range, setRange] = useState<Range>(() => ({
+    kind: 'month',
+    key: monthKeyOf(Date.now()),
+  }));
 
   const scoped = useMemo(() => {
     const { start, end, days } = rangeWindow(range);
     // "All time" spans from the oldest expense, for a meaningful daily average.
     const effectiveDays =
-      range === 'all' && expenses.length > 0
+      range.kind === 'all' && expenses.length > 0
         ? Math.max(
             1,
             Math.ceil(
@@ -151,14 +167,37 @@ export function DashboardPage() {
   // Budget progress over the visible spend categories. "All time" has no
   // natural budget window, so it shows none.
   const budget =
-    range === 'all'
+    range.kind === 'all'
       ? null
       : budgetSummary(
           visibleExpenses,
           categories.filter((c) => !hidden.has(c.id)),
-          range === 'month' ? 1 : 3,
+          range.kind === 'month' ? 1 : 3,
           poSwitchEnabled,
+          range.kind === 'month' ? monthWindow(range.key).start : Date.now(),
         );
+
+  // Month view: compare visible spend with the previous month — up to the same
+  // day when this month is still in progress (ADR 0022).
+  const comparison = useMemo(() => {
+    if (range.kind !== 'month') return null;
+    const prev = previousComparableWindow(range.key);
+    const prevSpend = spendTotalMinor(
+      excludeCategories(filterByDateRange(expenses, prev.start, prev.end), hidden),
+      categories,
+    );
+    const pct = percentChange(total, prevSpend);
+    if (pct == null) return null;
+    const month = monthLabel(shiftMonthKey(range.key, -1), i18n.language);
+    const partial = range.key === monthKeyOf(Date.now());
+    const key =
+      pct === 0
+        ? 'same'
+        : pct > 0
+          ? partial ? 'moreSoFar' : 'more'
+          : partial ? 'lessSoFar' : 'less';
+    return { pct, text: t(`dashboard.compare.${key}`, { pct: Math.abs(pct), month }) };
+  }, [range, expenses, hidden, categories, total, t, i18n.language]);
   const recent = useMemo(
     () => [...scoped.filtered].sort((a, b) => b.date - a.date).slice(0, 8),
     [scoped.filtered],
@@ -214,6 +253,17 @@ export function DashboardPage() {
           })}
           tone="brand"
         >
+          {comparison && (
+            <p
+              className={clsx(
+                'text-xs font-medium',
+                comparison.pct > 0 ? 'text-terracotta-600' : 'text-brand-700',
+              )}
+            >
+              {comparison.pct > 0 ? '▲ ' : comparison.pct < 0 ? '▼ ' : ''}
+              {comparison.text}
+            </p>
+          )}
           {hiddenSpend !== 0 && (
             <p className="text-xs text-ink/50">
               {t('dashboard.stats.hiddenExcluded', {
@@ -435,16 +485,15 @@ function Header({
   range,
   onRange,
 }: {
-  range: RangeKey;
-  onRange: (r: RangeKey) => void;
+  range: Range;
+  onRange: (r: Range) => void;
 }) {
-  const { t } = useTranslation('khorcha');
-
-  const RANGE_LABELS: Record<RangeKey, string> = {
-    month: t('dashboard.range.month'),
-    '3months': t('dashboard.range.3months'),
-    all: t('dashboard.range.all'),
-  };
+  const { t, i18n } = useTranslation('khorcha');
+  const thisMonth = monthKeyOf(Date.now());
+  const monthKey = range.kind === 'month' ? range.key : thisMonth;
+  const isMonth = range.kind === 'month';
+  const chip = (active: boolean) =>
+    active ? 'btn-primary px-3 py-1.5 text-xs' : 'btn-secondary px-3 py-1.5 text-xs';
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -452,21 +501,55 @@ function Header({
         <h1 className="text-2xl">{t('dashboard.title')}</h1>
         <p className="text-sm text-ink/60">{t('dashboard.subtitle')}</p>
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        {(Object.keys(RANGE_LABELS) as RangeKey[]).map((key) => (
+      <div className="flex flex-wrap items-center gap-1.5">
+        {/* Month stepper: ‹ Nov 2026 › */}
+        <div className="flex items-center gap-0.5" role="group" aria-label={t('dashboard.range.monthGroup')}>
           <button
-            key={key}
             type="button"
-            onClick={() => onRange(key)}
-            className={
-              range === key
-                ? 'btn-primary px-3 py-1.5 text-xs'
-                : 'btn-secondary px-3 py-1.5 text-xs'
-            }
+            aria-label={t('dashboard.range.prevMonth')}
+            className={clsx(chip(false), 'px-2')}
+            onClick={() => onRange({ kind: 'month', key: shiftMonthKey(monthKey, -1) })}
           >
-            {RANGE_LABELS[key]}
+            <ChevronLeft size={14} />
           </button>
-        ))}
+          <button
+            type="button"
+            aria-pressed={isMonth}
+            className={chip(isMonth)}
+            onClick={() => onRange({ kind: 'month', key: monthKey })}
+          >
+            {monthKey === thisMonth
+              ? t('dashboard.range.month')
+              : monthKey === shiftMonthKey(thisMonth, -1)
+                ? t('dashboard.range.lastMonth')
+                : monthLabel(monthKey, i18n.language)}
+          </button>
+          <button
+            type="button"
+            aria-label={t('dashboard.range.nextMonth')}
+            className={clsx(chip(false), 'px-2 disabled:opacity-40')}
+            disabled={monthKey >= thisMonth}
+            onClick={() => onRange({ kind: 'month', key: shiftMonthKey(monthKey, 1) })}
+          >
+            <ChevronRight size={14} />
+          </button>
+        </div>
+        <button
+          type="button"
+          aria-pressed={range.kind === '3months'}
+          className={chip(range.kind === '3months')}
+          onClick={() => onRange({ kind: '3months' })}
+        >
+          {t('dashboard.range.3months')}
+        </button>
+        <button
+          type="button"
+          aria-pressed={range.kind === 'all'}
+          className={chip(range.kind === 'all')}
+          onClick={() => onRange({ kind: 'all' })}
+        >
+          {t('dashboard.range.all')}
+        </button>
       </div>
     </div>
   );

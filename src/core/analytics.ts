@@ -352,3 +352,82 @@ export function budgetSummary(
   for (const b of budgeted.values()) budgetMinor += b;
   return { budgetMinor, spentMinor };
 }
+
+// ---------------------------------------------------------------------------
+// Month windows & period comparison (ADR 0022)
+// ---------------------------------------------------------------------------
+
+const DAY_MS = 86_400_000;
+
+/** An inclusive [start, end] epoch-ms window and its length in days (>= 1). */
+export interface DateWindow {
+  start: number;
+  end: number;
+  days: number;
+}
+
+/** "YYYY-MM" of a local date. */
+export function monthKeyOf(epoch: number): string {
+  const d = new Date(epoch);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function parseMonthKey(key: string): { y: number; m: number } {
+  const [y, m] = key.split('-').map(Number);
+  return { y: y ?? 1970, m: (m ?? 1) - 1 };
+}
+
+/** The month `delta` months from `key` ("2026-01", -1 → "2025-12"). */
+export function shiftMonthKey(key: string, delta: number): string {
+  const { y, m } = parseMonthKey(key);
+  return monthKeyOf(new Date(y, m + delta, 1).getTime());
+}
+
+/** First and last instant (local) of a calendar month. */
+function monthBounds(key: string): { start: number; last: number } {
+  const { y, m } = parseMonthKey(key);
+  return {
+    start: new Date(y, m, 1).getTime(),
+    last: new Date(y, m + 1, 1).getTime() - 1,
+  };
+}
+
+function windowOf(start: number, end: number): DateWindow {
+  return { start, end, days: Math.max(1, Math.ceil((end - start) / DAY_MS)) };
+}
+
+/**
+ * The window for calendar month `key`. A month still in progress ends at
+ * `now`, so averages use only the days that have passed.
+ */
+export function monthWindow(key: string, now: number = Date.now()): DateWindow {
+  const { start, last } = monthBounds(key);
+  return windowOf(start, Math.min(last, Math.max(start, now)));
+}
+
+/**
+ * The month before `key`, cut to the same point if `key` is still in progress
+ * (e.g. 1–5 Dec compares with 1–5 Nov), so a part-month compares like with
+ * like. A finished month compares with the whole previous month.
+ */
+export function previousComparableWindow(
+  key: string,
+  now: number = Date.now(),
+): DateWindow {
+  const current = monthWindow(key, now);
+  const prev = monthBounds(shiftMonthKey(key, -1));
+  const inProgress = current.end < monthBounds(key).last;
+  const end = inProgress
+    ? Math.min(prev.last, prev.start + (current.end - current.start))
+    : prev.last;
+  return windowOf(prev.start, end);
+}
+
+/**
+ * Whole-percent change from `previous` to `current`, or null when there is no
+ * meaningful base (previous ≤ 0).
+ */
+export function percentChange(current: number, previous: number): number | null {
+  if (previous <= 0) return null;
+  return Math.round(((current - previous) / previous) * 100);
+}
