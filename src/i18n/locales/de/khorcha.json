@@ -18,16 +18,19 @@
       "topCategory": "Top-Kategorie",
       "expenses": "Ausgaben",
       "earned": "Einnahmen",
-      "net": "Netto",
-      "invested": "Investiert"
+      "leftOver": "Übrig",
+      "leftOverHint": "Einnahmen − Ausgaben − Investiert",
+      "invested": "Investiert",
+      "hiddenExcluded": "Ohne {{amount}} in ausgeblendeten Kategorien",
+      "afterTax": "Nach {{amount}} Steuer"
     },
     "byCategory": {
       "heading": "Nach Kategorie",
       "empty": "Nichts in diesem Zeitraum.",
-      "hint": "Tippe auf eine Kategorie, um sie im Diagramm ein- oder auszublenden.",
+      "hint": "Tippe auf eine Kategorie, um sie aus dem Diagramm und den Ausgabenwerten oben auszublenden.",
       "allHidden": "Alle Kategorien ausgeblendet.",
-      "toggleShow": "{{name}} im Diagramm anzeigen",
-      "toggleHide": "{{name}} aus dem Diagramm ausblenden"
+      "toggleShow": "{{name}} in die Ausgabenwerte einbeziehen",
+      "toggleHide": "{{name}} aus den Ausgabenwerten ausschließen"
     },
     "monthlyTrend": {
       "heading": "Monatstrend"
@@ -52,14 +55,20 @@
       "all": "Alle",
       "spend": "Ausgaben",
       "earning": "Einnahmen",
-      "investment": "Investitionen"
+      "investment": "Investitionen",
+      "tax": "Steuern",
+      "transfer": "Transfers"
     },
     "direction": {
       "expense": "Ausgabe",
       "income": "Einnahme",
       "refund": "Erstattung",
       "contribute": "Einzahlen",
-      "liquidate": "Auflösen"
+      "liquidate": "Auflösen",
+      "taxPaid": "Steuer gezahlt",
+      "taxRefund": "Steuererstattung",
+      "moneyOut": "Geld raus",
+      "moneyIn": "Geld rein"
     },
     "empty": {
       "titleAll": "Noch keine Ausgaben",
@@ -102,13 +111,18 @@
       "totalLabel": "{{amount}} Gesamt",
       "earnedLabel": "{{amount}} eingenommen",
       "investedLabel": "{{amount}} netto investiert",
+      "taxLabel": "{{amount}} Steuer gezahlt",
+      "transferOutLabel": "{{amount}} netto raus",
+      "transferInLabel": "{{amount}} netto rein",
       "editAria": "{{name}} bearbeiten",
       "deleteAria": "{{name}} löschen"
     },
     "kind": {
       "spend": "Ausgabe",
       "earning": "Einnahmen",
-      "investment": "Investition"
+      "investment": "Investition",
+      "tax": "Steuer",
+      "transfer": "Transfer"
     },
     "budget": {
       "overBudget": "· über Budget",
@@ -127,7 +141,7 @@
       "titleEdit": "Kategorie bearbeiten",
       "createButton": "Kategorie erstellen",
       "kindLabel": "Art",
-      "kindHint": "Ausgaben zählen in Budgets & Diagramm. Einnahmen sind eingehendes Geld. Investitionen bleiben außerhalb der Ausgaben.",
+      "kindHint": "Ausgaben zählen in Budgets & Diagramm. Einnahmen sind eingehendes Geld. Investitionen bleiben außerhalb der Ausgaben. Steuern (Lohnsteuer, Quellensteuer) werden von den Einnahmen abgezogen. Transfers (Darlehen, Rückzahlungen, Umbuchungen zwischen eigenen Konten) zählen nirgends.",
       "iconLabel": "Symbol",
       "colourLabel": "Farbe",
       "monthlyBudgetLabel": "Monatliches Budget",

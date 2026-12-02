@@ -28,12 +28,14 @@ the old one.
 | 0015 | Multi-month budget windows & "Po - Switch"        | Accepted |
 | 0016 | Persisted dashboard pie-chart category visibility | Accepted |
 | 0017 | Income ("Aye") & investments as non-spend flows   | Accepted |
+| 0018 | Dashboard honours hidden categories; Left over    | Accepted |
+| 0019 | Tax and Transfer category kinds                   | Accepted |
 
 ## Categories of decisions recorded
 
-- **Analysis** — what we are building and the scope boundaries (0001, 0011, 0012, 0015, 0017).
+- **Analysis** — what we are building and the scope boundaries (0001, 0011, 0012, 0015, 0017, 0019).
 - **Architecture** — the major structural seams (0002, 0003, 0006, 0007, 0009, 0012).
-- **Design** — domain modelling & algorithms (0004, 0005, 0017), visual language (0010),
-  and feature surfacing (0011, 0015, 0016, 0017).
+- **Design** — domain modelling & algorithms (0004, 0005, 0017, 0019), visual language (0010),
+  and feature surfacing (0011, 0015, 0016, 0017, 0018).
 - **Implementation / process** — how we validate quality (0008), how we
   version & release (0013), and how we deploy (0014).

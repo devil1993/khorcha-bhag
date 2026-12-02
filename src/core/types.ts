@@ -25,8 +25,20 @@ export type EpochMs = number;
  *  - `earning`    — money earned ("Aye": salary, gifts). Counted as income.
  *  - `investment` — capital moved in/out (mutual funds, stocks). Tracked as
  *                   net deployed and kept *out* of spend and earnings.
+ *  - `tax`        — tax and other statutory deductions (income tax, TDS,
+ *                   professional tax). Expense = tax paid, income = tax
+ *                   refund. Reduces take-home earnings; never counted as
+ *                   spend. See ADR 0019.
+ *  - `transfer`   — money that only changes hands (loans given/taken,
+ *                   repayments, moving money between own accounts). Counted
+ *                   in no total. See ADR 0019.
  */
-export type CategoryKind = 'spend' | 'earning' | 'investment';
+export type CategoryKind =
+  | 'spend'
+  | 'earning'
+  | 'investment'
+  | 'tax'
+  | 'transfer';
 
 /**
  * Direction of a Khorcha transaction (ADR 0017). Amounts are always stored
