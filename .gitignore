@@ -40,3 +40,6 @@ logs
 
 # typescript incremental build info
 *.tsbuildinfo
+
+# pnpm is the package manager; keep stray npm lockfiles out
+package-lock.json

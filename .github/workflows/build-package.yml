@@ -21,17 +21,17 @@ jobs:
     permissions:
       contents: write # needed to attach assets to a Release on tag builds
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
         with:
           version: 9.15.0
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -55,7 +55,7 @@ jobs:
           zip -r "artifacts/khorcha-bhag-${{ steps.ver.outputs.name }}.zip" dist
 
       - name: Upload package artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: khorcha-bhag-${{ steps.ver.outputs.name }}
           path: artifacts/*.zip
@@ -63,7 +63,7 @@ jobs:
 
       - name: Attach to GitHub Release (tag builds only)
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: artifacts/*.zip
           generate_release_notes: true
