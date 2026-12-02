@@ -48,6 +48,18 @@ function directionLabels(
       income: t('expenses.direction.income'),
     };
   }
+  if (kind === 'tax') {
+    return {
+      expense: t('expenses.direction.taxPaid'),
+      income: t('expenses.direction.taxRefund'),
+    };
+  }
+  if (kind === 'transfer') {
+    return {
+      expense: t('expenses.direction.moneyOut'),
+      income: t('expenses.direction.moneyIn'),
+    };
+  }
   return {
     expense: t('expenses.direction.expense'),
     income: t('expenses.direction.refund'),
@@ -60,6 +72,8 @@ const FLOW_FILTERS: readonly FlowFilter[] = [
   'spend',
   'earning',
   'investment',
+  'tax',
+  'transfer',
 ];
 
 /** Local epoch → "yyyy-MM-dd" for grouping and for `<input type="date">`. */

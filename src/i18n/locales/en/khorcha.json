@@ -21,7 +21,8 @@
       "leftOver": "Left over",
       "leftOverHint": "Earned − spent − invested",
       "invested": "Invested",
-      "hiddenExcluded": "Excludes {{amount}} in hidden categories"
+      "hiddenExcluded": "Excludes {{amount}} in hidden categories",
+      "afterTax": "After {{amount}} tax"
     },
     "byCategory": {
       "heading": "By category",
@@ -54,14 +55,20 @@
       "all": "All",
       "spend": "Spending",
       "earning": "Earnings",
-      "investment": "Investments"
+      "investment": "Investments",
+      "tax": "Tax",
+      "transfer": "Transfers"
     },
     "direction": {
       "expense": "Expense",
       "income": "Income",
       "refund": "Refund",
       "contribute": "Contribute",
-      "liquidate": "Liquidate"
+      "liquidate": "Liquidate",
+      "taxPaid": "Tax paid",
+      "taxRefund": "Tax refund",
+      "moneyOut": "Money out",
+      "moneyIn": "Money in"
     },
     "empty": {
       "titleAll": "No expenses yet",
@@ -104,13 +111,18 @@
       "totalLabel": "{{amount}} total",
       "earnedLabel": "{{amount}} earned",
       "investedLabel": "{{amount}} net invested",
+      "taxLabel": "{{amount}} tax paid",
+      "transferOutLabel": "{{amount}} net out",
+      "transferInLabel": "{{amount}} net in",
       "editAria": "Edit {{name}}",
       "deleteAria": "Delete {{name}}"
     },
     "kind": {
       "spend": "Spend",
       "earning": "Earnings",
-      "investment": "Investment"
+      "investment": "Investment",
+      "tax": "Tax",
+      "transfer": "Transfer"
     },
     "budget": {
       "overBudget": "· over budget",
@@ -129,7 +141,7 @@
       "titleEdit": "Edit category",
       "createButton": "Create category",
       "kindLabel": "Type",
-      "kindHint": "Spend is tracked in your budgets & pie. Earnings are income. Investments are kept out of spend.",
+      "kindHint": "Spend counts in your budgets & pie. Earnings are income. Investments are kept out of spend. Tax (income tax, TDS) comes off your earnings. Transfers (loans, repayments, moving money between your own accounts) count nowhere.",
       "iconLabel": "Icon",
       "colourLabel": "Colour",
       "monthlyBudgetLabel": "Monthly budget",

@@ -41,6 +41,7 @@ import {
   investmentNetMinor,
   isIncome,
   leftOverMinor,
+  taxTotalMinor,
   spendByCategory,
   spendByMonth,
   spendTotalMinor,
@@ -135,7 +136,9 @@ export function DashboardPage() {
 
   const total = spendTotalMinor(visibleExpenses, categories);
   const hiddenSpend = spendTotalMinor(scoped.filtered, categories) - total;
-  const earned = earningsTotalMinor(scoped.filtered, categories);
+  // Earned is shown as take-home: earnings minus net tax (ADR 0019).
+  const tax = taxTotalMinor(scoped.filtered, categories);
+  const earned = earningsTotalMinor(scoped.filtered, categories) - tax;
   const invested = investmentNetMinor(scoped.filtered, categories);
   const leftOver = leftOverMinor(scoped.filtered, categories);
   const avgPerDay = scoped.days > 0 ? Math.round(total / scoped.days) : 0;
@@ -201,6 +204,13 @@ export function DashboardPage() {
           icon={<Banknote size={18} />}
           label={t('dashboard.stats.earned')}
           value={formatMoney(earned, currency)}
+          sub={
+            tax !== 0
+              ? t('dashboard.stats.afterTax', {
+                  amount: formatMoney(tax, currency),
+                })
+              : undefined
+          }
           tone="turmeric"
         />
         <StatCard
@@ -488,10 +498,12 @@ function RecentRow({
 }) {
   const { t } = useTranslation('khorcha');
   // Money coming in (refunds, earnings, liquidations) is shown with a "+" in
-  // the brand green; investment contributions are muted, since they are moved,
-  // not spent. Amounts stay positive in the domain (ADR 0017).
+  // the brand green; investment contributions and money sent out as a
+  // transfer are muted, since they are moved, not spent. Amounts stay positive in the domain (ADR 0017).
   const incoming = isIncome(expense);
-  const investing = !incoming && categoryKind(category) === 'investment';
+  const kind = categoryKind(category);
+  const investing =
+    !incoming && (kind === 'investment' || kind === 'transfer');
 
   return (
     <li className="flex items-center gap-3 py-2.5">

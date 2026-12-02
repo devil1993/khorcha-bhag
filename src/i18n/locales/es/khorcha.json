@@ -21,7 +21,8 @@
       "leftOver": "Restante",
       "leftOverHint": "Ingresos − gastos − invertido",
       "invested": "Invertido",
-      "hiddenExcluded": "Sin {{amount}} de categorías ocultas"
+      "hiddenExcluded": "Sin {{amount}} de categorías ocultas",
+      "afterTax": "Tras {{amount}} de impuestos"
     },
     "byCategory": {
       "heading": "Por categoría",
@@ -54,14 +55,20 @@
       "all": "Todos",
       "spend": "Gastos",
       "earning": "Ingresos",
-      "investment": "Inversiones"
+      "investment": "Inversiones",
+      "tax": "Impuestos",
+      "transfer": "Transferencias"
     },
     "direction": {
       "expense": "Gasto",
       "income": "Ingreso",
       "refund": "Reembolso",
       "contribute": "Aportar",
-      "liquidate": "Liquidar"
+      "liquidate": "Liquidar",
+      "taxPaid": "Impuesto pagado",
+      "taxRefund": "Devolución de impuestos",
+      "moneyOut": "Sale dinero",
+      "moneyIn": "Entra dinero"
     },
     "empty": {
       "titleAll": "Aún sin gastos",
@@ -104,13 +111,18 @@
       "totalLabel": "{{amount}} total",
       "earnedLabel": "{{amount}} ingresado",
       "investedLabel": "{{amount}} invertido neto",
+      "taxLabel": "{{amount}} de impuestos pagados",
+      "transferOutLabel": "{{amount}} neto enviado",
+      "transferInLabel": "{{amount}} neto recibido",
       "editAria": "Editar {{name}}",
       "deleteAria": "Eliminar {{name}}"
     },
     "kind": {
       "spend": "Gasto",
       "earning": "Ingresos",
-      "investment": "Inversión"
+      "investment": "Inversión",
+      "tax": "Impuesto",
+      "transfer": "Transferencia"
     },
     "budget": {
       "overBudget": "· fuera de presupuesto",
@@ -129,7 +141,7 @@
       "titleEdit": "Editar categoría",
       "createButton": "Crear categoría",
       "kindLabel": "Tipo",
-      "kindHint": "Gasto se cuenta en tus presupuestos y en el gráfico. Ingresos es dinero que entra. Las inversiones quedan fuera del gasto.",
+      "kindHint": "Gasto se cuenta en tus presupuestos y en el gráfico. Ingresos es dinero que entra. Las inversiones quedan fuera del gasto. Los impuestos (IRPF, retenciones) se restan de tus ingresos. Las transferencias (préstamos, devoluciones, mover dinero entre tus cuentas) no cuentan en ningún total.",
       "iconLabel": "Icono",
       "colourLabel": "Color",
       "monthlyBudgetLabel": "Presupuesto mensual",

@@ -6,6 +6,9 @@ import {
   filterByDateRange,
   investmentNetMinor,
   leftOverMinor,
+  takeHomeMinor,
+  taxTotalMinor,
+  transferNetMinor,
   spendByCategory,
   spendByMonth,
   spendTotalMinor,
@@ -296,5 +299,46 @@ describe('excludeCategories', () => {
   it('returns the same array when nothing is excluded', () => {
     const rows = [tx('food', 1, 'expense')];
     expect(excludeCategories(rows, new Set())).toBe(rows);
+  });
+});
+
+describe('tax and transfer kinds (ADR 0019)', () => {
+  const kindCats: Category[] = [
+    ...flowCats,
+    { id: 'tax', name: 'Tax', icon: '', color: '#000', kind: 'tax', createdAt: 0, updatedAt: 0 },
+    { id: 'loan', name: 'Loans', icon: '', color: '#111', kind: 'transfer', createdAt: 0, updatedAt: 0 },
+  ];
+  const rows = [
+    tx('salary', 400_000, 'income'),
+    tx('tax', 80_000, 'expense'),
+    tx('tax', 5_000, 'income'), // refund
+    tx('food', 50_000, 'expense'),
+    tx('invest', 40_000, 'expense'),
+    tx('loan', 100_000, 'income'), // borrowed
+    tx('loan', 30_000, 'expense'), // repaid part
+  ];
+
+  it('nets tax paid minus refunds', () => {
+    expect(taxTotalMinor(rows, kindCats)).toBe(75_000);
+  });
+
+  it('take-home is earnings minus tax', () => {
+    expect(takeHomeMinor(rows, kindCats)).toBe(325_000);
+  });
+
+  it('keeps tax and transfers out of spend, earnings and investments', () => {
+    expect(spendTotalMinor(rows, kindCats)).toBe(50_000);
+    expect(earningsTotalMinor(rows, kindCats)).toBe(400_000);
+    expect(investmentNetMinor(rows, kindCats)).toBe(40_000);
+    expect(spendByCategory(rows, kindCats).map((s) => s.categoryId)).toEqual(['food']);
+  });
+
+  it('transfer net is out minus in', () => {
+    expect(transferNetMinor(rows, kindCats)).toBe(-70_000);
+  });
+
+  it('left over subtracts tax and ignores transfers', () => {
+    // 400k − 75k − 50k − 40k
+    expect(leftOverMinor(rows, kindCats)).toBe(235_000);
   });
 });

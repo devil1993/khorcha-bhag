@@ -39,6 +39,24 @@ const CATEGORIES: Category[] = [
     updatedAt: 0,
   },
   {
+    id: 'tax',
+    name: 'Income tax',
+    icon: 'tag',
+    color: '#dc4332',
+    kind: 'tax',
+    createdAt: 0,
+    updatedAt: 0,
+  },
+  {
+    id: 'loan',
+    name: 'Loans',
+    icon: 'tag',
+    color: '#64748b',
+    kind: 'transfer',
+    createdAt: 0,
+    updatedAt: 0,
+  },
+  {
     id: 'funds',
     name: 'Funds',
     icon: 'piggy-bank',
@@ -149,5 +167,26 @@ describe('DashboardPage', () => {
 
     expect(await screen.findByText('+₹12.34')).toBeInTheDocument();
     expect(screen.queryByText('+₹56.78')).not.toBeInTheDocument();
+  });
+
+  it('takes tax off Earned and keeps tax and transfers out of spend', async () => {
+    seed([
+      expense({ categoryId: 'salary', amountMinor: 400_000, direction: 'income' }),
+      expense({ categoryId: 'tax', amountMinor: 80_000 }),
+      expense({ categoryId: 'food', amountMinor: 30_000 }),
+      expense({ categoryId: 'loan', amountMinor: 100_000, direction: 'income' }),
+    ]);
+    renderDashboard();
+
+    const earnedCard = (await screen.findByText(/^earned$/i)).parentElement!;
+    expect(earnedCard).toHaveTextContent('₹3,200.00');
+    expect(earnedCard).toHaveTextContent(/after ₹800\.00 tax/i);
+
+    const totalCard = screen.getByText(/total spent/i).parentElement!;
+    expect(totalCard).toHaveTextContent('₹300.00');
+
+    // Left over = 3200 − 300 − 0; the borrowed 1000 is ignored.
+    const leftCard = screen.getByText(/left over/i).parentElement!;
+    expect(leftCard).toHaveTextContent('₹2,900.00');
   });
 });
