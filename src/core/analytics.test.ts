@@ -5,6 +5,7 @@ import {
   earningsTotalMinor,
   excludeCategories,
   filterByDateRange,
+  investmentFlowsMinor,
   investmentNetMinor,
   leftOverMinor,
   takeHomeMinor,
@@ -377,5 +378,22 @@ describe('budgetSummary', () => {
 
   it('is null when nothing has a budget', () => {
     expect(budgetSummary(rows, cats, 1, false, NOW)).toBeNull();
+  });
+});
+
+describe('investmentFlowsMinor', () => {
+  it('keeps contributions and withdrawals apart, investment kind only', () => {
+    const rows = [
+      tx('invest', 50_000, 'expense'),
+      tx('invest', 20_000, 'income'),
+      tx('invest', 5_000, 'expense'),
+      tx('food', 9_999, 'expense'),
+      tx('salary', 9_999, 'income'),
+    ];
+    expect(investmentFlowsMinor(rows, flowCats)).toEqual({
+      contributedMinor: 55_000,
+      withdrawnMinor: 20_000,
+    });
+    expect(investmentNetMinor(rows, flowCats)).toBe(35_000);
   });
 });

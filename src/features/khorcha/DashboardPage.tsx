@@ -22,6 +22,7 @@ import {
 import {
   ArrowUpDown,
   Banknote,
+  PiggyBank,
   EyeOff,
   Layers,
   TrendingUp,
@@ -37,6 +38,7 @@ import {
   earningsTotalMinor,
   excludeCategories,
   filterByDateRange,
+  investmentFlowsMinor,
   investmentNetMinor,
   isIncome,
   leftOverMinor,
@@ -143,6 +145,7 @@ export function DashboardPage() {
   const tax = taxTotalMinor(scoped.filtered, categories);
   const earned = earningsTotalMinor(scoped.filtered, categories) - tax;
   const invested = investmentNetMinor(scoped.filtered, categories);
+  const flows = investmentFlowsMinor(scoped.filtered, categories);
   const leftOver = leftOverMinor(scoped.filtered, categories);
   const avgPerDay = scoped.days > 0 ? Math.round(total / scoped.days) : 0;
   // Budget progress over the visible spend categories. "All time" has no
@@ -200,7 +203,7 @@ export function DashboardPage() {
 
       {/* Headline numbers (ADR 0020): Spent with budget progress, Take-home,
           Left over. Everything else lives in the sections below. */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
           className="col-span-2 lg:col-span-1"
           icon={<Wallet size={18} />}
@@ -234,17 +237,28 @@ export function DashboardPage() {
           tone="turmeric"
         />
         <StatCard
+          icon={<PiggyBank size={18} />}
+          label={t('dashboard.stats.invested')}
+          value={formatMoney(invested, currency)}
+          sub={t('dashboard.stats.investedFlows', {
+            contributed: formatMoney(flows.contributedMinor, currency),
+            withdrawn: formatMoney(flows.withdrawnMinor, currency),
+          })}
+          tone="ink"
+        />
+        <StatCard
+          className="col-span-2 lg:col-span-1"
           icon={<ArrowUpDown size={18} />}
           label={t('dashboard.stats.leftOver')}
           value={formatMoney(leftOver, currency)}
-          sub={t('dashboard.stats.investedSub', {
-            amount: formatMoney(invested, currency),
-          })}
+          sub={t('dashboard.stats.leftOverHint')}
           tone={leftOver >= 0 ? 'brand' : 'terracotta'}
         >
-          <p className="text-xs text-ink/40">
-            {t('dashboard.stats.leftOverHint')}
-          </p>
+          {leftOver < 0 && (
+            <p className="text-xs text-terracotta-600">
+              {t('dashboard.stats.leftOverNegative')}
+            </p>
+          )}
         </StatCard>
       </div>
 

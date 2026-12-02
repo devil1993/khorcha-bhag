@@ -69,7 +69,8 @@
       "items": {
         "spent": "<strong>Gastado</strong>: todo lo de las categorías de Gasto, menos reembolsos, con tu media diaria. Si hay categorías con presupuesto, una barra muestra cuánto has usado del presupuesto del período y se pone roja cuando te pasas. La categoría más grande aparece arriba en la lista Por categoría.",
         "takeHome": "<strong>Neto cobrado</strong>: lo que ganas después de impuestos. La línea de debajo muestra cuántos impuestos se restaron.",
-        "leftOver": "<strong>Restante</strong> = Neto cobrado − Gastado − Invertido. Es lo que te quedó. La línea de debajo muestra cuánto invertiste (lo aportado menos lo liquidado). Un valor negativo significa que gastaste e invertiste más de lo que ganaste en ese período, tirando de ahorros.",
+        "invested": "<strong>Invertido</strong>: lo que pusiste en inversiones menos lo que sacaste. La línea de debajo muestra ambos lados, así es fácil ver cuándo mueves dinero de un fondo a otro.",
+        "leftOver": "<strong>Restante</strong> = Neto cobrado − Gastado − Invertido. Es lo que te quedó. Un valor negativo significa que gastaste e invertiste más de lo que ganaste en ese período, y la diferencia salió de ahorros que ya tenías, como tu saldo en el banco o dinero retirado de un fondo.",
         "transfers": "<strong>Las transferencias</strong> no forman parte de ninguna de estas cifras.",
         "hiding": "<strong>Ocultar una categoría</strong>: tócala en Por categoría para dejarla fuera del gráfico y de las cifras de gasto, por ejemplo una compra grande y puntual. Una nota indica cuánto está oculto. Restante sigue contándolo todo, así que siempre cuadra. Tu elección se guarda."
       }

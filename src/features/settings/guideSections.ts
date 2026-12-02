@@ -31,7 +31,7 @@ export const GUIDE_SECTIONS = [
   { id: 'budgets', items: ['monthly', 'window', 'poSwitch'] },
   {
     id: 'dashboard',
-    items: ['spent', 'takeHome', 'leftOver', 'transfers', 'hiding'],
+    items: ['spent', 'takeHome', 'invested', 'leftOver', 'transfers', 'hiding'],
   },
   { id: 'bhag', items: ['create', 'expense', 'settle', 'separate'] },
   { id: 'backup', items: ['backup', 'restore'] },

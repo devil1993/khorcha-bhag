@@ -69,7 +69,8 @@
       "items": {
         "spent": "<strong>Spent</strong>: everything in Spend categories, minus refunds, with your average per day. When categories have budgets, a bar shows how much of the period's budget you have used and turns red when you go over. The biggest category is at the top of the By category list.",
         "takeHome": "<strong>Take-home</strong>: your earnings after tax. The line below shows how much tax came off.",
-        "leftOver": "<strong>Left over</strong> = Take-home − Spent − Invested. It is what you kept. The line below shows how much you invested (what you contributed minus what you liquidated). A negative value means you spent and invested more than you earned in that range, so you drew on savings.",
+        "invested": "<strong>Invested</strong>: what you put into investments minus what you took out. The line below shows both sides, so moving money from one fund to another is easy to spot.",
+        "leftOver": "<strong>Left over</strong> = Take-home − Spent − Invested. It is what you kept. A negative value means you spent and invested more than you earned in that range, so the difference came from savings you already had, such as your bank balance or money taken out of a fund.",
         "transfers": "<strong>Transfers</strong> are not part of any of these figures.",
         "hiding": "<strong>Hiding a category</strong>: tap it under By category to leave it out of the chart and the spending figures, for example a one-off large purchase. A note shows how much is hidden. Left over still counts everything, so it always adds up. Your choice is saved."
       }

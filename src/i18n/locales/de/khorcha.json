@@ -18,9 +18,11 @@
       "hiddenExcluded": "Ohne {{amount}} in ausgeblendeten Kategorien",
       "takeHome": "Netto-Einkommen",
       "afterTax": "Nach {{amount}} Steuer",
+      "invested": "Investiert",
+      "investedFlows": "{{contributed}} eingezahlt · {{withdrawn}} entnommen",
       "leftOver": "Übrig",
-      "investedSub": "{{amount}} investiert",
-      "leftOverHint": "Netto − Ausgaben − Investiert"
+      "leftOverHint": "Netto − Ausgaben − Investiert",
+      "leftOverNegative": "Es ging mehr raus als rein: Der Rest kam aus vorhandenen Ersparnissen."
     },
     "budget": {
       "used": "{{pct}} % von {{budget}} Budget",

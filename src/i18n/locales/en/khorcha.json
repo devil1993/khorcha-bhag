@@ -18,9 +18,11 @@
       "hiddenExcluded": "Excludes {{amount}} in hidden categories",
       "takeHome": "Take-home",
       "afterTax": "After {{amount}} tax",
+      "invested": "Invested",
+      "investedFlows": "{{contributed}} put in · {{withdrawn}} taken out",
       "leftOver": "Left over",
-      "investedSub": "{{amount}} invested",
-      "leftOverHint": "Take-home − spent − invested"
+      "leftOverHint": "Take-home − spent − invested",
+      "leftOverNegative": "More went out than came in: the rest came from savings you already had."
     },
     "budget": {
       "used": "{{pct}}% of {{budget}} budget",

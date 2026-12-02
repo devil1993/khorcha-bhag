@@ -18,9 +18,11 @@
       "hiddenExcluded": "Sin {{amount}} de categorías ocultas",
       "takeHome": "Neto cobrado",
       "afterTax": "Tras {{amount}} de impuestos",
+      "invested": "Invertido",
+      "investedFlows": "{{contributed}} aportado · {{withdrawn}} retirado",
       "leftOver": "Restante",
-      "investedSub": "{{amount}} invertido",
-      "leftOverHint": "Neto − gastos − invertido"
+      "leftOverHint": "Neto − gastos − invertido",
+      "leftOverNegative": "Salió más de lo que entró: el resto salió de ahorros que ya tenías."
     },
     "budget": {
       "used": "{{pct}} % del presupuesto de {{budget}}",

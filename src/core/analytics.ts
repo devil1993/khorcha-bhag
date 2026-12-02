@@ -84,6 +84,33 @@ export function investmentNetMinor(
   }, 0);
 }
 
+/** Money put into and taken out of investment-kind categories (minor units). */
+export interface InvestmentFlows {
+  contributedMinor: number;
+  withdrawnMinor: number;
+}
+
+/**
+ * Gross investment flows: contributions (expenses) and withdrawals /
+ * liquidations (income) in investment-kind categories, kept apart so a user who
+ * redeems and reinvests can see both sides. Net = contributed − withdrawn
+ * ({@link investmentNetMinor}).
+ */
+export function investmentFlowsMinor(
+  expenses: Expense[],
+  categories: Category[],
+): InvestmentFlows {
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  let contributedMinor = 0;
+  let withdrawnMinor = 0;
+  for (const e of expenses) {
+    if (categoryKind(catMap.get(e.categoryId)) !== 'investment') continue;
+    if (isIncome(e)) withdrawnMinor += e.amountMinor;
+    else contributedMinor += e.amountMinor;
+  }
+  return { contributedMinor, withdrawnMinor };
+}
+
 /**
  * Net tax paid (minor units): tax payments (expenses) minus tax refunds
  * (income) in tax-kind categories (ADR 0019).
