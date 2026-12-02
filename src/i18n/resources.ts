@@ -15,6 +15,7 @@ import enKhorcha from './locales/en/khorcha.json';
 import enBhag from './locales/en/bhag.json';
 import enSettings from './locales/en/settings.json';
 import enAbout from './locales/en/about.json';
+import enGuide from './locales/en/guide.json';
 
 import esCommon from './locales/es/common.json';
 import esLanding from './locales/es/landing.json';
@@ -22,6 +23,7 @@ import esKhorcha from './locales/es/khorcha.json';
 import esBhag from './locales/es/bhag.json';
 import esSettings from './locales/es/settings.json';
 import esAbout from './locales/es/about.json';
+import esGuide from './locales/es/guide.json';
 
 import deCommon from './locales/de/common.json';
 import deLanding from './locales/de/landing.json';
@@ -29,6 +31,7 @@ import deKhorcha from './locales/de/khorcha.json';
 import deBhag from './locales/de/bhag.json';
 import deSettings from './locales/de/settings.json';
 import deAbout from './locales/de/about.json';
+import deGuide from './locales/de/guide.json';
 
 export interface LanguageMeta {
   code: LanguageCode;
@@ -58,6 +61,7 @@ export const NAMESPACES = [
   'bhag',
   'settings',
   'about',
+  'guide',
 ] as const;
 
 export const resources = {
@@ -68,6 +72,7 @@ export const resources = {
     bhag: enBhag,
     settings: enSettings,
     about: enAbout,
+    guide: enGuide,
   },
   es: {
     common: esCommon,
@@ -76,6 +81,7 @@ export const resources = {
     bhag: esBhag,
     settings: esSettings,
     about: esAbout,
+    guide: esGuide,
   },
   de: {
     common: deCommon,
@@ -84,6 +90,7 @@ export const resources = {
     bhag: deBhag,
     settings: deSettings,
     about: deAbout,
+    guide: deGuide,
   },
 } as const;
 
