@@ -8,7 +8,7 @@
  */
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Banknote, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { clsx } from 'clsx';
 import { useAppStore } from '@/app/store';
@@ -24,6 +24,7 @@ import {
   TextInput,
 } from '@/components/ui';
 import { CategoryIcon } from './categoryIcons';
+import { PaycheckModal } from './PaycheckModal';
 import type { CategoryKind, Expense, TransactionDirection } from '@/core/types';
 
 /** The natural default direction when logging into a category of this kind. */
@@ -127,6 +128,7 @@ export function ExpensesPage() {
   );
   const [error, setError] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Expense | null>(null);
+  const [paycheckOpen, setPaycheckOpen] = useState(false);
 
   const catById = useMemo(
     () => new Map(categories.map((c) => [c.id, c])),
@@ -225,9 +227,18 @@ export function ExpensesPage() {
           <h1 className="text-2xl">{t('expenses.title')}</h1>
           <p className="text-sm text-ink/60">{t('expenses.subtitle')}</p>
         </div>
-        <Button onClick={openAdd} disabled={categories.length === 0}>
-          <Plus size={18} /> {t('expenses.addButton')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="secondary"
+            onClick={() => setPaycheckOpen(true)}
+            disabled={categories.length === 0}
+          >
+            <Banknote size={18} /> {t('paycheck.openButton')}
+          </Button>
+          <Button onClick={openAdd} disabled={categories.length === 0}>
+            <Plus size={18} /> {t('expenses.addButton')}
+          </Button>
+        </div>
       </div>
 
       {/* Flow + category filters */}
@@ -490,6 +501,11 @@ export function ExpensesPage() {
           </div>
         </form>
       </Modal>
+
+      <PaycheckModal
+        open={paycheckOpen}
+        onClose={() => setPaycheckOpen(false)}
+      />
 
       {/* Delete confirmation */}
       <Modal

@@ -32,15 +32,15 @@
     },
     "paycheck": {
       "title": "Logging a paycheck",
-      "intro": "Log your payslip line by line, starting from the gross amount. Then Take-home, Invested and Left over all add up.",
+      "intro": "Tap Add paycheck on the Expenses page to enter your payslip in one go: gross pay, each deduction and any employer contribution. It saves the lines below for you, and next time it opens filled in with the same lines. Then Take-home, Invested and Left over all add up.",
       "items": {
         "gross": "<strong>Gross pay</strong>, before any deductions: Income in an Earnings category such as Salary.",
         "tax": "<strong>Tax deducted</strong>: Tax paid in a Tax category.",
         "own": "<strong>Your own retirement or provident fund contribution</strong>: Contribute in an Investment category. It came out of your pay, but it is saving, not spending.",
-        "employer": "<strong>Your employer's contribution</strong> to that fund: log it twice, as Income in an Earnings category and as Contribute in the Investment category. It raises both Take-home and the amount invested, and leaves Left over unchanged.",
+        "employer": "<strong>Your employer's contribution</strong> to that fund: log it twice, as Income in an Earnings category and as Contribute in the Investment category. It raises both Take-home and the amount invested, and leaves Left over unchanged. The Paycheck form does both for you.",
         "vouchers": "<strong>Meal vouchers or benefit cards</strong> that are part of your gross pay: when you use them, log what you bought as normal spending, for example in Food.",
         "otherDeductions": "<strong>Other deductions</strong>, such as an insurance premium taken from your pay: log them as spending in the matching category.",
-        "check": "<strong>Check your work:</strong> gross pay minus tax, your own contribution and other deductions should equal what reached your bank account."
+        "check": "<strong>Check your work:</strong> gross pay minus tax, your own contribution and other deductions should equal what reached your bank account. The Paycheck form shows this take-home amount and tells you if it differs from what was credited."
       }
     },
     "refunds": {

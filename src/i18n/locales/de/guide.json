@@ -32,15 +32,15 @@
     },
     "paycheck": {
       "title": "Eine Gehaltsabrechnung erfassen",
-      "intro": "Erfasse deine Abrechnung Zeile für Zeile, beginnend mit dem Bruttobetrag. Dann gehen Netto-Einkommen, Investiert und Übrig auf.",
+      "intro": "Tippe auf der Seite Ausgaben auf Gehalt erfassen, um deine Abrechnung in einem Schritt einzugeben: Bruttogehalt, jeden Abzug und einen eventuellen Arbeitgeberbeitrag. Das Formular legt die Einträge unten für dich an und ist beim nächsten Mal mit denselben Positionen vorausgefüllt. Dann gehen Netto-Einkommen, Investiert und Übrig auf.",
       "items": {
         "gross": "<strong>Bruttogehalt</strong>, vor allen Abzügen: Einnahme in einer Einnahmen-Kategorie wie Gehalt.",
         "tax": "<strong>Einbehaltene Steuer</strong>: Steuer gezahlt in einer Steuer-Kategorie.",
         "own": "<strong>Dein eigener Beitrag zur Altersvorsorge</strong>: Einzahlen in einer Investitions-Kategorie. Er kommt aus deinem Gehalt, ist aber Sparen, keine Ausgabe.",
-        "employer": "<strong>Der Beitrag deines Arbeitgebers</strong> dazu: erfasse ihn zweimal, als Einnahme in einer Einnahmen-Kategorie und als Einzahlen in der Investitions-Kategorie. Er erhöht Netto-Einkommen und den investierten Betrag und lässt Übrig unverändert.",
+        "employer": "<strong>Der Beitrag deines Arbeitgebers</strong> dazu: erfasse ihn zweimal, als Einnahme in einer Einnahmen-Kategorie und als Einzahlen in der Investitions-Kategorie. Er erhöht Netto-Einkommen und den investierten Betrag und lässt Übrig unverändert. Das Formular Gehalt erfassen erledigt beides für dich.",
         "vouchers": "<strong>Essensgutscheine oder Benefit-Karten</strong>, die Teil deines Bruttogehalts sind: Wenn du sie nutzt, erfasse den Kauf als normale Ausgabe, zum Beispiel unter Essen.",
         "otherDeductions": "<strong>Andere Abzüge</strong>, etwa ein vom Gehalt einbehaltener Versicherungsbeitrag: erfasse sie als Ausgabe in der passenden Kategorie.",
-        "check": "<strong>Zur Kontrolle:</strong> Bruttogehalt minus Steuer, eigenem Beitrag und anderen Abzügen sollte dem Betrag entsprechen, der auf deinem Konto ankam."
+        "check": "<strong>Zur Kontrolle:</strong> Bruttogehalt minus Steuer, eigenem Beitrag und anderen Abzügen sollte dem Betrag entsprechen, der auf deinem Konto ankam. Das Formular Gehalt erfassen zeigt dieses Netto an und meldet, wenn es von der Gutschrift abweicht."
       }
     },
     "refunds": {

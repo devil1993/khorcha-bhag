@@ -104,6 +104,43 @@
       "bodySuffix": "This can't be undone."
     }
   },
+  "paycheck": {
+    "openButton": "Add paycheck",
+    "title": "Add paycheck",
+    "prefilled": "Filled in from your last paycheck. Check the date and amounts, then save.",
+    "earningCategory": "Salary category",
+    "gross": "Gross pay",
+    "grossHint": "Total earnings on the payslip, before any deductions.",
+    "notePlaceholder": "e.g. Salary March",
+    "deductions": "Deductions",
+    "deductionsHint": "Each line taken off your pay: tax (Tax), retirement or pension funds (Investment), or anything else (a Spend category).",
+    "deductionCategoryAria": "Deduction {{n}} category",
+    "deductionAmountAria": "Deduction {{n}} amount",
+    "deductionNoteAria": "Deduction {{n}} note",
+    "removeDeduction": "Remove deduction {{n}}",
+    "deductionNotePlaceholder": "Note, e.g. Income tax",
+    "addDeduction": "Add deduction",
+    "employer": "Employer contribution",
+    "employerHint": "Optional. Money your employer adds to a fund for you. It counts as both earned and invested, and doesn't change take-home.",
+    "employerCategoryAria": "Employer contribution category",
+    "employerAmountAria": "Employer contribution amount",
+    "employerNote": "Employer contribution",
+    "takeHome": "Take-home (gross − deductions)",
+    "credited": "Amount credited to your bank",
+    "matches": "Matches what was credited.",
+    "creditedMore": "Your bank got {{amount}} more than this. Is a line missing or too high?",
+    "creditedLess": "Your bank got {{amount}} less than this. Is a deduction missing?",
+    "save": "Save paycheck",
+    "needEarning": "Create an Earnings category (for example Salary) first, then add your paycheck.",
+    "errors": {
+      "earningCategory": "Pick an Earnings category for your salary.",
+      "grossRequired": "Enter the gross pay.",
+      "deductionCategory": "Each deduction needs a Tax, Investment or Spend category.",
+      "deductionAmount": "Each deduction needs an amount greater than zero.",
+      "deductionsExceedGross": "Deductions add up to more than the gross pay.",
+      "employerCategory": "Pick an Investment category for the employer contribution."
+    }
+  },
   "categories": {
     "title": "Categories",
     "subtitle": "Organise where your money goes.",

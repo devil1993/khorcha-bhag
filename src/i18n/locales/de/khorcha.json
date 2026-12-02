@@ -104,6 +104,43 @@
       "bodySuffix": "Dies kann nicht rückgängig gemacht werden."
     }
   },
+  "paycheck": {
+    "openButton": "Gehalt erfassen",
+    "title": "Gehalt erfassen",
+    "prefilled": "Aus deiner letzten Gehaltsabrechnung übernommen. Prüfe Datum und Beträge und speichere dann.",
+    "earningCategory": "Gehaltskategorie",
+    "gross": "Bruttogehalt",
+    "grossHint": "Gesamtbezüge laut Abrechnung, vor allen Abzügen.",
+    "notePlaceholder": "z. B. Gehalt März",
+    "deductions": "Abzüge",
+    "deductionsHint": "Jede Position, die von deinem Gehalt abgeht: Steuer (Steuer), Renten- oder Vorsorgefonds (Investition) oder Sonstiges (eine Ausgabe-Kategorie).",
+    "deductionCategoryAria": "Kategorie von Abzug {{n}}",
+    "deductionAmountAria": "Betrag von Abzug {{n}}",
+    "deductionNoteAria": "Notiz zu Abzug {{n}}",
+    "removeDeduction": "Abzug {{n}} entfernen",
+    "deductionNotePlaceholder": "Notiz, z. B. Lohnsteuer",
+    "addDeduction": "Abzug hinzufügen",
+    "employer": "Arbeitgeberbeitrag",
+    "employerHint": "Optional. Geld, das dein Arbeitgeber für dich in einen Fonds einzahlt. Es zählt als verdient und investiert und ändert dein Netto nicht.",
+    "employerCategoryAria": "Kategorie des Arbeitgeberbeitrags",
+    "employerAmountAria": "Betrag des Arbeitgeberbeitrags",
+    "employerNote": "Arbeitgeberbeitrag",
+    "takeHome": "Netto (Brutto − Abzüge)",
+    "credited": "Auf deinem Konto gutgeschrieben",
+    "matches": "Stimmt mit der Gutschrift überein.",
+    "creditedMore": "Auf deinem Konto kam {{amount}} mehr an. Fehlt eine Position oder ist eine zu hoch?",
+    "creditedLess": "Auf deinem Konto kam {{amount}} weniger an. Fehlt ein Abzug?",
+    "save": "Gehalt speichern",
+    "needEarning": "Lege zuerst eine Einnahmen-Kategorie an (z. B. Gehalt) und erfasse dann dein Gehalt.",
+    "errors": {
+      "earningCategory": "Wähle eine Einnahmen-Kategorie für dein Gehalt.",
+      "grossRequired": "Gib das Bruttogehalt ein.",
+      "deductionCategory": "Jeder Abzug braucht eine Steuer-, Investitions- oder Ausgabe-Kategorie.",
+      "deductionAmount": "Jeder Abzug braucht einen Betrag größer als null.",
+      "deductionsExceedGross": "Die Abzüge sind höher als das Bruttogehalt.",
+      "employerCategory": "Wähle eine Investitions-Kategorie für den Arbeitgeberbeitrag."
+    }
+  },
   "categories": {
     "title": "Kategorien",
     "subtitle": "Organisiere, wohin dein Geld geht.",

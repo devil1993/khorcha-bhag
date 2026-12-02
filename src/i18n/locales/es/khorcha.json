@@ -104,6 +104,43 @@
       "bodySuffix": "Esta acción no se puede deshacer."
     }
   },
+  "paycheck": {
+    "openButton": "Añadir nómina",
+    "title": "Añadir nómina",
+    "prefilled": "Rellenado con tu última nómina. Revisa la fecha y los importes y guarda.",
+    "earningCategory": "Categoría del sueldo",
+    "gross": "Sueldo bruto",
+    "grossHint": "Total devengado en la nómina, antes de deducciones.",
+    "notePlaceholder": "p. ej. Nómina marzo",
+    "deductions": "Deducciones",
+    "deductionsHint": "Cada concepto que se descuenta de tu sueldo: impuestos (Impuesto), planes de pensiones o previsión (Inversión) u otros (una categoría de Gasto).",
+    "deductionCategoryAria": "Categoría de la deducción {{n}}",
+    "deductionAmountAria": "Importe de la deducción {{n}}",
+    "deductionNoteAria": "Nota de la deducción {{n}}",
+    "removeDeduction": "Quitar la deducción {{n}}",
+    "deductionNotePlaceholder": "Nota, p. ej. IRPF",
+    "addDeduction": "Añadir deducción",
+    "employer": "Aportación de la empresa",
+    "employerHint": "Opcional. Dinero que tu empresa aporta a un fondo para ti. Cuenta como ganado e invertido, y no cambia el neto.",
+    "employerCategoryAria": "Categoría de la aportación de la empresa",
+    "employerAmountAria": "Importe de la aportación de la empresa",
+    "employerNote": "Aportación de la empresa",
+    "takeHome": "Neto (bruto − deducciones)",
+    "credited": "Importe ingresado en tu banco",
+    "matches": "Coincide con lo ingresado.",
+    "creditedMore": "Tu banco recibió {{amount}} más. ¿Falta un concepto o hay uno demasiado alto?",
+    "creditedLess": "Tu banco recibió {{amount}} menos. ¿Falta una deducción?",
+    "save": "Guardar nómina",
+    "needEarning": "Crea primero una categoría de Ingresos (por ejemplo Sueldo) y luego añade tu nómina.",
+    "errors": {
+      "earningCategory": "Elige una categoría de Ingresos para tu sueldo.",
+      "grossRequired": "Introduce el sueldo bruto.",
+      "deductionCategory": "Cada deducción necesita una categoría de Impuesto, Inversión o Gasto.",
+      "deductionAmount": "Cada deducción necesita un importe mayor que cero.",
+      "deductionsExceedGross": "Las deducciones suman más que el sueldo bruto.",
+      "employerCategory": "Elige una categoría de Inversión para la aportación de la empresa."
+    }
+  },
   "categories": {
     "title": "Categorías",
     "subtitle": "Organiza a dónde va tu dinero.",

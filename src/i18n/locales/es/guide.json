@@ -32,15 +32,15 @@
     },
     "paycheck": {
       "title": "Registrar una nómina",
-      "intro": "Registra tu nómina línea a línea, empezando por el importe bruto. Así Neto cobrado, Invertido y Restante cuadran.",
+      "intro": "Toca Añadir nómina en la página Gastos para introducir tu nómina de una vez: sueldo bruto, cada deducción y la aportación de la empresa si la hay. Guarda por ti los movimientos de abajo y la próxima vez se abre con los mismos conceptos. Así cuadran Neto cobrado, Invertido y Restante.",
       "items": {
         "gross": "<strong>Sueldo bruto</strong>, antes de cualquier deducción: Ingreso en una categoría de Ingresos, como Sueldo.",
         "tax": "<strong>Impuestos retenidos</strong>: Impuesto pagado en una categoría de Impuesto.",
         "own": "<strong>Tu propia aportación a la pensión o fondo de previsión</strong>: Aportar en una categoría de Inversión. Sale de tu sueldo, pero es ahorro, no gasto.",
-        "employer": "<strong>La aportación de tu empresa</strong> a ese fondo: regístrala dos veces, como Ingreso en una categoría de Ingresos y como Aportar en la categoría de Inversión. Aumenta Neto cobrado y lo invertido, y deja Restante igual.",
+        "employer": "<strong>La aportación de tu empresa</strong> a ese fondo: regístrala dos veces, como Ingreso en una categoría de Ingresos y como Aportar en la categoría de Inversión. Aumenta Neto cobrado y lo invertido, y deja Restante igual. El formulario Añadir nómina hace ambas cosas por ti.",
         "vouchers": "<strong>Vales de comida o tarjetas de beneficios</strong> que forman parte de tu sueldo bruto: cuando los uses, registra lo que compraste como gasto normal, por ejemplo en Comida.",
         "otherDeductions": "<strong>Otras deducciones</strong>, como una prima de seguro descontada del sueldo: regístralas como gasto en la categoría correspondiente.",
-        "check": "<strong>Comprueba:</strong> el sueldo bruto menos impuestos, tu propia aportación y otras deducciones debe ser igual a lo que llegó a tu cuenta bancaria."
+        "check": "<strong>Comprueba:</strong> el sueldo bruto menos impuestos, tu propia aportación y otras deducciones debe ser igual a lo que llegó a tu cuenta bancaria. El formulario Añadir nómina muestra ese neto y te avisa si no coincide con lo ingresado."
       }
     },
     "refunds": {
