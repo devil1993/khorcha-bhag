@@ -22,22 +22,22 @@
       "title": "Tipos de categoría",
       "intro": "Cada categoría tiene un tipo, que eliges en el editor de categorías. Elegir bien el tipo es el paso más importante para obtener cifras fiables.",
       "items": {
-        "spend": "<strong>Gasto</strong>: gastos cotidianos como comida, alquiler, transporte, facturas y compras. Solo las categorías de Gasto cuentan para Total gastado, el gráfico circular y los presupuestos.",
-        "earning": "<strong>Ingresos</strong>: dinero que ganas, como el sueldo, trabajos por cuenta propia, intereses o un regalo que te quedas. Suma a Ingresos.",
+        "spend": "<strong>Gasto</strong>: gastos cotidianos como comida, alquiler, transporte, facturas y compras. Solo las categorías de Gasto cuentan para Gastado, el gráfico circular y los presupuestos.",
+        "earning": "<strong>Ingresos</strong>: dinero que ganas, como el sueldo, trabajos por cuenta propia, intereses o un regalo que te quedas. Suma a Neto cobrado.",
         "investment": "<strong>Inversión</strong>: dinero que apartas, como planes de pensiones, fondos, acciones o depósitos. Elige Aportar cuando metes dinero y Liquidar cuando lo sacas. Nunca cuenta como gasto.",
-        "tax": "<strong>Impuesto</strong>: impuesto sobre la renta, retenciones en origen, impuestos profesionales o pagos a cuenta. Elige Impuesto pagado o Devolución de impuestos. Los impuestos nunca cuentan como gasto; se restan de Ingresos, de modo que Ingresos muestra tu sueldo neto.",
+        "tax": "<strong>Impuesto</strong>: impuesto sobre la renta, retenciones en origen, impuestos profesionales o pagos a cuenta. Elige Impuesto pagado o Devolución de impuestos. Los impuestos nunca cuentan como gasto; se restan de tus ingresos, de modo que Neto cobrado muestra tu sueldo después de impuestos.",
         "transfer": "<strong>Transferencia</strong>: dinero que se mueve pero que ni ganas ni gastas, como préstamos que das o recibes, devoluciones de préstamos, dinero entre tus propias cuentas o un amigo que te devuelve dinero. Elige Sale dinero o Entra dinero. Las transferencias no cuentan en ningún total.",
         "untyped": "Las categorías creadas antes de que existieran los tipos se tratan como Gasto. Si tienes una categoría antigua de impuestos o préstamos, ábrela y cambia su tipo."
       }
     },
     "paycheck": {
       "title": "Registrar una nómina",
-      "intro": "Registra tu nómina línea a línea, empezando por el importe bruto. Así Ingresos, Invertido y Restante cuadran.",
+      "intro": "Registra tu nómina línea a línea, empezando por el importe bruto. Así Neto cobrado, Invertido y Restante cuadran.",
       "items": {
         "gross": "<strong>Sueldo bruto</strong>, antes de cualquier deducción: Ingreso en una categoría de Ingresos, como Sueldo.",
         "tax": "<strong>Impuestos retenidos</strong>: Impuesto pagado en una categoría de Impuesto.",
         "own": "<strong>Tu propia aportación a la pensión o fondo de previsión</strong>: Aportar en una categoría de Inversión. Sale de tu sueldo, pero es ahorro, no gasto.",
-        "employer": "<strong>La aportación de tu empresa</strong> a ese fondo: regístrala dos veces, como Ingreso en una categoría de Ingresos y como Aportar en la categoría de Inversión. Aumenta Ingresos e Invertido y deja Restante igual.",
+        "employer": "<strong>La aportación de tu empresa</strong> a ese fondo: regístrala dos veces, como Ingreso en una categoría de Ingresos y como Aportar en la categoría de Inversión. Aumenta Neto cobrado y lo invertido, y deja Restante igual.",
         "vouchers": "<strong>Vales de comida o tarjetas de beneficios</strong> que forman parte de tu sueldo bruto: cuando los uses, registra lo que compraste como gasto normal, por ejemplo en Comida.",
         "otherDeductions": "<strong>Otras deducciones</strong>, como una prima de seguro descontada del sueldo: regístralas como gasto en la categoría correspondiente.",
         "check": "<strong>Comprueba:</strong> el sueldo bruto menos impuestos, tu propia aportación y otras deducciones debe ser igual a lo que llegó a tu cuenta bancaria."
@@ -45,7 +45,7 @@
     },
     "refunds": {
       "title": "Reembolsos, préstamos y devoluciones",
-      "intro": "El dinero que vuelve no siempre es un reembolso. Ponerlo en el sitio correcto mantiene fiable el Total gastado.",
+      "intro": "El dinero que vuelve no siempre es un reembolso. Ponerlo en el sitio correcto mantiene fiable el Gastado.",
       "items": {
         "refund": "<strong>Reembolso</strong>: dinero devuelto por algo que compraste, como una devolución, un pedido cancelado o cashback. Registra Reembolso en la misma categoría de Gasto; reduce el gasto de esa categoría.",
         "loan": "<strong>Préstamos</strong>: dinero que pides o prestas, y sus devoluciones. Usa una categoría de Transferencia, nunca Reembolso, o tu gasto parecerá menor de lo que es.",
@@ -58,7 +58,7 @@
       "title": "Presupuestos",
       "intro": "Los presupuestos se aplican solo a las categorías de Gasto.",
       "items": {
-        "monthly": "<strong>Presupuesto mensual</strong>: fíjalo en el editor de categorías. La página Categorías muestra cuánto has usado y te avisa cuando te pasas.",
+        "monthly": "<strong>Presupuesto mensual</strong>: fíjalo en el editor de categorías. La página Categorías muestra cuánto has usado de cada presupuesto, y la tarjeta Gastado del panel muestra todos tus presupuestos juntos.",
         "window": "<strong>Período del presupuesto</strong>: en la página Categorías, elige 1, 3, 6 o 12 meses para comparar tu gasto con el presupuesto de todo ese período.",
         "poSwitch": "<strong>Po - Switch</strong>: actívalo en Ajustes para fijar un presupuesto distinto cada mes, por ejemplo uno mayor en un mes de fiestas. Los meses que dejes en blanco usan el presupuesto mensual."
       }
@@ -67,10 +67,9 @@
       "title": "Leer el panel",
       "intro": "El panel suma tus movimientos del período que elijas: este mes, los últimos 3 meses o todo el tiempo.",
       "items": {
-        "spent": "<strong>Total gastado</strong>: todo lo de las categorías de Gasto, menos reembolsos. Promedio / día y Categoría principal se basan en la misma cifra.",
-        "earned": "<strong>Ingresos</strong>: lo que ganas después de impuestos, es decir, tu sueldo neto.",
-        "invested": "<strong>Invertido</strong>: lo que aportaste menos lo que liquidaste.",
-        "leftOver": "<strong>Restante</strong> = Ingresos − Gastado − Invertido. Es lo que te quedó. Un valor negativo significa que gastaste e invertiste más de lo que ganaste en ese período, tirando de ahorros.",
+        "spent": "<strong>Gastado</strong>: todo lo de las categorías de Gasto, menos reembolsos, con tu media diaria. Si hay categorías con presupuesto, una barra muestra cuánto has usado del presupuesto del período y se pone roja cuando te pasas. La categoría más grande aparece arriba en la lista Por categoría.",
+        "takeHome": "<strong>Neto cobrado</strong>: lo que ganas después de impuestos. La línea de debajo muestra cuántos impuestos se restaron.",
+        "leftOver": "<strong>Restante</strong> = Neto cobrado − Gastado − Invertido. Es lo que te quedó. La línea de debajo muestra cuánto invertiste (lo aportado menos lo liquidado). Un valor negativo significa que gastaste e invertiste más de lo que ganaste en ese período, tirando de ahorros.",
         "transfers": "<strong>Las transferencias</strong> no forman parte de ninguna de estas cifras.",
         "hiding": "<strong>Ocultar una categoría</strong>: tócala en Por categoría para dejarla fuera del gráfico y de las cifras de gasto, por ejemplo una compra grande y puntual. Una nota indica cuánto está oculto. Restante sigue contándolo todo, así que siempre cuadra. Tu elección se guarda."
       }
