@@ -22,22 +22,22 @@
       "title": "Category types",
       "intro": "Every category has a type, chosen in the category editor. Choosing the right type is the most important step in getting honest numbers.",
       "items": {
-        "spend": "<strong>Spend</strong>: everyday costs such as food, rent, transport, bills and shopping. Only Spend categories count towards Total spent, the pie chart and budgets.",
-        "earning": "<strong>Earnings</strong>: money you earn, such as salary, freelance work, interest or a gift you keep. It adds to Earned.",
+        "spend": "<strong>Spend</strong>: everyday costs such as food, rent, transport, bills and shopping. Only Spend categories count towards Spent, the pie chart and budgets.",
+        "earning": "<strong>Earnings</strong>: money you earn, such as salary, freelance work, interest or a gift you keep. It adds to Take-home.",
         "investment": "<strong>Investment</strong>: money you put away, such as retirement funds, mutual funds, shares or fixed deposits. Choose Contribute when you put money in and Liquidate when you take it out. It is never counted as spending.",
-        "tax": "<strong>Tax</strong>: income tax, tax deducted at source, professional tax or advance tax. Choose Tax paid or Tax refund. Tax is never counted as spending; it is taken off Earned, so Earned shows your take-home pay.",
+        "tax": "<strong>Tax</strong>: income tax, tax deducted at source, professional tax or advance tax. Choose Tax paid or Tax refund. Tax is never counted as spending; it is taken off your earnings, so Take-home shows your pay after tax.",
         "transfer": "<strong>Transfer</strong>: money that moves but is neither earned nor spent, such as loans you give or take, repayments, money moved between your own accounts, or a friend paying you back. Choose Money out or Money in. Transfers count in no total.",
         "untyped": "Categories created before types existed are treated as Spend. If you have an older tax or loan category, open it and change its type."
       }
     },
     "paycheck": {
       "title": "Logging a paycheck",
-      "intro": "Log your payslip line by line, starting from the gross amount. Then Earned, Invested and Left over all add up.",
+      "intro": "Log your payslip line by line, starting from the gross amount. Then Take-home, Invested and Left over all add up.",
       "items": {
         "gross": "<strong>Gross pay</strong>, before any deductions: Income in an Earnings category such as Salary.",
         "tax": "<strong>Tax deducted</strong>: Tax paid in a Tax category.",
         "own": "<strong>Your own retirement or provident fund contribution</strong>: Contribute in an Investment category. It came out of your pay, but it is saving, not spending.",
-        "employer": "<strong>Your employer's contribution</strong> to that fund: log it twice, as Income in an Earnings category and as Contribute in the Investment category. It raises both Earned and Invested and leaves Left over unchanged.",
+        "employer": "<strong>Your employer's contribution</strong> to that fund: log it twice, as Income in an Earnings category and as Contribute in the Investment category. It raises both Take-home and the amount invested, and leaves Left over unchanged.",
         "vouchers": "<strong>Meal vouchers or benefit cards</strong> that are part of your gross pay: when you use them, log what you bought as normal spending, for example in Food.",
         "otherDeductions": "<strong>Other deductions</strong>, such as an insurance premium taken from your pay: log them as spending in the matching category.",
         "check": "<strong>Check your work:</strong> gross pay minus tax, your own contribution and other deductions should equal what reached your bank account."
@@ -45,7 +45,7 @@
     },
     "refunds": {
       "title": "Refunds, loans and paybacks",
-      "intro": "Money coming back is not always a refund. Putting it in the right place keeps Total spent honest.",
+      "intro": "Money coming back is not always a refund. Putting it in the right place keeps Spent honest.",
       "items": {
         "refund": "<strong>Refund</strong>: money back for something you bought, such as a return, a cancelled order or cashback. Log Refund in the same Spend category; it reduces that category's spending.",
         "loan": "<strong>Loans</strong>: money you borrow or lend, and the repayments. Use a Transfer category, never Refund, or your spending will look smaller than it really is.",
@@ -58,7 +58,7 @@
       "title": "Budgets",
       "intro": "Budgets apply to Spend categories only.",
       "items": {
-        "monthly": "<strong>Monthly budget</strong>: set it in the category editor. The Categories page shows how much of it you have used and warns you when you go over.",
+        "monthly": "<strong>Monthly budget</strong>: set it in the category editor. The Categories page shows how much of each budget you have used, and the Spent card on the dashboard shows all your budgets together.",
         "window": "<strong>Budget window</strong>: on the Categories page, choose 1, 3, 6 or 12 months to compare your spending with the budget for that whole period.",
         "poSwitch": "<strong>Po - Switch</strong>: turn it on in Settings to set a different budget for each month, for example a bigger one in a festival month. Months you leave blank use the monthly budget."
       }
@@ -67,10 +67,9 @@
       "title": "Reading the dashboard",
       "intro": "The dashboard adds up your entries for the range you choose: this month, the last 3 months or all time.",
       "items": {
-        "spent": "<strong>Total spent</strong>: everything in Spend categories, minus refunds. Average / day and Top category are based on the same figure.",
-        "earned": "<strong>Earned</strong>: your earnings after tax, which is your take-home pay.",
-        "invested": "<strong>Invested</strong>: what you contributed minus what you liquidated.",
-        "leftOver": "<strong>Left over</strong> = Earned − Spent − Invested. It is what you kept. A negative value means you spent and invested more than you earned in that range, so you drew on savings.",
+        "spent": "<strong>Spent</strong>: everything in Spend categories, minus refunds, with your average per day. When categories have budgets, a bar shows how much of the period's budget you have used and turns red when you go over. The biggest category is at the top of the By category list.",
+        "takeHome": "<strong>Take-home</strong>: your earnings after tax. The line below shows how much tax came off.",
+        "leftOver": "<strong>Left over</strong> = Take-home − Spent − Invested. It is what you kept. The line below shows how much you invested (what you contributed minus what you liquidated). A negative value means you spent and invested more than you earned in that range, so you drew on savings.",
         "transfers": "<strong>Transfers</strong> are not part of any of these figures.",
         "hiding": "<strong>Hiding a category</strong>: tap it under By category to leave it out of the chart and the spending figures, for example a one-off large purchase. A note shows how much is hidden. Left over still counts everything, so it always adds up. Your choice is saved."
       }

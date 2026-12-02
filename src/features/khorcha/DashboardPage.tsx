@@ -22,10 +22,8 @@ import {
 import {
   ArrowUpDown,
   Banknote,
-  CalendarDays,
   EyeOff,
   Layers,
-  PiggyBank,
   TrendingUp,
   Wallet,
 } from 'lucide-react';
@@ -34,6 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { formatMoney, toMajor } from '@/core/money';
 import {
+  budgetSummary,
   categoryKind,
   earningsTotalMinor,
   excludeCategories,
@@ -48,6 +47,7 @@ import {
 } from '@/core/analytics';
 import { Button, Card, EmptyState } from '@/components/ui';
 import { CategoryIcon } from './categoryIcons';
+import type { BudgetSummary } from '@/core/analytics';
 import type { Category, Expense } from '@/core/types';
 
 type RangeKey = 'month' | '3months' | 'all';
@@ -77,6 +77,9 @@ export function DashboardPage() {
     (s) => s.settings.hiddenChartCategoryIds,
   );
   const updateSettings = useAppStore((s) => s.updateSettings);
+  const poSwitchEnabled = useAppStore(
+    (s) => s.settings.poSwitchEnabled ?? false,
+  );
 
   const [range, setRange] = useState<RangeKey>('month');
 
@@ -142,7 +145,17 @@ export function DashboardPage() {
   const invested = investmentNetMinor(scoped.filtered, categories);
   const leftOver = leftOverMinor(scoped.filtered, categories);
   const avgPerDay = scoped.days > 0 ? Math.round(total / scoped.days) : 0;
-  const topSlice = visibleSlices[0];
+  // Budget progress over the visible spend categories. "All time" has no
+  // natural budget window, so it shows none.
+  const budget =
+    range === 'all'
+      ? null
+      : budgetSummary(
+          visibleExpenses,
+          categories.filter((c) => !hidden.has(c.id)),
+          range === 'month' ? 1 : 3,
+          poSwitchEnabled,
+        );
   const recent = useMemo(
     () => [...scoped.filtered].sort((a, b) => b.date - a.date).slice(0, 8),
     [scoped.filtered],
@@ -185,24 +198,31 @@ export function DashboardPage() {
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <Header range={range} onRange={setRange} />
 
-      {/* Summary stat cards */}
+      {/* Headline numbers (ADR 0020): Spent with budget progress, Take-home,
+          Left over. Everything else lives in the sections below. */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard
+          className="col-span-2 lg:col-span-1"
           icon={<Wallet size={18} />}
-          label={t('dashboard.stats.totalSpent')}
+          label={t('dashboard.stats.spent')}
           value={formatMoney(total, currency)}
-          sub={
-            hiddenSpend !== 0
-              ? t('dashboard.stats.hiddenExcluded', {
-                  amount: formatMoney(hiddenSpend, currency),
-                })
-              : undefined
-          }
+          sub={t('dashboard.stats.perDay', {
+            amount: formatMoney(avgPerDay, currency),
+          })}
           tone="brand"
-        />
+        >
+          {hiddenSpend !== 0 && (
+            <p className="text-xs text-ink/50">
+              {t('dashboard.stats.hiddenExcluded', {
+                amount: formatMoney(hiddenSpend, currency),
+              })}
+            </p>
+          )}
+          {budget && <BudgetBar summary={budget} currency={currency} />}
+        </StatCard>
         <StatCard
           icon={<Banknote size={18} />}
-          label={t('dashboard.stats.earned')}
+          label={t('dashboard.stats.takeHome')}
           value={formatMoney(earned, currency)}
           sub={
             tax !== 0
@@ -217,28 +237,15 @@ export function DashboardPage() {
           icon={<ArrowUpDown size={18} />}
           label={t('dashboard.stats.leftOver')}
           value={formatMoney(leftOver, currency)}
-          sub={t('dashboard.stats.leftOverHint')}
+          sub={t('dashboard.stats.investedSub', {
+            amount: formatMoney(invested, currency),
+          })}
           tone={leftOver >= 0 ? 'brand' : 'terracotta'}
-        />
-        <StatCard
-          icon={<PiggyBank size={18} />}
-          label={t('dashboard.stats.invested')}
-          value={formatMoney(invested, currency)}
-          tone="ink"
-        />
-        <StatCard
-          icon={<CalendarDays size={18} />}
-          label={t('dashboard.stats.averagePerDay')}
-          value={formatMoney(avgPerDay, currency)}
-          tone="turmeric"
-        />
-        <StatCard
-          icon={<TrendingUp size={18} />}
-          label={t('dashboard.stats.topCategory')}
-          value={topSlice ? topSlice.name : '—'}
-          sub={topSlice ? formatMoney(topSlice.totalMinor, currency) : undefined}
-          tone="terracotta"
-        />
+        >
+          <p className="text-xs text-ink/40">
+            {t('dashboard.stats.leftOverHint')}
+          </p>
+        </StatCard>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -464,15 +471,19 @@ function StatCard({
   value,
   sub,
   tone,
+  className,
+  children,
 }: {
   icon: ReactNode;
   label: string;
   value: string;
   sub?: string;
   tone: keyof typeof TONE_CLASS;
+  className?: string;
+  children?: ReactNode;
 }) {
   return (
-    <Card className="p-4">
+    <Card className={clsx('space-y-0.5 p-4', className)}>
       <div
         className={`mb-2 inline-flex h-9 w-9 items-center justify-center rounded-xl ${TONE_CLASS[tone]}`}
       >
@@ -483,7 +494,58 @@ function StatCard({
       </p>
       <p className="mt-0.5 truncate text-lg font-bold text-ink">{value}</p>
       {sub && <p className="text-xs text-ink/50">{sub}</p>}
+      {children}
     </Card>
+  );
+}
+
+/** Overall spend-vs-budget bar for the Spent card (issue #5). */
+function BudgetBar({
+  summary,
+  currency,
+}: {
+  summary: BudgetSummary;
+  currency: string;
+}) {
+  const { t } = useTranslation('khorcha');
+  const { budgetMinor, spentMinor } = summary;
+  const pct = budgetMinor > 0 ? Math.round((spentMinor / budgetMinor) * 100) : 0;
+  const over = spentMinor > budgetMinor;
+  return (
+    <div className="pt-2">
+      <div
+        className="h-2 w-full overflow-hidden rounded-full bg-black/5"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.min(100, Math.max(0, pct))}
+        aria-label={t('dashboard.budget.aria')}
+      >
+        <div
+          className={clsx(
+            'h-full rounded-full transition-all',
+            over ? 'bg-terracotta-500' : 'bg-brand-600',
+          )}
+          style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+        />
+      </div>
+      <p
+        className={clsx(
+          'mt-1 text-xs tabular-nums',
+          over ? 'font-semibold text-terracotta-600' : 'text-ink/50',
+        )}
+      >
+        {over
+          ? t('dashboard.budget.over', {
+              amount: formatMoney(spentMinor - budgetMinor, currency),
+              budget: formatMoney(budgetMinor, currency),
+            })
+          : t('dashboard.budget.used', {
+              pct,
+              budget: formatMoney(budgetMinor, currency),
+            })}
+      </p>
+    </div>
   );
 }
 

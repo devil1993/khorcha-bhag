@@ -22,22 +22,22 @@
       "title": "Kategorietypen",
       "intro": "Jede Kategorie hat einen Typ, den du im Kategorie-Editor wählst. Der richtige Typ ist der wichtigste Schritt zu ehrlichen Zahlen.",
       "items": {
-        "spend": "<strong>Ausgabe</strong>: laufende Kosten wie Essen, Miete, Fahrten, Rechnungen und Einkäufe. Nur Ausgabe-Kategorien zählen zu Gesamt ausgegeben, zum Kreisdiagramm und zu Budgets.",
-        "earning": "<strong>Einnahmen</strong>: Geld, das du verdienst, etwa Gehalt, freie Arbeit, Zinsen oder ein Geschenk, das du behältst. Es zählt zu Einnahmen.",
+        "spend": "<strong>Ausgabe</strong>: laufende Kosten wie Essen, Miete, Fahrten, Rechnungen und Einkäufe. Nur Ausgabe-Kategorien zählen zu Ausgegeben, zum Kreisdiagramm und zu Budgets.",
+        "earning": "<strong>Einnahmen</strong>: Geld, das du verdienst, etwa Gehalt, freie Arbeit, Zinsen oder ein Geschenk, das du behältst. Es zählt zum Netto-Einkommen.",
         "investment": "<strong>Investition</strong>: Geld, das du zurücklegst, etwa Altersvorsorge, Fonds, Aktien oder Festgeld. Wähle Einzahlen, wenn du Geld anlegst, und Auflösen, wenn du es entnimmst. Es zählt nie als Ausgabe.",
-        "tax": "<strong>Steuer</strong>: Einkommensteuer, Quellensteuer, Berufssteuer oder Steuervorauszahlungen. Wähle Steuer gezahlt oder Steuererstattung. Steuern zählen nie als Ausgabe; sie werden von den Einnahmen abgezogen, sodass Einnahmen dein Nettogehalt zeigt.",
+        "tax": "<strong>Steuer</strong>: Einkommensteuer, Quellensteuer, Berufssteuer oder Steuervorauszahlungen. Wähle Steuer gezahlt oder Steuererstattung. Steuern zählen nie als Ausgabe; sie werden von deinen Einnahmen abgezogen, sodass Netto-Einkommen dein Gehalt nach Steuern zeigt.",
         "transfer": "<strong>Transfer</strong>: Geld, das sich bewegt, aber weder verdient noch ausgegeben wird, etwa Darlehen, die du gibst oder nimmst, Rückzahlungen, Geld zwischen deinen eigenen Konten oder ein Freund, der dir Geld zurückgibt. Wähle Geld raus oder Geld rein. Transfers zählen in keiner Summe.",
         "untyped": "Kategorien, die angelegt wurden, bevor es Typen gab, gelten als Ausgabe. Wenn du eine ältere Steuer- oder Darlehenskategorie hast, öffne sie und ändere ihren Typ."
       }
     },
     "paycheck": {
       "title": "Eine Gehaltsabrechnung erfassen",
-      "intro": "Erfasse deine Abrechnung Zeile für Zeile, beginnend mit dem Bruttobetrag. Dann gehen Einnahmen, Investiert und Übrig auf.",
+      "intro": "Erfasse deine Abrechnung Zeile für Zeile, beginnend mit dem Bruttobetrag. Dann gehen Netto-Einkommen, Investiert und Übrig auf.",
       "items": {
         "gross": "<strong>Bruttogehalt</strong>, vor allen Abzügen: Einnahme in einer Einnahmen-Kategorie wie Gehalt.",
         "tax": "<strong>Einbehaltene Steuer</strong>: Steuer gezahlt in einer Steuer-Kategorie.",
         "own": "<strong>Dein eigener Beitrag zur Altersvorsorge</strong>: Einzahlen in einer Investitions-Kategorie. Er kommt aus deinem Gehalt, ist aber Sparen, keine Ausgabe.",
-        "employer": "<strong>Der Beitrag deines Arbeitgebers</strong> dazu: erfasse ihn zweimal, als Einnahme in einer Einnahmen-Kategorie und als Einzahlen in der Investitions-Kategorie. Er erhöht Einnahmen und Investiert und lässt Übrig unverändert.",
+        "employer": "<strong>Der Beitrag deines Arbeitgebers</strong> dazu: erfasse ihn zweimal, als Einnahme in einer Einnahmen-Kategorie und als Einzahlen in der Investitions-Kategorie. Er erhöht Netto-Einkommen und den investierten Betrag und lässt Übrig unverändert.",
         "vouchers": "<strong>Essensgutscheine oder Benefit-Karten</strong>, die Teil deines Bruttogehalts sind: Wenn du sie nutzt, erfasse den Kauf als normale Ausgabe, zum Beispiel unter Essen.",
         "otherDeductions": "<strong>Andere Abzüge</strong>, etwa ein vom Gehalt einbehaltener Versicherungsbeitrag: erfasse sie als Ausgabe in der passenden Kategorie.",
         "check": "<strong>Zur Kontrolle:</strong> Bruttogehalt minus Steuer, eigenem Beitrag und anderen Abzügen sollte dem Betrag entsprechen, der auf deinem Konto ankam."
@@ -45,7 +45,7 @@
     },
     "refunds": {
       "title": "Erstattungen, Darlehen und Rückzahlungen",
-      "intro": "Geld, das zurückkommt, ist nicht immer eine Erstattung. Am richtigen Ort erfasst, bleibt Gesamt ausgegeben ehrlich.",
+      "intro": "Geld, das zurückkommt, ist nicht immer eine Erstattung. Am richtigen Ort erfasst, bleibt Ausgegeben ehrlich.",
       "items": {
         "refund": "<strong>Erstattung</strong>: Geld zurück für etwas, das du gekauft hast, etwa eine Rücksendung, eine stornierte Bestellung oder Cashback. Erfasse Erstattung in derselben Ausgabe-Kategorie; sie verringert die Ausgaben dieser Kategorie.",
         "loan": "<strong>Darlehen</strong>: Geld, das du leihst oder verleihst, und die Rückzahlungen. Nutze eine Transfer-Kategorie, nie Erstattung, sonst sehen deine Ausgaben kleiner aus, als sie sind.",
@@ -58,7 +58,7 @@
       "title": "Budgets",
       "intro": "Budgets gelten nur für Ausgabe-Kategorien.",
       "items": {
-        "monthly": "<strong>Monatliches Budget</strong>: lege es im Kategorie-Editor fest. Die Seite Kategorien zeigt, wie viel du davon verbraucht hast, und warnt dich beim Überschreiten.",
+        "monthly": "<strong>Monatliches Budget</strong>: lege es im Kategorie-Editor fest. Die Seite Kategorien zeigt, wie viel du von jedem Budget verbraucht hast, und die Karte Ausgegeben in der Übersicht zeigt alle Budgets zusammen.",
         "window": "<strong>Budgetzeitraum</strong>: Wähle auf der Seite Kategorien 1, 3, 6 oder 12 Monate, um deine Ausgaben mit dem Budget für den ganzen Zeitraum zu vergleichen.",
         "poSwitch": "<strong>Po - Switch</strong>: Schalte ihn in den Einstellungen ein, um für jeden Monat ein eigenes Budget festzulegen, zum Beispiel ein größeres in einem Festmonat. Leere Monate nutzen das monatliche Budget."
       }
@@ -67,10 +67,9 @@
       "title": "Die Übersicht lesen",
       "intro": "Die Übersicht summiert deine Einträge für den gewählten Zeitraum: diesen Monat, die letzten 3 Monate oder die gesamte Zeit.",
       "items": {
-        "spent": "<strong>Gesamt ausgegeben</strong>: alles in Ausgabe-Kategorien, abzüglich Erstattungen. Durchschnitt / Tag und Top-Kategorie beruhen auf derselben Zahl.",
-        "earned": "<strong>Einnahmen</strong>: dein Verdienst nach Steuern, also dein Nettogehalt.",
-        "invested": "<strong>Investiert</strong>: was du eingezahlt hast, minus was du aufgelöst hast.",
-        "leftOver": "<strong>Übrig</strong> = Einnahmen − Ausgaben − Investiert. Das hast du behalten. Ein negativer Wert bedeutet, dass du in diesem Zeitraum mehr ausgegeben und investiert als verdient hast und auf Ersparnisse zurückgegriffen hast.",
+        "spent": "<strong>Ausgegeben</strong>: alles in Ausgabe-Kategorien, abzüglich Erstattungen, mit deinem Durchschnitt pro Tag. Haben Kategorien ein Budget, zeigt ein Balken, wie viel vom Budget des Zeitraums verbraucht ist, und wird beim Überschreiten rot. Die größte Kategorie steht oben in der Liste Nach Kategorie.",
+        "takeHome": "<strong>Netto-Einkommen</strong>: dein Verdienst nach Steuern. Die Zeile darunter zeigt, wie viel Steuer abgezogen wurde.",
+        "leftOver": "<strong>Übrig</strong> = Netto-Einkommen − Ausgegeben − Investiert. Das hast du behalten. Die Zeile darunter zeigt, wie viel du investiert hast (Einzahlungen minus Auflösungen). Ein negativer Wert bedeutet, dass du in diesem Zeitraum mehr ausgegeben und investiert als verdient hast und auf Ersparnisse zurückgegriffen hast.",
         "transfers": "<strong>Transfers</strong> fließen in keine dieser Zahlen ein.",
         "hiding": "<strong>Eine Kategorie ausblenden</strong>: Tippe sie unter Nach Kategorie an, um sie aus dem Diagramm und den Ausgabenzahlen herauszunehmen, etwa einen einmaligen Großeinkauf. Ein Hinweis zeigt, wie viel ausgeblendet ist. Übrig zählt weiterhin alles und geht deshalb immer auf. Deine Wahl wird gespeichert."
       }

@@ -34,7 +34,7 @@ describe('GuidePage', () => {
     expect(
       screen.getByText('Left over', { selector: 'strong' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/= Earned − Spent − Invested/)).toBeInTheDocument();
+    expect(screen.getByText(/= Take-home − Spent − Invested/)).toBeInTheDocument();
   });
 
   it('links back to Settings', () => {
