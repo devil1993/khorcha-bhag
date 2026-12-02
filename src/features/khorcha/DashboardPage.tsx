@@ -34,16 +34,21 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/app/store';
 import { formatMoney, toMajor } from '@/core/money';
 import {
+  categoryKind,
   earningsTotalMinor,
+  excludeCategories,
   filterByDateRange,
   investmentNetMinor,
+  isIncome,
+  leftOverMinor,
+  taxTotalMinor,
   spendByCategory,
   spendByMonth,
   spendTotalMinor,
 } from '@/core/analytics';
 import { Button, Card, EmptyState } from '@/components/ui';
 import { CategoryIcon } from './categoryIcons';
-import type { Expense } from '@/core/types';
+import type { Category, Expense } from '@/core/types';
 
 type RangeKey = 'month' | '3months' | 'all';
 
@@ -96,9 +101,10 @@ export function DashboardPage() {
     [scoped.filtered, categories],
   );
 
-  // Categories the user has hidden from the pie. The pie and its percentages
-  // are computed over only the *visible* slices, so removing a dominant
-  // category (e.g. Investments) lets the rest fill the chart proportionally.
+  // Categories the user has hidden. The pie, its percentages and every spend
+  // figure (total, average, top category, trend) use only the *visible*
+  // categories, so removing a dominant one (e.g. tax) lets the rest read
+  // clearly. "Left over" still counts everything (ADR 0018).
   const hidden = useMemo(
     () => new Set(hiddenChartCategoryIds ?? []),
     [hiddenChartCategoryIds],
@@ -106,6 +112,10 @@ export function DashboardPage() {
   const visibleSlices = useMemo(
     () => slices.filter((s) => !hidden.has(s.categoryId)),
     [slices, hidden],
+  );
+  const visibleExpenses = useMemo(
+    () => excludeCategories(scoped.filtered, hidden),
+    [scoped.filtered, hidden],
   );
   const visibleTotal = useMemo(
     () => visibleSlices.reduce((sum, s) => sum + s.totalMinor, 0),
@@ -120,16 +130,19 @@ export function DashboardPage() {
   }
 
   const monthly = useMemo(
-    () => spendByMonth(scoped.filtered, categories),
-    [scoped.filtered, categories],
+    () => spendByMonth(visibleExpenses, categories),
+    [visibleExpenses, categories],
   );
 
-  const total = spendTotalMinor(scoped.filtered, categories);
-  const earned = earningsTotalMinor(scoped.filtered, categories);
+  const total = spendTotalMinor(visibleExpenses, categories);
+  const hiddenSpend = spendTotalMinor(scoped.filtered, categories) - total;
+  // Earned is shown as take-home: earnings minus net tax (ADR 0019).
+  const tax = taxTotalMinor(scoped.filtered, categories);
+  const earned = earningsTotalMinor(scoped.filtered, categories) - tax;
   const invested = investmentNetMinor(scoped.filtered, categories);
-  const net = earned - total;
+  const leftOver = leftOverMinor(scoped.filtered, categories);
   const avgPerDay = scoped.days > 0 ? Math.round(total / scoped.days) : 0;
-  const topSlice = slices[0];
+  const topSlice = visibleSlices[0];
   const recent = useMemo(
     () => [...scoped.filtered].sort((a, b) => b.date - a.date).slice(0, 8),
     [scoped.filtered],
@@ -178,19 +191,34 @@ export function DashboardPage() {
           icon={<Wallet size={18} />}
           label={t('dashboard.stats.totalSpent')}
           value={formatMoney(total, currency)}
+          sub={
+            hiddenSpend !== 0
+              ? t('dashboard.stats.hiddenExcluded', {
+                  amount: formatMoney(hiddenSpend, currency),
+                })
+              : undefined
+          }
           tone="brand"
         />
         <StatCard
           icon={<Banknote size={18} />}
           label={t('dashboard.stats.earned')}
           value={formatMoney(earned, currency)}
+          sub={
+            tax !== 0
+              ? t('dashboard.stats.afterTax', {
+                  amount: formatMoney(tax, currency),
+                })
+              : undefined
+          }
           tone="turmeric"
         />
         <StatCard
           icon={<ArrowUpDown size={18} />}
-          label={t('dashboard.stats.net')}
-          value={formatMoney(net, currency)}
-          tone={net >= 0 ? 'brand' : 'terracotta'}
+          label={t('dashboard.stats.leftOver')}
+          value={formatMoney(leftOver, currency)}
+          sub={t('dashboard.stats.leftOverHint')}
+          tone={leftOver >= 0 ? 'brand' : 'terracotta'}
         />
         <StatCard
           icon={<PiggyBank size={18} />}
@@ -465,10 +493,17 @@ function RecentRow({
   currency,
 }: {
   expense: Expense;
-  category: { name: string; icon: string; color: string } | undefined;
+  category: Category | undefined;
   currency: string;
 }) {
   const { t } = useTranslation('khorcha');
+  // Money coming in (refunds, earnings, liquidations) is shown with a "+" in
+  // the brand green; investment contributions and money sent out as a
+  // transfer are muted, since they are moved, not spent. Amounts stay positive in the domain (ADR 0017).
+  const incoming = isIncome(expense);
+  const kind = categoryKind(category);
+  const investing =
+    !incoming && (kind === 'investment' || kind === 'transfer');
 
   return (
     <li className="flex items-center gap-3 py-2.5">
@@ -491,7 +526,14 @@ function RecentRow({
           {format(new Date(expense.date), 'd MMM yyyy')}
         </p>
       </div>
-      <span className="shrink-0 text-sm font-semibold tabular-nums">
+      <span
+        className={clsx(
+          'shrink-0 text-sm font-semibold tabular-nums',
+          incoming && 'text-brand-700',
+          investing && 'text-ink/50',
+        )}
+      >
+        {incoming ? '+' : ''}
         {formatMoney(expense.amountMinor, currency)}
       </span>
     </li>

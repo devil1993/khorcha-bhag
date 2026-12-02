@@ -51,15 +51,17 @@ structural changes — the ADRs explain *why* things are the way they are.
   used only when the `poSwitchEnabled` setting ("Po - Switch") is on. All
   budget-window maths goes through `windowBudgetMinor` in `core/analytics.ts` —
   don't recompute it in components. Budgets are spend-only. (ADR 0011/0015)
-- **Flows (spend / earning / investment):** every `Expense` has a
-  `direction` (`expense` | `income`, default `expense`) and amounts stay
+- **Flows (spend / earning / investment / tax / transfer):** every `Expense`
+  has a `direction` (`expense` | `income`, default `expense`) and amounts stay
   **positive** — the direction carries the sign. Every `Category` has a `kind`
-  (`spend` | `earning` | `investment`, default `spend`). Spend totals, the pie
-  and budgets count only spend-kind categories; earnings ("Aye") and investments
-  are separate. Never sum `amountMinor` for spend directly — go through the
-  kind/direction-aware helpers in `core/analytics.ts` (`spendTotalMinor`,
-  `earningsTotalMinor`, `investmentNetMinor`, `spendByCategory`, `spendByMonth`).
-  No negative amounts. (ADR 0017)
+  (`spend` | `earning` | `investment` | `tax` | `transfer`, default `spend`).
+  Spend totals, the pie and budgets count only spend-kind categories; earnings
+  ("Aye") and investments are separate; tax comes off earnings (take-home) and
+  transfers count nowhere. Never sum `amountMinor` for spend directly — go
+  through the kind/direction-aware helpers in `core/analytics.ts`
+  (`spendTotalMinor`, `earningsTotalMinor`, `taxTotalMinor`, `takeHomeMinor`,
+  `investmentNetMinor`, `leftOverMinor`, `spendByCategory`, `spendByMonth`).
+  No negative amounts. (ADR 0017/0018/0019)
 - **Persisted UI preferences** (chosen language, hidden pie categories,
   Po - Switch) live in `Settings` and flow through the `DataProvider` seam — not
   `localStorage` — so they travel with a backup and are ready for online mode.

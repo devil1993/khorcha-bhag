@@ -32,7 +32,13 @@ import {
 import type { Category, CategoryKind } from '@/core/types';
 
 /** Category kinds offered in the editor, in display order. */
-const CATEGORY_KINDS: readonly CategoryKind[] = ['spend', 'earning', 'investment'];
+const CATEGORY_KINDS: readonly CategoryKind[] = [
+  'spend',
+  'earning',
+  'investment',
+  'tax',
+  'transfer',
+];
 
 interface DraftState {
   name: string;
@@ -300,15 +306,24 @@ export function CategoriesPage() {
             const inMinor = s?.inMinor ?? 0;
             const outMinor = s?.outMinor ?? 0;
             // Lifetime figure shown on the card, framed for the kind:
-            //  spend → net spent, earning → net earned, investment → net deployed.
-            const netAmount =
+            //  spend → net spent, earning → net earned, investment → net
+            //  deployed, tax → net paid, transfer → net out / net in.
+            const signedNet =
               kind === 'earning' ? inMinor - outMinor : outMinor - inMinor;
+            const netAmount =
+              kind === 'transfer' ? Math.abs(signedNet) : signedNet;
             const amountLabelKey =
               kind === 'earning'
                 ? 'categories.card.earnedLabel'
                 : kind === 'investment'
                   ? 'categories.card.investedLabel'
-                  : 'categories.card.totalLabel';
+                  : kind === 'tax'
+                    ? 'categories.card.taxLabel'
+                    : kind === 'transfer'
+                      ? signedNet >= 0
+                        ? 'categories.card.transferOutLabel'
+                        : 'categories.card.transferInLabel'
+                      : 'categories.card.totalLabel';
             const windowSpend =
               (s?.windowOutMinor ?? 0) - (s?.windowInMinor ?? 0);
             // Budgets are spend-only. Flat `budgetMinor × period`, or — when

@@ -18,16 +18,19 @@
       "topCategory": "Top category",
       "expenses": "Expenses",
       "earned": "Earned",
-      "net": "Net",
-      "invested": "Invested"
+      "leftOver": "Left over",
+      "leftOverHint": "Earned − spent − invested",
+      "invested": "Invested",
+      "hiddenExcluded": "Excludes {{amount}} in hidden categories",
+      "afterTax": "After {{amount}} tax"
     },
     "byCategory": {
       "heading": "By category",
       "empty": "Nothing in this range.",
-      "hint": "Tap a category to show or hide it in the chart.",
+      "hint": "Tap a category to leave it out of the chart and the spending figures above.",
       "allHidden": "All categories hidden.",
-      "toggleShow": "Show {{name}} in chart",
-      "toggleHide": "Hide {{name}} from chart"
+      "toggleShow": "Include {{name}} in spending figures",
+      "toggleHide": "Exclude {{name}} from spending figures"
     },
     "monthlyTrend": {
       "heading": "Monthly trend"
@@ -52,14 +55,20 @@
       "all": "All",
       "spend": "Spending",
       "earning": "Earnings",
-      "investment": "Investments"
+      "investment": "Investments",
+      "tax": "Tax",
+      "transfer": "Transfers"
     },
     "direction": {
       "expense": "Expense",
       "income": "Income",
       "refund": "Refund",
       "contribute": "Contribute",
-      "liquidate": "Liquidate"
+      "liquidate": "Liquidate",
+      "taxPaid": "Tax paid",
+      "taxRefund": "Tax refund",
+      "moneyOut": "Money out",
+      "moneyIn": "Money in"
     },
     "empty": {
       "titleAll": "No expenses yet",
@@ -102,13 +111,18 @@
       "totalLabel": "{{amount}} total",
       "earnedLabel": "{{amount}} earned",
       "investedLabel": "{{amount}} net invested",
+      "taxLabel": "{{amount}} tax paid",
+      "transferOutLabel": "{{amount}} net out",
+      "transferInLabel": "{{amount}} net in",
       "editAria": "Edit {{name}}",
       "deleteAria": "Delete {{name}}"
     },
     "kind": {
       "spend": "Spend",
       "earning": "Earnings",
-      "investment": "Investment"
+      "investment": "Investment",
+      "tax": "Tax",
+      "transfer": "Transfer"
     },
     "budget": {
       "overBudget": "· over budget",
@@ -127,7 +141,7 @@
       "titleEdit": "Edit category",
       "createButton": "Create category",
       "kindLabel": "Type",
-      "kindHint": "Spend is tracked in your budgets & pie. Earnings are income. Investments are kept out of spend.",
+      "kindHint": "Spend counts in your budgets & pie. Earnings are income. Investments are kept out of spend. Tax (income tax, TDS) comes off your earnings. Transfers (loans, repayments, moving money between your own accounts) count nowhere.",
       "iconLabel": "Icon",
       "colourLabel": "Colour",
       "monthlyBudgetLabel": "Monthly budget",

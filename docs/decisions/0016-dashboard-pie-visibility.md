@@ -1,6 +1,6 @@
 # 0016 — Persisted dashboard pie-chart category visibility
 
-- **Status:** Accepted
+- **Status:** Accepted — decision 4 amended by 0018
 - **Date:** 2026-08-21
 - **Type:** Design
 - **Relates to:** 0002 (repository abstraction), 0006 (online provision),

@@ -85,6 +85,76 @@ export function investmentNetMinor(
 }
 
 /**
+ * Net tax paid (minor units): tax payments (expenses) minus tax refunds
+ * (income) in tax-kind categories (ADR 0019).
+ */
+export function taxTotalMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  return expenses.reduce((sum, e) => {
+    if (categoryKind(catMap.get(e.categoryId)) !== 'tax') return sum;
+    return sum + (isIncome(e) ? -e.amountMinor : e.amountMinor);
+  }, 0);
+}
+
+/** Take-home earnings (minor units): `earningsTotalMinor − taxTotalMinor`. */
+export function takeHomeMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  return (
+    earningsTotalMinor(expenses, categories) -
+    taxTotalMinor(expenses, categories)
+  );
+}
+
+/**
+ * Net money sent out through transfer-kind categories (minor units): out
+ * minus in. Positive = more lent/sent than received back; negative = more
+ * borrowed/received. Never part of spend, earnings or Left over (ADR 0019).
+ */
+export function transferNetMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  const catMap = new Map(categories.map((c) => [c.id, c]));
+  return expenses.reduce((sum, e) => {
+    if (categoryKind(catMap.get(e.categoryId)) !== 'transfer') return sum;
+    return sum + (isIncome(e) ? -e.amountMinor : e.amountMinor);
+  }, 0);
+}
+
+/**
+ * What remains of earnings after tax, spending and investing (minor units):
+ * `takeHomeMinor − spendTotalMinor − investmentNetMinor`. Transfers are
+ * ignored. Negative means more went out (spent + invested) than came in, i.e.
+ * savings were drawn on.
+ * Always uses every category: it answers "where did the money go", so it is
+ * never narrowed by dashboard visibility choices (ADR 0018).
+ */
+export function leftOverMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  return (
+    takeHomeMinor(expenses, categories) -
+    spendTotalMinor(expenses, categories) -
+    investmentNetMinor(expenses, categories)
+  );
+}
+
+/** `expenses` without any whose category is in `excluded`. */
+export function excludeCategories(
+  expenses: Expense[],
+  excluded: ReadonlySet<ID>,
+): Expense[] {
+  if (excluded.size === 0) return expenses;
+  return expenses.filter((e) => !excluded.has(e.categoryId));
+}
+
+/**
  * Spend grouped by category, sorted descending, with fractions of the total.
  * Only spend-kind categories are included, and income (refunds) nets against
  * its category; categories that net to zero or below are dropped.
