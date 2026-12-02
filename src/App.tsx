@@ -12,6 +12,7 @@ import { CategoriesPage } from '@/features/khorcha/CategoriesPage';
 import { BhagListPage } from '@/features/bhag/BhagListPage';
 import { BhagDetailPage } from '@/features/bhag/BhagDetailPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
+import { GuidePage } from '@/features/settings/GuidePage';
 import { Wallet } from 'lucide-react';
 
 function Splash() {
@@ -72,6 +73,7 @@ export function App() {
         <Route path="/bhag" element={<BhagListPage />} />
         <Route path="/bhag/:bhagId" element={<BhagDetailPage />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/settings/guide" element={<GuidePage />} />
       </Route>
     </Routes>
   );

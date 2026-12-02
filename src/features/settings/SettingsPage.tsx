@@ -10,8 +10,10 @@
 import { useMemo, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import { Trans, useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
   Cloud,
   Download,
@@ -263,6 +265,18 @@ export function SettingsPage() {
       </header>
 
       {status && <StatusBanner status={status} onDismiss={() => setStatus(null)} />}
+
+      {/* Guide: how to log money correctly */}
+      <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SectionHeading
+          title={t('guide:settingsCard.title')}
+          description={t('guide:settingsCard.description')}
+        />
+        <Link to="/settings/guide" className="btn-secondary shrink-0">
+          <BookOpen size={16} />
+          {t('guide:settingsCard.open')}
+        </Link>
+      </Card>
 
       {/* Profile & preferences */}
       <Card className="space-y-4">
