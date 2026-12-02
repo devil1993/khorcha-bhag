@@ -85,6 +85,33 @@ export function investmentNetMinor(
 }
 
 /**
+ * What remains of earnings after spending and investing (minor units):
+ * `earningsTotalMinor − spendTotalMinor − investmentNetMinor`. Negative means
+ * more went out (spent + invested) than came in, i.e. savings were drawn on.
+ * Always uses every category: it answers "where did the money go", so it is
+ * never narrowed by dashboard visibility choices (ADR 0018).
+ */
+export function leftOverMinor(
+  expenses: Expense[],
+  categories: Category[],
+): number {
+  return (
+    earningsTotalMinor(expenses, categories) -
+    spendTotalMinor(expenses, categories) -
+    investmentNetMinor(expenses, categories)
+  );
+}
+
+/** `expenses` without any whose category is in `excluded`. */
+export function excludeCategories(
+  expenses: Expense[],
+  excluded: ReadonlySet<ID>,
+): Expense[] {
+  if (excluded.size === 0) return expenses;
+  return expenses.filter((e) => !excluded.has(e.categoryId));
+}
+
+/**
  * Spend grouped by category, sorted descending, with fractions of the total.
  * Only spend-kind categories are included, and income (refunds) nets against
  * its category; categories that net to zero or below are dropped.

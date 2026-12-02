@@ -29,6 +29,24 @@ const CATEGORIES: Category[] = [
     createdAt: 0,
     updatedAt: 0,
   },
+  {
+    id: 'salary',
+    name: 'Salary',
+    icon: 'banknote',
+    color: '#10b981',
+    kind: 'earning',
+    createdAt: 0,
+    updatedAt: 0,
+  },
+  {
+    id: 'funds',
+    name: 'Funds',
+    icon: 'piggy-bank',
+    color: '#6366f1',
+    kind: 'investment',
+    createdAt: 0,
+    updatedAt: 0,
+  },
 ];
 
 function expense(partial: Partial<Expense> & Pick<Expense, 'amountMinor'>): Expense {
@@ -46,10 +64,10 @@ function expense(partial: Partial<Expense> & Pick<Expense, 'amountMinor'>): Expe
 }
 
 /** Seed store state directly — pages only read slices, never bootstrap here. */
-function seed(expenses: Expense[]) {
+function seed(expenses: Expense[], settings: Partial<Settings> = {}) {
   useAppStore.setState({
     ready: true,
-    settings: SETTINGS,
+    settings: { ...SETTINGS, ...settings },
     categories: CATEGORIES,
     expenses,
   });
@@ -84,5 +102,52 @@ describe('DashboardPage', () => {
     expect(await screen.findByText(/total spent/i)).toBeInTheDocument();
     // …and the formatted total (250 + 150 = 400) appears somewhere on screen.
     expect(screen.getAllByText(/400\.00/).length).toBeGreaterThan(0);
+  });
+
+  it('leaves hidden categories out of the spend figures and says so', async () => {
+    seed(
+      [
+        expense({ categoryId: 'food', amountMinor: 25_000, note: 'Lunch' }),
+        expense({ categoryId: 'travel', amountMinor: 90_000, note: 'Flight' }),
+      ],
+      { hiddenChartCategoryIds: ['travel'] },
+    );
+    renderDashboard();
+
+    // Total spent is only the visible food spend (250)…
+    const totalCard = (await screen.findByText(/total spent/i)).parentElement!;
+    expect(totalCard).toHaveTextContent('₹250.00');
+    expect(totalCard).not.toHaveTextContent('₹1,150.00');
+    // …with a note for the hidden 900.
+    expect(
+      screen.getByText(/excludes ₹900\.00 in hidden categories/i),
+    ).toBeInTheDocument();
+    // Top category is the top *visible* one.
+    expect(screen.getAllByText('Food & Drink').length).toBeGreaterThan(0);
+  });
+
+  it('shows Left over as earned − spent − invested', async () => {
+    seed([
+      expense({ categoryId: 'salary', amountMinor: 100_000, direction: 'income' }),
+      expense({ categoryId: 'food', amountMinor: 30_000 }),
+      expense({ categoryId: 'funds', amountMinor: 50_000 }),
+    ]);
+    renderDashboard();
+
+    expect(await screen.findByText(/left over/i)).toBeInTheDocument();
+    // 1000 − 300 − 500 = 200
+    expect(screen.getByText('₹200.00')).toBeInTheDocument();
+    expect(screen.queryByText(/^net$/i)).not.toBeInTheDocument();
+  });
+
+  it('marks money coming in with a + in the recent list', async () => {
+    seed([
+      expense({ categoryId: 'food', amountMinor: 1_234, note: 'Refund', direction: 'income' }),
+      expense({ categoryId: 'food', amountMinor: 5_678, note: 'Dinner' }),
+    ]);
+    renderDashboard();
+
+    expect(await screen.findByText('+₹12.34')).toBeInTheDocument();
+    expect(screen.queryByText('+₹56.78')).not.toBeInTheDocument();
   });
 });

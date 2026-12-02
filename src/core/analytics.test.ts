@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   averagePerDay,
   earningsTotalMinor,
+  excludeCategories,
   filterByDateRange,
   investmentNetMinor,
+  leftOverMinor,
   spendByCategory,
   spendByMonth,
   spendTotalMinor,
@@ -244,5 +246,55 @@ describe('spendByMonth (flow-aware)', () => {
       flowCats,
     );
     expect(series).toEqual([{ month: '2026-01', totalMinor: 800 }]);
+  });
+});
+
+describe('leftOverMinor', () => {
+  it('is earnings minus spend minus net investment', () => {
+    const rows = [
+      tx('salary', 100_000, 'income'),
+      tx('food', 30_000, 'expense'),
+      tx('food', 5_000, 'income'), // refund
+      tx('invest', 50_000, 'expense'),
+      tx('invest', 10_000, 'income'), // liquidation
+    ];
+    // 100k − (30k − 5k) − (50k − 10k) = 35k
+    expect(leftOverMinor(rows, flowCats)).toBe(35_000);
+  });
+
+  it('goes negative when more is spent and invested than earned', () => {
+    const rows = [
+      tx('salary', 10_000, 'income'),
+      tx('food', 4_000, 'expense'),
+      tx('invest', 9_000, 'expense'),
+    ];
+    expect(leftOverMinor(rows, flowCats)).toBe(-3_000);
+  });
+
+  it('matches a payslip: gross minus deductions equals take-home', () => {
+    // Gross pay as earning; tax entered in an earning-kind category as an
+    // expense (reduces earnings); retirement contribution as investment.
+    const cats2: Category[] = [
+      ...flowCats,
+      { id: 'tax', name: 'Tax', icon: '', color: '#000', kind: 'earning', createdAt: 0, updatedAt: 0 },
+    ];
+    const rows = [
+      tx('salary', 400_000, 'income'),
+      tx('tax', 80_000, 'expense'),
+      tx('invest', 40_000, 'expense'),
+    ];
+    expect(leftOverMinor(rows, cats2)).toBe(280_000);
+  });
+});
+
+describe('excludeCategories', () => {
+  it('drops rows in the excluded categories only', () => {
+    const rows = [tx('food', 1, 'expense'), tx('salary', 2, 'income')];
+    expect(excludeCategories(rows, new Set(['food']))).toEqual([rows[1]]);
+  });
+
+  it('returns the same array when nothing is excluded', () => {
+    const rows = [tx('food', 1, 'expense')];
+    expect(excludeCategories(rows, new Set())).toBe(rows);
   });
 });

@@ -18,16 +18,18 @@
       "topCategory": "Top category",
       "expenses": "Expenses",
       "earned": "Earned",
-      "net": "Net",
-      "invested": "Invested"
+      "leftOver": "Left over",
+      "leftOverHint": "Earned − spent − invested",
+      "invested": "Invested",
+      "hiddenExcluded": "Excludes {{amount}} in hidden categories"
     },
     "byCategory": {
       "heading": "By category",
       "empty": "Nothing in this range.",
-      "hint": "Tap a category to show or hide it in the chart.",
+      "hint": "Tap a category to leave it out of the chart and the spending figures above.",
       "allHidden": "All categories hidden.",
-      "toggleShow": "Show {{name}} in chart",
-      "toggleHide": "Hide {{name}} from chart"
+      "toggleShow": "Include {{name}} in spending figures",
+      "toggleHide": "Exclude {{name}} from spending figures"
     },
     "monthlyTrend": {
       "heading": "Monthly trend"

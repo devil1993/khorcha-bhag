@@ -18,16 +18,18 @@
       "topCategory": "Categoría principal",
       "expenses": "Gastos",
       "earned": "Ingresos",
-      "net": "Neto",
-      "invested": "Invertido"
+      "leftOver": "Restante",
+      "leftOverHint": "Ingresos − gastos − invertido",
+      "invested": "Invertido",
+      "hiddenExcluded": "Sin {{amount}} de categorías ocultas"
     },
     "byCategory": {
       "heading": "Por categoría",
       "empty": "Nada en este período.",
-      "hint": "Toca una categoría para mostrarla u ocultarla en el gráfico.",
+      "hint": "Toca una categoría para excluirla del gráfico y de las cifras de gasto de arriba.",
       "allHidden": "Todas las categorías ocultas.",
-      "toggleShow": "Mostrar {{name}} en el gráfico",
-      "toggleHide": "Ocultar {{name}} del gráfico"
+      "toggleShow": "Incluir {{name}} en las cifras de gasto",
+      "toggleHide": "Excluir {{name}} de las cifras de gasto"
     },
     "monthlyTrend": {
       "heading": "Tendencia mensual"
