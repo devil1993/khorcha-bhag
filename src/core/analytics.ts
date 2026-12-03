@@ -2,7 +2,13 @@
  * Pure aggregation helpers that turn raw expenses into chart-ready series.
  * No React, no DOM — unit tested in analytics.test.ts.
  */
-import type { Category, CategoryKind, Expense, ID } from './types';
+import type {
+  Category,
+  CategoryKind,
+  Expense,
+  ID,
+  OpeningBalance,
+} from './types';
 
 /** A category's flow. Absent `kind` means the original spend behaviour. */
 export function categoryKind(cat: Category | undefined): CategoryKind {
@@ -169,6 +175,25 @@ export function leftOverMinor(
     takeHomeMinor(expenses, categories) -
     spendTotalMinor(expenses, categories) -
     investmentNetMinor(expenses, categories)
+  );
+}
+
+/**
+ * Savings (minor units) at `asOf`: the opening balance plus everything left
+ * over from its date to `asOf` ({@link leftOverMinor}). Null when no opening
+ * balance is set or `asOf` falls before its date. Entries before the opening
+ * date are ignored; they are already part of the opening amount. See ADR 0023.
+ */
+export function savingsMinor(
+  expenses: Expense[],
+  categories: Category[],
+  opening: OpeningBalance | undefined,
+  asOf: number,
+): number | null {
+  if (!opening || asOf < opening.date) return null;
+  return (
+    opening.amountMinor +
+    leftOverMinor(filterByDateRange(expenses, opening.date, asOf), categories)
   );
 }
 

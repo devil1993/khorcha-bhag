@@ -26,7 +26,10 @@
       "investedFlows": "{{contributed}} put in · {{withdrawn}} taken out",
       "leftOver": "Left over",
       "leftOverHint": "Take-home − spent − invested",
-      "leftOverNegative": "More went out than came in: the rest came from savings you already had."
+      "leftOverNegative": "More went out than came in: the rest came from savings you already had.",
+      "drewFromSavings": "Drew {{amount}} from your savings.",
+      "savings": "Savings: {{amount}}",
+      "savingsSince": "(started with {{amount}} on {{date}})"
     },
     "budget": {
       "used": "{{pct}}% of {{budget}} budget",

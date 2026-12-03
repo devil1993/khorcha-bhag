@@ -44,6 +44,7 @@ import {
   investmentNetMinor,
   isIncome,
   leftOverMinor,
+  savingsMinor,
   monthKeyOf,
   monthWindow,
   percentChange,
@@ -95,6 +96,7 @@ export function DashboardPage() {
   const poSwitchEnabled = useAppStore(
     (s) => s.settings.poSwitchEnabled ?? false,
   );
+  const openingBalance = useAppStore((s) => s.settings.openingBalance);
 
   const [range, setRange] = useState<Range>(() => ({
     kind: 'month',
@@ -114,7 +116,7 @@ export function DashboardPage() {
           )
         : days;
     const filtered = filterByDateRange(expenses, start, end);
-    return { filtered, days: effectiveDays };
+    return { filtered, days: effectiveDays, end };
   }, [expenses, range]);
 
   const slices = useMemo(
@@ -163,6 +165,9 @@ export function DashboardPage() {
   const invested = investmentNetMinor(scoped.filtered, categories);
   const flows = investmentFlowsMinor(scoped.filtered, categories);
   const leftOver = leftOverMinor(scoped.filtered, categories);
+  // Savings at the end of the chosen period, when an opening balance is set
+  // (ADR 0023). Uses every entry since the opening date, like Left over.
+  const savings = savingsMinor(expenses, categories, openingBalance, scoped.end);
   const avgPerDay = scoped.days > 0 ? Math.round(total / scoped.days) : 0;
   // Budget progress over the visible spend categories. "All time" has no
   // natural budget window, so it shows none.
@@ -306,7 +311,27 @@ export function DashboardPage() {
         >
           {leftOver < 0 && (
             <p className="text-xs text-terracotta-600">
-              {t('dashboard.stats.leftOverNegative')}
+              {savings == null
+                ? t('dashboard.stats.leftOverNegative')
+                : t('dashboard.stats.drewFromSavings', {
+                    amount: formatMoney(-leftOver, currency),
+                  })}
+            </p>
+          )}
+          {savings != null && openingBalance && (
+            <p className="text-xs text-ink/60">
+              <span className="font-medium text-ink/80">
+                {t('dashboard.stats.savings', {
+                  amount: formatMoney(savings, currency),
+                })}
+              </span>{' '}
+              {t('dashboard.stats.savingsSince', {
+                amount: formatMoney(openingBalance.amountMinor, currency),
+                date: new Date(openingBalance.date).toLocaleDateString(
+                  i18n.language,
+                  { day: 'numeric', month: 'short', year: 'numeric' },
+                ),
+              })}
             </p>
           )}
         </StatCard>

@@ -26,7 +26,10 @@
       "investedFlows": "{{contributed}} eingezahlt · {{withdrawn}} entnommen",
       "leftOver": "Übrig",
       "leftOverHint": "Netto − Ausgaben − Investiert",
-      "leftOverNegative": "Es ging mehr raus als rein: Der Rest kam aus vorhandenen Ersparnissen."
+      "leftOverNegative": "Es ging mehr raus als rein: Der Rest kam aus vorhandenen Ersparnissen.",
+      "drewFromSavings": "{{amount}} aus deinen Ersparnissen entnommen.",
+      "savings": "Ersparnisse: {{amount}}",
+      "savingsSince": "(Start mit {{amount}} am {{date}})"
     },
     "budget": {
       "used": "{{pct}} % von {{budget}} Budget",

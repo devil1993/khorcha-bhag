@@ -71,6 +71,7 @@
         "takeHome": "<strong>Take-home</strong>: your earnings after tax. The line below shows how much tax came off.",
         "invested": "<strong>Invested</strong>: what you put into investments minus what you took out. The line below shows both sides, so moving money from one fund to another is easy to spot.",
         "leftOver": "<strong>Left over</strong> = Take-home − Spent − Invested. It is what you kept. A negative value means you spent and invested more than you earned in that range, so the difference came from savings you already had, such as your bank balance or money taken out of a fund.",
+        "savings": "<strong>Savings</strong> appears under Left over once you set an <strong>opening balance</strong> in Settings: the cash and bank savings you had when you started tracking. It is that amount plus everything left over since, so a negative Left over reads as savings drawn on, with what remains. Leave it empty if you don't need it.",
         "transfers": "<strong>Transfers</strong> are not part of any of these figures.",
         "hiding": "<strong>Hiding a category</strong>: tap it under By category to leave it out of the chart and the spending figures, for example a one-off large purchase. A note shows how much is hidden. Left over still counts everything, so it always adds up. Your choice is saved."
       }

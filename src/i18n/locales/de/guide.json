@@ -71,6 +71,7 @@
         "takeHome": "<strong>Netto-Einkommen</strong>: dein Verdienst nach Steuern. Die Zeile darunter zeigt, wie viel Steuer abgezogen wurde.",
         "invested": "<strong>Investiert</strong>: was du angelegt hast, minus was du entnommen hast. Die Zeile darunter zeigt beide Seiten, damit Umschichtungen zwischen Fonds leicht zu erkennen sind.",
         "leftOver": "<strong>Übrig</strong> = Netto-Einkommen − Ausgegeben − Investiert. Das hast du behalten. Ein negativer Wert bedeutet, dass du in diesem Zeitraum mehr ausgegeben und investiert als verdient hast; die Differenz kam aus vorhandenen Ersparnissen, etwa deinem Kontostand oder einer Fondsentnahme.",
+        "savings": "<strong>Ersparnisse</strong> erscheinen unter Übrig, sobald du in den Einstellungen einen <strong>Anfangsbestand</strong> angibst: Bargeld und Bankguthaben zu Beginn der Erfassung. Es ist dieser Betrag plus alles, was seitdem übrig blieb, sodass ein negatives Übrig als Entnahme aus Ersparnissen erscheint, mit dem Rest. Lass es leer, wenn du es nicht brauchst.",
         "transfers": "<strong>Transfers</strong> fließen in keine dieser Zahlen ein.",
         "hiding": "<strong>Eine Kategorie ausblenden</strong>: Tippe sie unter Nach Kategorie an, um sie aus dem Diagramm und den Ausgabenzahlen herauszunehmen, etwa einen einmaligen Großeinkauf. Ein Hinweis zeigt, wie viel ausgeblendet ist. Übrig zählt weiterhin alles und geht deshalb immer auf. Deine Wahl wird gespeichert."
       }

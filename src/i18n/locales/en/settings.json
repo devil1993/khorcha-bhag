@@ -29,6 +29,18 @@
     "enabled": "Po - Switch is on. Category budgets now use per-month values.",
     "disabled": "Po - Switch is off. Category budgets use the flat monthly amount."
   },
+  "openingBalance": {
+    "title": "Opening balance",
+    "chip": "Optional",
+    "description": "The cash and bank savings you had when you started tracking. The dashboard then shows a negative Left over as savings drawn on, and how much is left.",
+    "amount": "Savings amount",
+    "date": "As of",
+    "save": "Save",
+    "clear": "Clear",
+    "saved": "Opening balance saved.",
+    "cleared": "Opening balance cleared.",
+    "invalid": "Enter an amount of zero or more and a date."
+  },
   "export": {
     "title": "Export data",
     "description": "Download a full backup or share human-readable reports.",
