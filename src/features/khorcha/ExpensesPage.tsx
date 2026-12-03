@@ -221,7 +221,7 @@ export function ExpensesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 pb-16 pt-8 md:pb-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl">{t('expenses.title')}</h1>
@@ -235,7 +235,13 @@ export function ExpensesPage() {
           >
             <Banknote size={18} /> {t('paycheck.openButton')}
           </Button>
-          <Button onClick={openAdd} disabled={categories.length === 0}>
+          {/* Mobile: a thumb-reachable floating button above the bottom tab
+              bar (and the iOS home indicator). md+: back inline in the header. */}
+          <Button
+            onClick={openAdd}
+            disabled={categories.length === 0}
+            className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-30 rounded-full px-5 py-3.5 shadow-lg md:static md:z-auto md:rounded-xl md:px-4 md:py-2.5 md:shadow-soft"
+          >
             <Plus size={18} /> {t('expenses.addButton')}
           </Button>
         </div>
