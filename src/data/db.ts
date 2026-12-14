@@ -36,4 +36,8 @@ export class KhorchaBhagDB extends Dexie {
   }
 }
 
-export const db = new KhorchaBhagDB();
+// PR previews share the real app's origin, so they use their own database and
+// never touch real data (ADR 0025).
+export const db = new KhorchaBhagDB(
+  __PREVIEW_LABEL__ ? 'khorcha-bhag-preview' : 'khorcha-bhag',
+);

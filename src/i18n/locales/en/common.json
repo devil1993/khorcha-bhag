@@ -11,7 +11,8 @@
     "offlineNote": "Offline mode · data stays on this device"
   },
   "app": {
-    "somethingWentWrong": "Something went wrong"
+    "somethingWentWrong": "Something went wrong",
+    "previewBanner": "Preview build ({{label}}). It uses separate test data: your real entries are not here."
   },
   "actions": {
     "cancel": "Cancel",

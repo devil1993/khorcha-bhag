@@ -15,6 +15,7 @@ import { SettingsPage } from '@/features/settings/SettingsPage';
 import { GuidePage } from '@/features/settings/GuidePage';
 import { Wallet } from 'lucide-react';
 import { requestPersistentStorage } from '@/lib/storage';
+import { PREVIEW_LABEL } from '@/lib/appInfo';
 
 function Splash() {
   return (
@@ -74,17 +75,27 @@ export function App() {
   if (!ready) return <Splash />;
 
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route element={<AppShell />}>
-        <Route path="/khorcha" element={<DashboardPage />} />
-        <Route path="/khorcha/expenses" element={<ExpensesPage />} />
-        <Route path="/khorcha/categories" element={<CategoriesPage />} />
-        <Route path="/bhag" element={<BhagListPage />} />
-        <Route path="/bhag/:bhagId" element={<BhagDetailPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/settings/guide" element={<GuidePage />} />
-      </Route>
-    </Routes>
+    <>
+      {PREVIEW_LABEL && (
+        <div
+          role="note"
+          className="bg-turmeric-400 px-4 py-1.5 text-center text-xs font-semibold text-ink"
+        >
+          {t('app.previewBanner', { label: PREVIEW_LABEL })}
+        </div>
+      )}
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route element={<AppShell />}>
+          <Route path="/khorcha" element={<DashboardPage />} />
+          <Route path="/khorcha/expenses" element={<ExpensesPage />} />
+          <Route path="/khorcha/categories" element={<CategoriesPage />} />
+          <Route path="/bhag" element={<BhagListPage />} />
+          <Route path="/bhag/:bhagId" element={<BhagDetailPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/settings/guide" element={<GuidePage />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

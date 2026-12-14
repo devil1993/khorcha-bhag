@@ -35,6 +35,7 @@ the old one.
 | 0022 | Dashboard month picker & comparison               | Accepted |
 | 0023 | Optional opening balance and savings              | Accepted |
 | 0024 | Storage hardening: persistence & backup reminders | Accepted |
+| 0025 | PR previews on GitHub Pages                       | Accepted |
 
 ## Categories of decisions recorded
 
@@ -43,4 +44,4 @@ the old one.
 - **Design** — domain modelling & algorithms (0004, 0005, 0017, 0019), visual language (0010),
   and feature surfacing (0011, 0015, 0016, 0017, 0018, 0020, 0021, 0022, 0023).
 - **Implementation / process** — how we validate quality (0008), how we
-  version & release (0013), and how we deploy (0014).
+  version & release (0013), and how we deploy (0014, 0025).

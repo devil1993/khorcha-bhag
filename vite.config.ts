@@ -14,6 +14,10 @@ const pkg = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf-8'),
 ) as { version: string };
 
+// Set only by the PR preview deploy (ADR 0025), e.g. "PR 33". Empty for the
+// real app, local dev and tests.
+const previewLabel = process.env.VITE_PREVIEW_LABEL ?? '';
+
 // https://vitejs.dev/config/
 export default defineConfig({
   // Public base path. Defaults to '/' (custom domains, local dev, e2e). The
@@ -23,6 +27,7 @@ export default defineConfig({
   base: process.env.VITE_BASE || '/',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __PREVIEW_LABEL__: JSON.stringify(previewLabel),
   },
   plugins: [
     react(),
@@ -30,8 +35,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Khorcha-Bhag — Track & Split',
-        short_name: 'Khorcha-Bhag',
+        // Preview builds (ADR 0025) get a distinct name so an installed
+        // preview can't be mistaken for the real app.
+        name: previewLabel
+          ? `Khorcha-Bhag Preview (${previewLabel})`
+          : 'Khorcha-Bhag — Track & Split',
+        short_name: previewLabel ? `KB ${previewLabel}` : 'Khorcha-Bhag',
         description:
           'Offline-first personal finance & expense-splitting. Track your khorcha, split your bhag.',
         theme_color: '#0f766e',
@@ -56,6 +65,10 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         cleanupOutdatedCaches: true,
+        // PR previews are served from <base>preview/pr-N/ on the same site
+        // (ADR 0025). The real app must never answer those navigations with
+        // its own shell; a preview's own worker handles its own paths.
+        navigateFallbackDenylist: previewLabel ? [] : [/\/preview\//],
       },
       devOptions: {
         enabled: false,
