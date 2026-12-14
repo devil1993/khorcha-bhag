@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 # Builds the PWA and publishes it to GitHub Pages on every push to main
 # (and on demand). One-time setup: repo Settings → Pages → "Build and
 # deployment" → Source = "GitHub Actions". See ADR 0014.
+#
+# PR previews (ADR 0025): every open PR from this repo labelled `preview` is
+# also built into <base>preview/pr-<N>/ of the same site. pr-preview.yml
+# re-runs this workflow (on main) when such a PR changes.
 
 on:
   push:
@@ -12,6 +16,7 @@ on:
 # Allow the workflow to publish to Pages via OIDC.
 permissions:
   contents: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -58,6 +63,30 @@ jobs:
         run: pnpm build
         env:
           VITE_BASE: ${{ steps.base.outputs.base }}
+
+      # Same-repo PRs only (never forks): building runs the PR's code with
+      # this job's permissions. Each preview gets its own base path and a
+      # label; its data lives in a separate database (src/data/db.ts).
+      - name: Build PR previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ steps.base.outputs.base }}
+        run: |
+          prs=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == "'"$GITHUB_REPOSITORY"'") | select(any(.labels[]; .name == "preview")) | .number')
+          for n in $prs; do
+            echo "::group::Preview for PR #$n"
+            dir="$RUNNER_TEMP/pr-$n"
+            git fetch --no-tags --depth=1 origin "pull/$n/head:pr-$n"
+            git worktree add "$dir" "pr-$n"
+            ( cd "$dir" \
+              && pnpm install --frozen-lockfile \
+              && VITE_BASE="${BASE}preview/pr-$n/" VITE_PREVIEW_LABEL="PR $n" pnpm build ) \
+              || { echo "::warning::Preview for PR #$n failed to build"; echo "::endgroup::"; continue; }
+            mkdir -p "dist/preview/pr-$n"
+            cp -r "$dir/dist/." "dist/preview/pr-$n/"
+            echo "::endgroup::"
+          done
 
       # GitHub Pages is static: deep links (e.g. /khorcha/expenses) would 404.
       # Serving index.html as 404.html keeps the requested URL so the SPA

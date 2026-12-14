@@ -1,0 +1,51 @@
+name: PR preview
+
+# When a same-repo PR labelled `preview` is opened, updated, labelled,
+# unlabelled or closed, re-run the Pages deploy on main. That workflow builds
+# main plus every open `preview` PR into <base>preview/pr-<N>/ (ADR 0025), so
+# a closed PR's preview disappears on the next deploy.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled, closed]
+
+permissions:
+  actions: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  redeploy:
+    name: Redeploy Pages with previews
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (contains(github.event.pull_request.labels.*.name, 'preview') ||
+       (github.event.action == 'unlabeled' && github.event.label.name == 'preview'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deploy-pages on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Comment the preview link (once)
+        if: github.event.action != 'closed' && github.event.action != 'unlabeled'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo" == *.github.io ]]; then base="/"; else base="/$repo/"; fi
+          url="https://${owner}.github.io${base}preview/pr-${PR}/"
+          marker="<!-- pr-preview-link -->"
+          if ! gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --jq '.[].body' | grep -q "$marker"; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+              -f body="$marker
+          Preview (ready a few minutes after each push, once *Deploy to GitHub Pages* finishes): $url
+
+          It keeps its own test data. To try it with your entries, back up in the real app and restore the file in the preview."
+          fi

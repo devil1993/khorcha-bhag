@@ -11,7 +11,8 @@
     "offlineNote": "Modo sin conexión · los datos no salen de este dispositivo"
   },
   "app": {
-    "somethingWentWrong": "Algo salió mal"
+    "somethingWentWrong": "Algo salió mal",
+    "previewBanner": "Versión de prueba ({{label}}). Usa datos de prueba aparte: tus entradas reales no están aquí."
   },
   "actions": {
     "cancel": "Cancelar",

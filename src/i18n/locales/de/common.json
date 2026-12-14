@@ -11,7 +11,8 @@
     "offlineNote": "Offline-Modus · Daten bleiben auf diesem Gerät"
   },
   "app": {
-    "somethingWentWrong": "Etwas ist schiefgelaufen"
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "previewBanner": "Vorschau-Build ({{label}}). Er nutzt eigene Testdaten: Deine echten Einträge sind hier nicht."
   },
   "actions": {
     "cancel": "Abbrechen",
