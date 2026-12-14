@@ -93,5 +93,27 @@
     "title": "Reset all data?",
     "body": "This permanently deletes all expenses, Bhags, and settlements on this device. Your profile and preferences are kept. This cannot be undone — export a backup first if you might need it.",
     "confirm": "Yes, reset everything"
+  },
+  "safety": {
+    "title": "Keep your data safe",
+    "description": "Your data lives only in this browser on this device. Back it up regularly.",
+    "storage": {
+      "persisted": "Storage is protected: the browser will keep your data.",
+      "not-persisted": "Storage is not protected yet.",
+      "unsupported": "This browser does not say whether it keeps your data.",
+      "hint": "The browser may clear app data when space runs low. Installing the app to your home screen helps.",
+      "denied": "The browser did not agree this time. Install the app to your home screen, use it regularly, and keep backups.",
+      "unsupportedHint": "Keep regular backups to be safe.",
+      "protect": "Ask to keep my data"
+    },
+    "lastBackup": "Last backup: {{date}}",
+    "lastBackupNever": "No backup downloaded on this device yet."
+  },
+  "backupReminder": {
+    "never": "You have not backed up your data yet.",
+    "since": "Your last backup was on {{date}}.",
+    "why": "If this browser loses its data, a backup file is the only way to get it back.",
+    "backUp": "Back up now",
+    "later": "Remind me later"
   }
 }

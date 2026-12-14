@@ -56,6 +56,7 @@ import {
   spendTotalMinor,
 } from '@/core/analytics';
 import { Button, Card, EmptyState } from '@/components/ui';
+import { BackupReminder } from '@/components/BackupReminder';
 import { CategoryIcon } from './categoryIcons';
 import type { BudgetSummary, DateWindow } from '@/core/analytics';
 import type { Category, Expense } from '@/core/types';
@@ -227,6 +228,8 @@ export function DashboardPage() {
     return (
       <div className="mx-auto max-w-5xl px-4 py-8">
         <Header range={range} onRange={setRange} />
+
+      <BackupReminder />
         <EmptyState
           icon={<Wallet size={36} />}
           title={t('dashboard.empty.title')}

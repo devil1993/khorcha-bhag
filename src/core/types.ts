@@ -212,6 +212,13 @@ export interface Settings {
    * what remains. Absent = not set; the dashboard is unchanged. See ADR 0023.
    */
   openingBalance?: OpeningBalance;
+  /**
+   * When the user last downloaded a full backup. Drives the backup reminder
+   * (ADR 0024). Absent = never backed up on this device.
+   */
+  lastBackupAt?: EpochMs;
+  /** The backup reminder is hidden until this time ("Remind me later"). */
+  backupReminderSnoozedUntil?: EpochMs;
   onboardedAt?: EpochMs;
 }
 

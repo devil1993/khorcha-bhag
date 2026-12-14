@@ -14,6 +14,7 @@ import { BhagDetailPage } from '@/features/bhag/BhagDetailPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { GuidePage } from '@/features/settings/GuidePage';
 import { Wallet } from 'lucide-react';
+import { requestPersistentStorage } from '@/lib/storage';
 
 function Splash() {
   return (
@@ -34,11 +35,20 @@ export function App() {
   const bootstrap = useAppStore((s) => s.bootstrap);
   const ready = useAppStore((s) => s.ready);
   const language = useAppStore((s) => s.settings.language);
+  const hasEntries = useAppStore(
+    (s) => s.expenses.length > 0 || s.groupExpenses.length > 0,
+  );
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     bootstrap(provider).catch((e) => setError(String(e)));
   }, [bootstrap, provider]);
+
+  // Ask the browser to keep our IndexedDB data once there is something worth
+  // keeping (ADR 0024). Waiting for data avoids a Firefox prompt on first visit.
+  useEffect(() => {
+    if (ready && hasEntries) void requestPersistentStorage();
+  }, [ready, hasEntries]);
 
   // The browser supplies the first guess; once a preference is loaded (or the
   // user changes it in Settings) it becomes authoritative. See ADR 0012.
