@@ -219,6 +219,11 @@ export interface Settings {
   lastBackupAt?: EpochMs;
   /** The backup reminder is hidden until this time ("Remind me later"). */
   backupReminderSnoozedUntil?: EpochMs;
+  /**
+   * On-device AI models the user chose to download for Ask (ADR 0026), so
+   * they start again from the browser cache next time. Absent = none.
+   */
+  askModels?: ('embedder' | 'llm')[];
   onboardedAt?: EpochMs;
 }
 

@@ -5,6 +5,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard,
+  MessageCircleQuestion,
   ReceiptText,
   Tags,
   Users,
@@ -28,6 +29,7 @@ interface NavItem {
 
 const NAV: Omit<NavItem, 'label'>[] = [
   { to: '/khorcha', labelKey: 'nav.dashboard', icon: <LayoutDashboard size={20} />, end: true },
+  { to: '/khorcha/ask', labelKey: 'nav.ask', icon: <MessageCircleQuestion size={20} /> },
   { to: '/khorcha/expenses', labelKey: 'nav.expenses', icon: <ReceiptText size={20} /> },
   { to: '/khorcha/categories', labelKey: 'nav.categories', icon: <Tags size={20} /> },
   { to: '/bhag', labelKey: 'nav.bhags', icon: <Users size={20} /> },
