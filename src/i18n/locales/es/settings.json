@@ -93,5 +93,27 @@
     "title": "¿Restablecer todos los datos?",
     "body": "Esto elimina de forma permanente todos los gastos, Bhags y saldos de este dispositivo. Tu perfil y preferencias se conservan. No se puede deshacer — exporta una copia primero por si la necesitas.",
     "confirm": "Sí, restablecer todo"
+  },
+  "safety": {
+    "title": "Mantén tus datos a salvo",
+    "description": "Tus datos solo están en este navegador, en este dispositivo. Haz copias de seguridad con frecuencia.",
+    "storage": {
+      "persisted": "Almacenamiento protegido: el navegador conservará tus datos.",
+      "not-persisted": "El almacenamiento aún no está protegido.",
+      "unsupported": "Este navegador no indica si conserva tus datos.",
+      "hint": "El navegador puede borrar los datos de la app si falta espacio. Instalar la app en la pantalla de inicio ayuda.",
+      "denied": "El navegador no aceptó esta vez. Instala la app en la pantalla de inicio, úsala con frecuencia y haz copias de seguridad.",
+      "unsupportedHint": "Haz copias de seguridad con frecuencia por si acaso.",
+      "protect": "Pedir que conserve mis datos"
+    },
+    "lastBackup": "Última copia: {{date}}",
+    "lastBackupNever": "Aún no se ha descargado ninguna copia en este dispositivo."
+  },
+  "backupReminder": {
+    "never": "Aún no has hecho una copia de seguridad.",
+    "since": "Tu última copia fue el {{date}}.",
+    "why": "Si este navegador pierde sus datos, solo un archivo de copia puede recuperarlos.",
+    "backUp": "Hacer copia ahora",
+    "later": "Recordar más tarde"
   }
 }

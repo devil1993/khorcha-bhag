@@ -93,5 +93,27 @@
     "title": "Alle Daten zurücksetzen?",
     "body": "Dies löscht dauerhaft alle Ausgaben, Bhags und Ausgleiche auf diesem Gerät. Dein Profil und deine Einstellungen bleiben erhalten. Dies kann nicht rückgängig gemacht werden — exportiere zuerst eine Sicherung, falls du sie brauchst.",
     "confirm": "Ja, alles zurücksetzen"
+  },
+  "safety": {
+    "title": "Deine Daten sichern",
+    "description": "Deine Daten liegen nur in diesem Browser auf diesem Gerät. Sichere sie regelmäßig.",
+    "storage": {
+      "persisted": "Speicher ist geschützt: Der Browser behält deine Daten.",
+      "not-persisted": "Speicher ist noch nicht geschützt.",
+      "unsupported": "Dieser Browser gibt nicht an, ob er deine Daten behält.",
+      "hint": "Der Browser kann App-Daten löschen, wenn der Platz knapp wird. Die App auf dem Startbildschirm zu installieren hilft.",
+      "denied": "Der Browser hat diesmal nicht zugestimmt. Installiere die App auf dem Startbildschirm, nutze sie regelmäßig und erstelle Sicherungen.",
+      "unsupportedHint": "Erstelle zur Sicherheit regelmäßig Sicherungen.",
+      "protect": "Daten behalten lassen"
+    },
+    "lastBackup": "Letzte Sicherung: {{date}}",
+    "lastBackupNever": "Auf diesem Gerät wurde noch keine Sicherung heruntergeladen."
+  },
+  "backupReminder": {
+    "never": "Du hast deine Daten noch nicht gesichert.",
+    "since": "Deine letzte Sicherung war am {{date}}.",
+    "why": "Wenn dieser Browser seine Daten verliert, holt nur eine Sicherungsdatei sie zurück.",
+    "backUp": "Jetzt sichern",
+    "later": "Später erinnern"
   }
 }

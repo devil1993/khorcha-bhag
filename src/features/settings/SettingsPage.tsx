@@ -29,6 +29,8 @@ import { toCsv, toJson } from '@/core/export';
 import { toMajor, toMinor } from '@/core/money';
 import { format } from 'date-fns';
 import { downloadFile, dateStamp } from '@/lib/download';
+import { downloadFullBackup } from '@/lib/backup';
+import { DataSafetyCard } from './DataSafetyCard';
 import i18n from '@/i18n/config';
 import { SUPPORTED_LANGUAGES, normalizeLanguage } from '@/i18n/resources';
 import { AboutModal } from '@/components/AboutModal';
@@ -170,12 +172,8 @@ export function SettingsPage() {
 
   async function handleBackupJson() {
     try {
-      const backup = await provider.exportAll();
-      downloadFile(
-        `khorcha-bhag-backup-${dateStamp()}.json`,
-        toJson(backup),
-        JSON_MIME,
-      );
+      await downloadFullBackup(provider);
+      await updateSettings({ lastBackupAt: Date.now() });
       notify('success', t('export.backupDownloaded'));
     } catch {
       notify('error', t('export.backupError'));
@@ -373,6 +371,9 @@ export function SettingsPage() {
         onSave={(amount, date) => void handleOpeningBalanceSave(amount, date)}
         onClear={() => void handleOpeningBalanceClear()}
       />
+
+      {/* Keep your data safe (ADR 0024) */}
+      <DataSafetyCard />
 
       {/* Export data */}
       <Card className="space-y-4">
