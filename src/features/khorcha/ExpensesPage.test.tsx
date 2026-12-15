@@ -130,6 +130,77 @@ describe('ExpensesPage', () => {
     expect(screen.getByText(/nothing in this category/i)).toBeInTheDocument();
   });
 
+  it('keeps filter & sort collapsed by default', () => {
+    setup({ expenses: [expense('food', 100, { note: 'Snack' })] });
+    const toggle = screen.getByRole('button', { name: /filter & sort/i });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByLabelText(/description contains/i)).not.toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByLabelText(/description contains/i)).toBeInTheDocument();
+  });
+
+  it('filters by amount range and description, and resets', () => {
+    setup({
+      expenses: [
+        expense('food', 5_000, { note: 'Tea' }),
+        expense('food', 50_000, { note: 'Cricket turf' }),
+        expense('food', 200_000, { note: 'Cricket bat' }),
+      ],
+    });
+    fireEvent.click(screen.getByRole('button', { name: /filter & sort/i }));
+
+    fireEvent.change(screen.getByLabelText(/amount at least/i), { target: { value: '100' } });
+    expect(screen.queryByText('Tea')).not.toBeInTheDocument();
+    expect(screen.getByText('Cricket turf')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/amount at most/i), { target: { value: '1000' } });
+    expect(screen.queryByText('Cricket bat')).not.toBeInTheDocument();
+    expect(screen.getByText('1 entry')).toBeInTheDocument();
+    expect(screen.getByLabelText('2 options in use')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/description contains/i), { target: { value: 'tea' } });
+    expect(screen.getByText(/nothing matches these filters/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^reset$/i }));
+    expect(screen.getByText('Tea')).toBeInTheDocument();
+    expect(screen.getByText('Cricket bat')).toBeInTheDocument();
+    expect(screen.getByText('3 entries')).toBeInTheDocument();
+  });
+
+  it('sorts by amount as a flat list and by date oldest first', () => {
+    setup({
+      expenses: [
+        expense('food', 5_000, { note: 'Tea', date: at('2026-11-09T12:00:00') }),
+        expense('food', 90_000, { note: 'Shoes', date: at('2026-11-08T12:00:00') }),
+        expense('food', 30_000, { note: 'Dinner', date: at('2026-11-10T12:00:00') }),
+      ],
+    });
+    const notes = () =>
+      ['Tea', 'Shoes', 'Dinner'].sort(
+        (a, b) =>
+          screen.getByText(a).compareDocumentPosition(screen.getByText(b)) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+            ? -1
+            : 1,
+      );
+    expect(notes()).toEqual(['Dinner', 'Tea', 'Shoes']);
+
+    fireEvent.click(screen.getByRole('button', { name: /filter & sort/i }));
+    fireEvent.change(screen.getByLabelText(/sort by/i), { target: { value: 'amount' } });
+    expect(notes()).toEqual(['Shoes', 'Dinner', 'Tea']);
+    // Flat list: no day headings, each row carries its date.
+    expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
+    expect(screen.getByText('8 Nov 2026')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /highest first/i }));
+    expect(notes()).toEqual(['Tea', 'Dinner', 'Shoes']);
+
+    fireEvent.change(screen.getByLabelText(/sort by/i), { target: { value: 'date' } });
+    expect(notes()).toEqual(['Shoes', 'Tea', 'Dinner']);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(3);
+  });
+
   it('adds an expense as positive minor units at local midnight', async () => {
     const { addExpense } = setup();
     const dialog = openAdd();

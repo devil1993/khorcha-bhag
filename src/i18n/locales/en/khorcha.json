@@ -93,7 +93,8 @@
       "titleAll": "No expenses yet",
       "titleFiltered": "Nothing in this category",
       "descriptionNoCategories": "Add a category first, then start logging expenses.",
-      "descriptionHasCategories": "Tap \"Add expense\" to log your first spend."
+      "descriptionHasCategories": "Tap \"Add expense\" to log your first spend.",
+      "titleRefined": "Nothing matches these filters"
     },
     "row": {
       "editAria": "Edit expense",
@@ -116,6 +117,39 @@
       "modalTitle": "Delete expense?",
       "bodyPrefix": "This will permanently remove",
       "bodySuffix": "This can't be undone."
+    },
+    "refine": {
+      "toggle": "Filter & sort",
+      "activeAria_one": "{{count}} option in use",
+      "activeAria_other": "{{count}} options in use",
+      "searchLabel": "Description contains",
+      "searchPlaceholder": "e.g. cricket",
+      "minLabel": "Amount at least",
+      "maxLabel": "Amount at most",
+      "anyAmount": "Any",
+      "sortLabel": "Sort by",
+      "sortBy": {
+        "date": "Date",
+        "amount": "Amount",
+        "description": "Description"
+      },
+      "order": {
+        "date": {
+          "desc": "Newest first",
+          "asc": "Oldest first"
+        },
+        "amount": {
+          "desc": "Highest first",
+          "asc": "Lowest first"
+        },
+        "description": {
+          "asc": "A to Z",
+          "desc": "Z to A"
+        }
+      },
+      "resultCount_one": "{{count}} entry",
+      "resultCount_other": "{{count}} entries",
+      "reset": "Reset"
     }
   },
   "paycheck": {

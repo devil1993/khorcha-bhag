@@ -93,7 +93,8 @@
       "titleAll": "Aún sin gastos",
       "titleFiltered": "Nada en esta categoría",
       "descriptionNoCategories": "Añade una categoría primero y luego empieza a registrar gastos.",
-      "descriptionHasCategories": "Toca «Añadir gasto» para registrar tu primer gasto."
+      "descriptionHasCategories": "Toca «Añadir gasto» para registrar tu primer gasto.",
+      "titleRefined": "Nada coincide con estos filtros"
     },
     "row": {
       "editAria": "Editar gasto",
@@ -116,6 +117,39 @@
       "modalTitle": "¿Eliminar gasto?",
       "bodyPrefix": "Esto eliminará de forma permanente",
       "bodySuffix": "Esta acción no se puede deshacer."
+    },
+    "refine": {
+      "toggle": "Filtrar y ordenar",
+      "activeAria_one": "{{count}} opción activa",
+      "activeAria_other": "{{count}} opciones activas",
+      "searchLabel": "La descripción contiene",
+      "searchPlaceholder": "p. ej. críquet",
+      "minLabel": "Importe mínimo",
+      "maxLabel": "Importe máximo",
+      "anyAmount": "Cualquiera",
+      "sortLabel": "Ordenar por",
+      "sortBy": {
+        "date": "Fecha",
+        "amount": "Importe",
+        "description": "Descripción"
+      },
+      "order": {
+        "date": {
+          "desc": "Más recientes primero",
+          "asc": "Más antiguos primero"
+        },
+        "amount": {
+          "desc": "Mayor primero",
+          "asc": "Menor primero"
+        },
+        "description": {
+          "asc": "De la A a la Z",
+          "desc": "De la Z a la A"
+        }
+      },
+      "resultCount_one": "{{count}} movimiento",
+      "resultCount_other": "{{count}} movimientos",
+      "reset": "Restablecer"
     }
   },
   "paycheck": {
