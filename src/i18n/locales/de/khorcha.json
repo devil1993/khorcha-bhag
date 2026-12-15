@@ -93,7 +93,8 @@
       "titleAll": "Noch keine Ausgaben",
       "titleFiltered": "Nichts in dieser Kategorie",
       "descriptionNoCategories": "Füge zuerst eine Kategorie hinzu und erfasse dann deine Ausgaben.",
-      "descriptionHasCategories": "Tippe auf «Ausgabe hinzufügen», um deine erste Ausgabe zu erfassen."
+      "descriptionHasCategories": "Tippe auf «Ausgabe hinzufügen», um deine erste Ausgabe zu erfassen.",
+      "titleRefined": "Nichts passt zu diesen Filtern"
     },
     "row": {
       "editAria": "Ausgabe bearbeiten",
@@ -116,6 +117,39 @@
       "modalTitle": "Ausgabe löschen?",
       "bodyPrefix": "Dadurch wird dauerhaft entfernt:",
       "bodySuffix": "Dies kann nicht rückgängig gemacht werden."
+    },
+    "refine": {
+      "toggle": "Filtern & sortieren",
+      "activeAria_one": "{{count}} Option aktiv",
+      "activeAria_other": "{{count}} Optionen aktiv",
+      "searchLabel": "Beschreibung enthält",
+      "searchPlaceholder": "z. B. Cricket",
+      "minLabel": "Betrag mindestens",
+      "maxLabel": "Betrag höchstens",
+      "anyAmount": "Beliebig",
+      "sortLabel": "Sortieren nach",
+      "sortBy": {
+        "date": "Datum",
+        "amount": "Betrag",
+        "description": "Beschreibung"
+      },
+      "order": {
+        "date": {
+          "desc": "Neueste zuerst",
+          "asc": "Älteste zuerst"
+        },
+        "amount": {
+          "desc": "Höchste zuerst",
+          "asc": "Niedrigste zuerst"
+        },
+        "description": {
+          "asc": "A bis Z",
+          "desc": "Z bis A"
+        }
+      },
+      "resultCount_one": "{{count}} Eintrag",
+      "resultCount_other": "{{count}} Einträge",
+      "reset": "Zurücksetzen"
     }
   },
   "paycheck": {

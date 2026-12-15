@@ -6,14 +6,31 @@
  * boundary here via {@link toMinor} / {@link toMajor}; everything stored is
  * integer minor units.
  */
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { format } from 'date-fns';
-import { Banknote, Pencil, Plus, Trash2 } from 'lucide-react';
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Banknote,
+  ChevronDown,
+  ChevronUp,
+  Pencil,
+  Plus,
+  SlidersHorizontal,
+  Trash2,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { clsx } from 'clsx';
 import { useAppStore } from '@/app/store';
 import { categoryKind, isIncome } from '@/core/analytics';
 import { formatMoney, toMajor, toMinor } from '@/core/money';
+import {
+  DEFAULT_EXPENSE_QUERY,
+  activeQueryCount,
+  hasQueryFilters,
+  queryExpenses,
+} from '@/core/expenseQuery';
+import type { ExpenseQuery, ExpenseSortKey } from '@/core/expenseQuery';
 import {
   Button,
   Card,
@@ -96,6 +113,16 @@ interface DraftState {
   date: string;
 }
 
+/** Parse an optional amount bound typed in major units; blank/invalid = none. */
+function boundFromInput(value: string): number | null {
+  if (value.trim() === '') return null;
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return null;
+  return toMinor(n);
+}
+
+const SORT_KEYS: readonly ExpenseSortKey[] = ['date', 'amount', 'description'];
+
 function emptyDraft(
   defaultCategoryId: string,
   direction: TransactionDirection = 'expense',
@@ -110,7 +137,7 @@ function emptyDraft(
 }
 
 export function ExpensesPage() {
-  const { t } = useTranslation('khorcha');
+  const { t, i18n } = useTranslation('khorcha');
 
   const expenses = useAppStore((s) => s.expenses);
   const categories = useAppStore((s) => s.categories);
@@ -129,6 +156,34 @@ export function ExpensesPage() {
   const [error, setError] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Expense | null>(null);
   const [paycheckOpen, setPaycheckOpen] = useState(false);
+  // "Filter & sort" panel: collapsed by default; empty = the default list.
+  const [refineOpen, setRefineOpen] = useState(false);
+  const [minInput, setMinInput] = useState('');
+  const [maxInput, setMaxInput] = useState('');
+  const [textInput, setTextInput] = useState('');
+  const [sortKey, setSortKey] = useState<ExpenseSortKey>(
+    DEFAULT_EXPENSE_QUERY.sortKey,
+  );
+  const [sortDirection, setSortDirection] = useState(
+    DEFAULT_EXPENSE_QUERY.sortDirection,
+  );
+
+  const query: ExpenseQuery = {
+    minMinor: boundFromInput(minInput),
+    maxMinor: boundFromInput(maxInput),
+    text: textInput,
+    sortKey,
+    sortDirection,
+  };
+  const activeCount = activeQueryCount(query);
+
+  function resetRefine() {
+    setMinInput('');
+    setMaxInput('');
+    setTextInput('');
+    setSortKey(DEFAULT_EXPENSE_QUERY.sortKey);
+    setSortDirection(DEFAULT_EXPENSE_QUERY.sortDirection);
+  }
 
   const catById = useMemo(
     () => new Map(categories.map((c) => [c.id, c])),
@@ -138,24 +193,124 @@ export function ExpensesPage() {
   const kindOf = (categoryId: string): CategoryKind =>
     categoryKind(catById.get(categoryId));
 
-  // Filter by flow (category kind) and category, then bucket by calendar day,
-  // newest day first.
-  const grouped = useMemo(() => {
+  // The text a row shows as its description: the note, else the category.
+  const describe = useCallback(
+    (e: Expense): string =>
+      e.note || catById.get(e.categoryId)?.name || t('expenses.row.fallback'),
+    [catById, t],
+  );
+
+  // Filter by flow (category kind), category and the panel's refinements, then
+  // sort. A date sort keeps the day groups (newest or oldest day first); amount
+  // and description sorts read as one flat list, each row showing its date.
+  const { minMinor, maxMinor } = query;
+  const listed = useMemo(() => {
     const filtered = expenses.filter(
       (e) =>
         (filter === 'all' || e.categoryId === filter) &&
         (flow === 'all' || categoryKind(catById.get(e.categoryId)) === flow),
     );
-    const sorted = [...filtered].sort((a, b) => b.date - a.date);
+    return queryExpenses(
+      filtered,
+      { minMinor, maxMinor, text: textInput, sortKey, sortDirection },
+      describe,
+      i18n.language,
+    );
+  }, [
+    expenses,
+    filter,
+    flow,
+    catById,
+    minMinor,
+    maxMinor,
+    textInput,
+    sortKey,
+    sortDirection,
+    describe,
+    i18n.language,
+  ]);
+
+  const groupByDay = sortKey === 'date';
+  const grouped = useMemo(() => {
     const buckets = new Map<string, Expense[]>();
-    for (const e of sorted) {
+    for (const e of listed) {
       const key = toDateInput(e.date);
       const list = buckets.get(key);
       if (list) list.push(e);
       else buckets.set(key, [e]);
     }
     return [...buckets.entries()];
-  }, [expenses, filter, flow, catById]);
+  }, [listed]);
+
+  function renderRow(e: Expense, showDate: boolean) {
+    const cat = catById.get(e.categoryId);
+    const income = isIncome(e);
+    return (
+      <div
+        key={e.id}
+        className="flex items-center gap-3 px-4 py-3"
+      >
+        <span
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          style={{
+            backgroundColor: `${cat?.color ?? '#94a3b8'}1a`,
+          }}
+        >
+          <CategoryIcon
+            name={cat?.icon ?? 'tag'}
+            color={cat?.color ?? '#94a3b8'}
+            size={20}
+          />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-ink">
+            {describe(e)}
+          </p>
+          <span
+            className="chip mt-0.5"
+            style={{
+              backgroundColor: `${cat?.color ?? '#94a3b8'}1a`,
+              color: cat?.color ?? '#64748b',
+            }}
+          >
+            {cat?.name ?? t('expenses.row.uncategorised')}
+          </span>
+          {showDate && (
+            <span className="mt-0.5 block text-xs text-ink/50">
+              {format(new Date(e.date), 'd MMM yyyy')}
+            </span>
+          )}
+        </div>
+        <span
+          className={clsx(
+            'shrink-0 text-sm font-semibold tabular-nums',
+            income ? 'text-brand-700' : 'text-ink',
+          )}
+        >
+          {income ? '+ ' : ''}
+          {formatMoney(e.amountMinor, currency)}
+        </span>
+        <div className="flex shrink-0 items-center">
+          <button
+            type="button"
+            aria-label={t('expenses.row.editAria')}
+            className="rounded-full p-1.5 text-ink/50 hover:bg-black/5"
+            onClick={() => openEdit(e)}
+          >
+            <Pencil size={16} />
+          </button>
+          <button
+            type="button"
+            aria-label={t('expenses.row.deleteAria')}
+            className="rounded-full p-1.5 text-terracotta-500 hover:bg-terracotta-400/10"
+            onClick={() => setPendingDelete(e)}
+          >
+            <Trash2 size={16} />
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   function openAdd() {
     const firstId = categories[0]?.id ?? '';
@@ -286,12 +441,127 @@ export function ExpensesPage() {
         </div>
       </div>
 
-      {grouped.length === 0 ? (
+      {/* Filter & sort panel: collapsed by default so the list looks as it
+          always has until someone asks for more. */}
+      <div className="card p-0">
+        <button
+          type="button"
+          aria-expanded={refineOpen}
+          aria-controls="expenses-refine"
+          onClick={() => setRefineOpen((o) => !o)}
+          className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-ink"
+        >
+          <SlidersHorizontal size={16} className="text-ink/60" />
+          <span className="flex-1">{t('expenses.refine.toggle')}</span>
+          {activeCount > 0 && (
+            <span
+              className="chip bg-brand-600/10 text-brand-700"
+              aria-label={t('expenses.refine.activeAria', { count: activeCount })}
+            >
+              {activeCount}
+            </span>
+          )}
+          {refineOpen ? (
+            <ChevronUp size={16} className="text-ink/50" />
+          ) : (
+            <ChevronDown size={16} className="text-ink/50" />
+          )}
+        </button>
+        {refineOpen && (
+          <div
+            id="expenses-refine"
+            className="space-y-4 border-t border-black/5 px-4 pb-4 pt-3"
+          >
+            <Field label={t('expenses.refine.searchLabel')} htmlFor="refine-text">
+              <TextInput
+                id="refine-text"
+                type="search"
+                placeholder={t('expenses.refine.searchPlaceholder')}
+                value={textInput}
+                onChange={(e) => setTextInput(e.target.value)}
+              />
+            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label={t('expenses.refine.minLabel')} htmlFor="refine-min">
+                <TextInput
+                  id="refine-min"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="0.01"
+                  placeholder={t('expenses.refine.anyAmount')}
+                  value={minInput}
+                  onChange={(e) => setMinInput(e.target.value)}
+                />
+              </Field>
+              <Field label={t('expenses.refine.maxLabel')} htmlFor="refine-max">
+                <TextInput
+                  id="refine-max"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="0.01"
+                  placeholder={t('expenses.refine.anyAmount')}
+                  value={maxInput}
+                  onChange={(e) => setMaxInput(e.target.value)}
+                />
+              </Field>
+            </div>
+            <Field label={t('expenses.refine.sortLabel')} htmlFor="refine-sort">
+              <div className="flex gap-2">
+                <Select
+                  id="refine-sort"
+                  value={sortKey}
+                  onChange={(e) => setSortKey(e.target.value as ExpenseSortKey)}
+                >
+                  {SORT_KEYS.map((k) => (
+                    <option key={k} value={k}>
+                      {t(`expenses.refine.sortBy.${k}`)}
+                    </option>
+                  ))}
+                </Select>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'))
+                  }
+                  className="btn-secondary shrink-0 px-3 py-2 text-xs"
+                >
+                  {sortDirection === 'asc' ? (
+                    <ArrowUpNarrowWide size={16} />
+                  ) : (
+                    <ArrowDownWideNarrow size={16} />
+                  )}
+                  {t(`expenses.refine.order.${sortKey}.${sortDirection}`)}
+                </button>
+              </div>
+            </Field>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs text-ink/60" aria-live="polite">
+                {t('expenses.refine.resultCount', { count: listed.length })}
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                className="px-3 py-1.5 text-xs"
+                onClick={resetRefine}
+                disabled={activeCount === 0}
+              >
+                {t('expenses.refine.reset')}
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {listed.length === 0 ? (
         <EmptyState
           title={
-            filter === 'all'
-              ? t('expenses.empty.titleAll')
-              : t('expenses.empty.titleFiltered')
+            filter !== 'all'
+              ? t('expenses.empty.titleFiltered')
+              : hasQueryFilters(query)
+                ? t('expenses.empty.titleRefined')
+                : t('expenses.empty.titleAll')
           }
           description={
             categories.length === 0
@@ -306,6 +576,10 @@ export function ExpensesPage() {
             ) : undefined
           }
         />
+      ) : !groupByDay ? (
+        <Card className="divide-y divide-black/5 p-0">
+          {listed.map((e) => renderRow(e, true))}
+        </Card>
       ) : (
         <div className="space-y-5">
           {grouped.map(([day, items]) => (
@@ -314,70 +588,7 @@ export function ExpensesPage() {
                 {format(new Date(`${day}T00:00:00`), 'EEEE, d MMM yyyy')}
               </h2>
               <Card className="divide-y divide-black/5 p-0">
-                {items.map((e) => {
-                  const cat = catById.get(e.categoryId);
-                  const income = isIncome(e);
-                  return (
-                    <div
-                      key={e.id}
-                      className="flex items-center gap-3 px-4 py-3"
-                    >
-                      <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                        style={{
-                          backgroundColor: `${cat?.color ?? '#94a3b8'}1a`,
-                        }}
-                      >
-                        <CategoryIcon
-                          name={cat?.icon ?? 'tag'}
-                          color={cat?.color ?? '#94a3b8'}
-                          size={20}
-                        />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-ink">
-                          {e.note || cat?.name || t('expenses.row.fallback')}
-                        </p>
-                        <span
-                          className="chip mt-0.5"
-                          style={{
-                            backgroundColor: `${cat?.color ?? '#94a3b8'}1a`,
-                            color: cat?.color ?? '#64748b',
-                          }}
-                        >
-                          {cat?.name ?? t('expenses.row.uncategorised')}
-                        </span>
-                      </div>
-                      <span
-                        className={clsx(
-                          'shrink-0 text-sm font-semibold tabular-nums',
-                          income ? 'text-brand-700' : 'text-ink',
-                        )}
-                      >
-                        {income ? '+ ' : ''}
-                        {formatMoney(e.amountMinor, currency)}
-                      </span>
-                      <div className="flex shrink-0 items-center">
-                        <button
-                          type="button"
-                          aria-label={t('expenses.row.editAria')}
-                          className="rounded-full p-1.5 text-ink/50 hover:bg-black/5"
-                          onClick={() => openEdit(e)}
-                        >
-                          <Pencil size={16} />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={t('expenses.row.deleteAria')}
-                          className="rounded-full p-1.5 text-terracotta-500 hover:bg-terracotta-400/10"
-                          onClick={() => setPendingDelete(e)}
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                {items.map((e) => renderRow(e, false))}
               </Card>
             </section>
           ))}
