@@ -1,0 +1,70 @@
+{
+  "title": "Ask",
+  "subtitle": "Ask about your money in plain words. Answers are worked out on this phone from your own entries.",
+  "models": {
+    "title": "On-device AI",
+    "description": "Download once, then it works offline. Nothing you type or log leaves this device.",
+    "embedder": {
+      "name": "Understand descriptions",
+      "purpose": "Finds entries by meaning, e.g. cricket → new bat, box cricket."
+    },
+    "llm": {
+      "name": "Understand questions",
+      "purpose": "Reads your question. Without it, simple keywords are used."
+    },
+    "download": "Download (about {{mb}} MB)",
+    "downloading": "Downloading… {{pct}}%",
+    "starting": "Starting…",
+    "ready": "Ready",
+    "error": "Could not load. Check your connection and try again."
+  },
+  "input": {
+    "label": "Your question",
+    "placeholder": "How much did I spend on cricket last week?",
+    "ask": "Ask"
+  },
+  "examples": [
+    "How much did I spend on cricket last week?",
+    "How much did I invest in stocks last month?",
+    "Dividends earned last quarter?"
+  ],
+  "thinking": "Thinking…",
+  "failed": "Something went wrong answering that. Please try again.",
+  "headline": {
+    "spend": "Spent on {{about}}",
+    "earning": "Earned from {{about}}",
+    "investment": "Invested in {{about}}",
+    "tax": "Tax on {{about}}",
+    "everything": "everything"
+  },
+  "period_one": "{{start}} – {{end}} · {{count}} entry",
+  "period_other": "{{start}} – {{end}} · {{count}} entries",
+  "also": {
+    "spend": "Also spent: {{amount}}",
+    "earning": "Also earned: {{amount}}",
+    "investment": "Also invested: {{amount}}",
+    "tax": "Also tax: {{amount}}",
+    "withdrawn": "Taken out of investments: {{amount}}"
+  },
+  "flow": {
+    "spend": "spending",
+    "earning": "earnings",
+    "investment": "investments",
+    "tax": "tax",
+    "any": "any money"
+  },
+  "understood": "Read as {{flow}} about “{{about}}” ({{readBy}}; {{matchedBy}}).",
+  "readBy": {
+    "model": "question read by the AI model",
+    "rules": "question read by keywords"
+  },
+  "matchedBy": {
+    "meaning": "entries matched by meaning",
+    "words": "entries matched by exact words"
+  },
+  "loose": "Include looser matches",
+  "noMatches": "No entries matched. Try other words, a longer period, or looser matches.",
+  "similarity": "{{pct}}% match",
+  "more_one": "And {{count}} more entry",
+  "more_other": "And {{count}} more entries"
+}

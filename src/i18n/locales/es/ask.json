@@ -1,0 +1,70 @@
+{
+  "title": "Preguntar",
+  "subtitle": "Pregunta por tu dinero con tus propias palabras. Las respuestas se calculan en este teléfono con tus entradas.",
+  "models": {
+    "title": "IA en el dispositivo",
+    "description": "Se descarga una vez y luego funciona sin conexión. Nada de lo que escribes o registras sale de este dispositivo.",
+    "embedder": {
+      "name": "Entender descripciones",
+      "purpose": "Encuentra entradas por significado, p. ej. críquet → bate nuevo, box cricket."
+    },
+    "llm": {
+      "name": "Entender preguntas",
+      "purpose": "Lee tu pregunta. Sin él, se usan palabras clave sencillas."
+    },
+    "download": "Descargar (unos {{mb}} MB)",
+    "downloading": "Descargando… {{pct}} %",
+    "starting": "Iniciando…",
+    "ready": "Listo",
+    "error": "No se pudo cargar. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "input": {
+    "label": "Tu pregunta",
+    "placeholder": "¿Cuánto gasté en críquet la semana pasada?",
+    "ask": "Preguntar"
+  },
+  "examples": [
+    "¿Cuánto gasté en críquet la semana pasada?",
+    "¿Cuánto invertí en acciones el mes pasado?",
+    "¿Dividendos del último trimestre?"
+  ],
+  "thinking": "Pensando…",
+  "failed": "Algo salió mal al responder. Inténtalo de nuevo.",
+  "headline": {
+    "spend": "Gastado en {{about}}",
+    "earning": "Ganado con {{about}}",
+    "investment": "Invertido en {{about}}",
+    "tax": "Impuestos de {{about}}",
+    "everything": "todo"
+  },
+  "period_one": "{{start}} – {{end}} · {{count}} entrada",
+  "period_other": "{{start}} – {{end}} · {{count}} entradas",
+  "also": {
+    "spend": "También gastado: {{amount}}",
+    "earning": "También ganado: {{amount}}",
+    "investment": "También invertido: {{amount}}",
+    "tax": "También impuestos: {{amount}}",
+    "withdrawn": "Retirado de inversiones: {{amount}}"
+  },
+  "flow": {
+    "spend": "gastos",
+    "earning": "ingresos",
+    "investment": "inversiones",
+    "tax": "impuestos",
+    "any": "cualquier dinero"
+  },
+  "understood": "Entendido como {{flow}} sobre «{{about}}» ({{readBy}}; {{matchedBy}}).",
+  "readBy": {
+    "model": "pregunta leída por el modelo de IA",
+    "rules": "pregunta leída por palabras clave"
+  },
+  "matchedBy": {
+    "meaning": "entradas encontradas por significado",
+    "words": "entradas encontradas por palabras exactas"
+  },
+  "loose": "Incluir coincidencias más amplias",
+  "noMatches": "Ninguna entrada coincide. Prueba otras palabras, un periodo más largo o coincidencias más amplias.",
+  "similarity": "{{pct}} % de coincidencia",
+  "more_one": "Y {{count}} entrada más",
+  "more_other": "Y {{count}} entradas más"
+}

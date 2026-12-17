@@ -5,7 +5,8 @@
     "expenses": "Ausgaben",
     "categories": "Kategorien",
     "bhags": "Bhags",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "ask": "Fragen"
   },
   "shell": {
     "offlineNote": "Offline-Modus · Daten bleiben auf diesem Gerät"

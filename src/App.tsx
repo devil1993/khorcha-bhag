@@ -13,6 +13,7 @@ import { BhagListPage } from '@/features/bhag/BhagListPage';
 import { BhagDetailPage } from '@/features/bhag/BhagDetailPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { GuidePage } from '@/features/settings/GuidePage';
+import { AskPage } from '@/features/ask/AskPage';
 import { Wallet } from 'lucide-react';
 import { requestPersistentStorage } from '@/lib/storage';
 import { PREVIEW_LABEL } from '@/lib/appInfo';
@@ -90,6 +91,7 @@ export function App() {
           <Route path="/khorcha" element={<DashboardPage />} />
           <Route path="/khorcha/expenses" element={<ExpensesPage />} />
           <Route path="/khorcha/categories" element={<CategoriesPage />} />
+          <Route path="/khorcha/ask" element={<AskPage />} />
           <Route path="/bhag" element={<BhagListPage />} />
           <Route path="/bhag/:bhagId" element={<BhagDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />

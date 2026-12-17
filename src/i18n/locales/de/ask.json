@@ -1,0 +1,70 @@
+{
+  "title": "Fragen",
+  "subtitle": "Frag in einfachen Worten nach deinem Geld. Die Antworten werden auf diesem Handy aus deinen eigenen Einträgen berechnet.",
+  "models": {
+    "title": "KI auf dem Gerät",
+    "description": "Einmal herunterladen, danach funktioniert es offline. Nichts, was du eingibst oder erfasst, verlässt dieses Gerät.",
+    "embedder": {
+      "name": "Beschreibungen verstehen",
+      "purpose": "Findet Einträge nach Bedeutung, z. B. Cricket → neuer Schläger, Box-Cricket."
+    },
+    "llm": {
+      "name": "Fragen verstehen",
+      "purpose": "Liest deine Frage. Ohne dieses Modell werden einfache Stichwörter genutzt."
+    },
+    "download": "Herunterladen (ca. {{mb}} MB)",
+    "downloading": "Lädt… {{pct}} %",
+    "starting": "Startet…",
+    "ready": "Bereit",
+    "error": "Konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
+  },
+  "input": {
+    "label": "Deine Frage",
+    "placeholder": "Wie viel habe ich letzte Woche für Cricket ausgegeben?",
+    "ask": "Fragen"
+  },
+  "examples": [
+    "Wie viel habe ich letzte Woche für Cricket ausgegeben?",
+    "Wie viel habe ich letzten Monat in Aktien investiert?",
+    "Dividenden im letzten Quartal?"
+  ],
+  "thinking": "Denke nach…",
+  "failed": "Beim Beantworten ist etwas schiefgelaufen. Bitte versuche es erneut.",
+  "headline": {
+    "spend": "Ausgegeben für {{about}}",
+    "earning": "Verdient mit {{about}}",
+    "investment": "Investiert in {{about}}",
+    "tax": "Steuern für {{about}}",
+    "everything": "alles"
+  },
+  "period_one": "{{start}} – {{end}} · {{count}} Eintrag",
+  "period_other": "{{start}} – {{end}} · {{count}} Einträge",
+  "also": {
+    "spend": "Außerdem ausgegeben: {{amount}}",
+    "earning": "Außerdem verdient: {{amount}}",
+    "investment": "Außerdem investiert: {{amount}}",
+    "tax": "Außerdem Steuern: {{amount}}",
+    "withdrawn": "Aus Investitionen entnommen: {{amount}}"
+  },
+  "flow": {
+    "spend": "Ausgaben",
+    "earning": "Einnahmen",
+    "investment": "Investitionen",
+    "tax": "Steuern",
+    "any": "jedes Geld"
+  },
+  "understood": "Verstanden als {{flow}} zu „{{about}}“ ({{readBy}}; {{matchedBy}}).",
+  "readBy": {
+    "model": "Frage vom KI-Modell gelesen",
+    "rules": "Frage über Stichwörter gelesen"
+  },
+  "matchedBy": {
+    "meaning": "Einträge nach Bedeutung gefunden",
+    "words": "Einträge nach exakten Wörtern gefunden"
+  },
+  "loose": "Lockerere Treffer einbeziehen",
+  "noMatches": "Keine Einträge gefunden. Versuche andere Wörter, einen längeren Zeitraum oder lockerere Treffer.",
+  "similarity": "{{pct}} % Treffer",
+  "more_one": "Und {{count}} weiterer Eintrag",
+  "more_other": "Und {{count}} weitere Einträge"
+}

@@ -46,7 +46,7 @@ export function DataSafetyCard() {
         });
 
   return (
-    <Card className="space-y-3" data-testid="data-safety">
+    <Card className="space-y-3">
       <div>
         <h2 className="text-lg">{t('safety.title')}</h2>
         <p className="mt-0.5 text-sm text-ink/60">{t('safety.description')}</p>

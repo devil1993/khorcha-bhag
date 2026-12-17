@@ -5,7 +5,8 @@
     "expenses": "Gastos",
     "categories": "Categorías",
     "bhags": "Bhags",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "ask": "Preguntar"
   },
   "shell": {
     "offlineNote": "Modo sin conexión · los datos no salen de este dispositivo"
